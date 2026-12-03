@@ -17,6 +17,7 @@ import { publicPageMetadata } from "@/i18n/metadata";
 import { listShorts } from "@/lib/content/videos";
 import { publicSiteImage } from "@/lib/content/public";
 import { ShortsStrip } from "@/components/public/ShortsStrip";
+import { CourseRetrospectives } from "@/components/public/retrospective/CourseRetrospectives";
 
 // foto do hero vem do acervo: revalida como a Home
 export const revalidate = 300;
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/curso">)
 /**
  * O Curso (04 §O Curso, guia §7): hero → sobre/dados → pilares → trajetória
  * (derivada do dataset) → explorador do fluxograma (FLOW-002) → laboratórios
- * (PDF do portfólio) → CTA. Conteúdo institucional
+ * (PDF do portfólio) → retrospectivas do ano (RETRO-002) → CTA. Conteúdo institucional
  * sob quarentena; EN mostra indisponibilidade até haver conteúdo por locale.
  */
 export default async function CursoPage({ params }: PageProps<"/[locale]/curso">) {
@@ -60,6 +61,7 @@ export default async function CursoPage({ params }: PageProps<"/[locale]/curso">
         </div>
       </UnverifiedContent>
       <CourseLabs dict={dict.labs} locale={l} allLabel={full.labs.back} />
+      <CourseRetrospectives locale={l} dict={full} />
       <CourseCta dict={dict.cta} />
     </>
   );

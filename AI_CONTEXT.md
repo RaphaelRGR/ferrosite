@@ -99,7 +99,7 @@ de terceiros além do Supabase.
 | Coordenação | não | `/portal/coordenacao` (admin/coordenação) | só leitura: missões, projetos, conteúdos, desafios, empresas |
 | Experiências (atalho) | `/experiencias` | `/portal/experiencias/**` (admin/coordenação; publica direto por `publish_experience`) | `content_item` (`type = experience`, `photo_folder_id`), `content_file` |
 | Calendário ferroviário | `/calendario` (ano corrente) | `/portal/calendario` (ano atual e próximo editáveis) | `rail_event`, view `public_rail_event` |
-| Retrospectiva do ano | `/retrospectiva`, `/retrospectiva/<ano>` (apresentação) | não | só lê experiências e projetos publicados (`lib/content/retrospective.ts`) |
+| Retrospectiva do ano | `/curso/retrospectiva` (índice), `/curso/retrospectiva/<ano>` (página) e `/<ano>/apresentacao` (slides); seção no Curso | `/portal/retrospectiva` (marcos do ano, admin/coordenação) | experiências e projetos publicados + `year_highlight` (view `public_year_highlight`) (`lib/content/retrospective.ts`) |
 | Ações (compromissos) | não | `/portal` (Minha mesa), `/portal/acoes/**`, "+ Criar" | `work_item`, `work_item_event`, `work_item_comment`, `work_item_file` |
 | E-mail | não | Configurações | `mail_outbox` (fila por trigger) |
 | Auditoria | não | não (append-only) | `audit_event`, `activity_event`, `crm_event` |
@@ -170,6 +170,7 @@ de terceiros além do Supabase.
   (descrição a partir do nome do arquivo), escolhe capa/oculta fotos e publica direto. O tipo é o
   começo do título (`lib/portal/experiences.ts` ↔ `experienceKind`). Mexer em fotos/capa/texto volta
   a rascunho até "Atualizar no site".
+- **Retrospectiva** (RETRO-002): fora do menu, dentro do Curso. Marcos do ano (conquistas, parcerias, viagens, editais) nascem rascunho em `/portal/retrospectiva` e só vão ao site publicados; regras puras em `lib/portal/highlights.ts`. Texto com `[CONTEÚDO PENDENTE]` não publica. EN só com título EN.
 - **Calendário** (CAL-001): `lib/calendar/rail.ts` (puro) + `guard_rail_event_window` (janela de anos).
   País em código ISO (nome traduzido por `Intl.DisplayNames`).
 - **Excluir conta** (ACC-001): só admin, só conta desativada, nunca a própria. `erase_profile()` remove o perfil ou, se houver histórico, anonimiza ("Conta excluída", sem e-mail); depois o servidor apaga o login no Auth (service role). `profile` não tem mais FK para `auth.users`.

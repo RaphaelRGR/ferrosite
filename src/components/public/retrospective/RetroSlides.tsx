@@ -14,12 +14,13 @@ import { mediaImage, mediaSrcSet, mediaUrl } from "@/lib/content/media";
 import { shortTitle, type RetroStats, type Retrospective } from "@/lib/content/retrospective";
 import type { ShortVideo } from "@/lib/content/videos";
 import { CountUp } from "./CountUp";
+import { retroPaths } from "./paths";
 
 /** Atraso de entrada em cascata (`--d` em retro.css). */
 const d = (n: number) => ({ "--d": n }) as CSSProperties;
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? `{${k}}`));
 
-const STAT_ORDER: Array<keyof RetroStats> = ["experiences", "visits", "talks", "events", "visitParticipants", "photos", "projects"];
+const STAT_ORDER: Array<keyof RetroStats> = ["experiences", "highlights", "visits", "talks", "events", "visitParticipants", "photos", "projects"];
 
 // Ken Burns: cada capítulo anda para um lado
 const KB = [
@@ -51,8 +52,9 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
   };
   const title = fill(t.title, { year });
   const dateLabel = (iso: string) => formatDate(locale, new Date(iso), { day: "numeric", month: "long" });
-  // capítulos começam depois de capa, números e linha
-  const chapterSlide = (i: number) => 3 + i + 1;
+  const { highlights } = retro;
+  // capítulos começam depois de capa, números, marcos (se houver) e linha (se houver)
+  const chapterSlide = (i: number) => 2 + (highlights.length > 0 ? 1 : 0) + (chapters.length > 0 ? 1 : 0) + i + 1;
 
   // 1. Capa
   add(
@@ -86,7 +88,7 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
         <Image src="/brand/efm-logo-lockup-white.png" alt={t.course} width={96} height={Math.round(96 * LOGO_RATIO)} priority className="h-auto w-16 sm:w-24" data-enter style={d(0)} />
         <div>
           <p className="text-lg font-bold retro-accent" data-enter style={d(1)}>
-            {dict.nav.retrospective}
+            {t.eyebrow}
           </p>
           <h1 className="f-display retro-year font-black" data-enter style={d(2)}>
             <span className="sr-only">{title}</span>
@@ -108,7 +110,7 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
 
   // 2. O ano em números
   const plural = new Intl.PluralRules(LOCALE_TAGS[locale]);
-  const statItems = STAT_ORDER.filter((k) => k === "experiences" || stats[k] > 0);
+  const statItems = STAT_ORDER.filter((k) => (k === "experiences" ? stats.experiences > 0 || stats.highlights === 0 : stats[k] > 0));
   add(
     t.numbersTitle,
     <div className="mx-auto w-full max-w-7xl">
@@ -131,9 +133,42 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
     </div>,
   );
 
-  // 3. A linha do ano
+  // 3. Marcos do ano (cadastrados e publicados pela coordenação)
+  if (highlights.length > 0) {
+    const hlTitle = fill(t.highlightsTitle, { year });
+    const shown = highlights.slice(0, 6);
+    add(
+      hlTitle,
+      <div className="mx-auto w-full max-w-7xl">
+        <h2 className="t-title font-black" data-enter>
+          {hlTitle}
+        </h2>
+        <p className="mt-3 max-w-3xl text-lg retro-muted" data-enter style={d(1)}>
+          {t.highlightsLead}
+        </p>
+        <ul className={`mt-8 grid gap-4 sm:grid-cols-2 ${shown.length >= 3 ? "lg:grid-cols-3" : ""}`}>
+          {shown.map((h, i) => (
+            <li key={h.id} className="retro-highlight" data-enter style={d(i + 2)}>
+              {h.coverId && (
+                // eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia)
+                <img {...mediaImage(h.coverId, "card")} alt="" loading="lazy" className="aspect-[16/9] w-full rounded-xl object-cover" />
+              )}
+              <p className="flex flex-wrap items-center gap-2">
+                <span className="retro-badge">{t.highlightKinds[h.kind]}</span>
+                <span className="meta">{h.date ? formatDate(locale, new Date(`${h.date}T12:00:00Z`), { day: "numeric", month: "long", timeZone: "UTC" }) : t.wholeYear}</span>
+              </p>
+              <p className="text-xl font-black leading-snug">{h.title}</p>
+              {h.summary && <p className="retro-muted line-clamp-4">{h.summary}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>,
+    );
+  }
+
+  // 4. A linha do ano
   const lineTitle = fill(t.lineTitle, { year });
-  add(
+  if (chapters.length > 0) add(
     lineTitle,
     <div className="mx-auto w-full max-w-7xl">
       <h2 className="t-title font-black" data-enter>
@@ -156,7 +191,7 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
     </div>,
   );
 
-  // 4. Um capítulo por experiência
+  // 5. Um capítulo por experiência
   chapters.forEach((c, i) => {
     const flip = i % 2 === 1;
     const strip = c.photos.slice(0, 4);
@@ -217,7 +252,7 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
     );
   });
 
-  // 5. Projetos
+  // 6. Projetos
   const projects = retro.projects
     .map((p) => ({ p, text: projectText(p, locale) }))
     .filter((x): x is { p: typeof x.p; text: { name: string; summary: string } } => x.text !== null)
@@ -261,12 +296,12 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
     );
   }
 
-  // 6. Vídeo (um por vez, YouTube só depois do clique)
+  // 7. Vídeo (um por vez, YouTube só depois do clique)
   if (shorts.length > 0) {
     add(t.videoTitle, <ShortsStrip videos={shorts} labels={{ ...dict.videos, eyebrow: t.videoTitle }} tone="canvas" />);
   }
 
-  // 7. Encerramento
+  // 8. Encerramento
   const others = years.filter((y) => y !== year);
   add(
     t.closingTitle,
@@ -286,8 +321,8 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
       </div>
       <nav aria-label={t.closingLinks} className="flex flex-wrap justify-center gap-3" data-enter style={d(4)}>
         {[
+          { href: retroPaths.year(year), label: t.backToPage },
           { href: "/experiencias", label: dict.nav.experiences },
-          { href: "/projetos", label: dict.nav.projects },
           { href: "/curso", label: dict.nav.course },
         ].map((l) => (
           <Link key={l.href} href={localizePath(locale, l.href)} className="retro-btn px-5">
@@ -299,7 +334,7 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
         <nav aria-label={t.otherYears} className="flex flex-wrap items-center justify-center gap-2 text-sm" data-enter style={d(5)}>
           <span className="retro-muted">{t.otherYears}:</span>
           {others.map((y) => (
-            <Link key={y} href={localizePath(locale, `/retrospectiva/${y}`)} className="retro-link">
+            <Link key={y} href={localizePath(locale, retroPaths.deck(y))} className="retro-link">
               {y}
             </Link>
           ))}

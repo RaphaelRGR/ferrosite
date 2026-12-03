@@ -60,7 +60,12 @@ const nextConfig: NextConfig = {
   },
   // Rotas renomeadas mantêm redirect permanente (28): /visitas -> /experiencias (guia §9).
   async redirects() {
-    return [{ source: "/:locale(pt|en)/visitas", destination: "/:locale/experiencias", permanent: true }];
+    return [
+      { source: "/:locale(pt|en)/visitas", destination: "/:locale/experiencias", permanent: true },
+      // RETRO-002: a Retrospectiva saiu do menu e mora dentro do Curso (links antigos continuam valendo)
+      { source: "/:locale(pt|en)/retrospectiva", destination: "/:locale/curso/retrospectiva", permanent: true },
+      { source: "/:locale(pt|en)/retrospectiva/:ano(\\d{4})", destination: "/:locale/curso/retrospectiva/:ano", permanent: true },
+    ];
   },
   async headers() {
     return [

@@ -229,3 +229,15 @@ Não bloqueiam BASE-001, shells, tokens, testes ou protótipo com fixtures isola
   - Resend e `MAIL_DISPATCH_SECRET`;
   - `.env.test.local`;
   - convite da Andrea.
+
+## RETRO-002 (2026-12-02)
+
+- **Lugar:** a Retrospectiva sai do menu principal e fica dentro do Curso, uma por ano (pedido do usuário). Links antigos redirecionam.
+- **Formato:** página clara e animada como padrão; slides só pelo botão "Apresentar" (escolha do usuário).
+- **Marcos do ano:** cadastrados pela administração/coordenação no Portal (escolha do usuário), sempre como rascunho primeiro. Lacuna `[CONTEÚDO PENDENTE]` impede a publicação.
+- **Fontes de 2026:** rascunhos montados a partir do Drive (relação de atividades do estágio, edital e cronograma do Fundo Catarina) e do que o usuário disse no chat. O Fundo Catarina aparece como "selecionado, resultado final pendente".
+- **Pendente:**
+  - viagens da coordenação: destinos, datas e objetivos (não há fonte no Drive);
+  - data exata da seleção no Fundo Catarina e do lançamento do site;
+  - revisão e publicação dos rascunhos pela coordenação;
+  - títulos em inglês dos marcos que ainda não têm.

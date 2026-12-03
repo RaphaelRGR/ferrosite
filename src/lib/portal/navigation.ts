@@ -22,6 +22,7 @@ const ICONS = {
   files: "M4 5h6l2 2h8v12H4zM4 9h16",
   experiences: "M4 7h4l2-2h4l2 2h4v12H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
   calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h2m4 0h2M8 17h2",
+  highlights: "m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z",
   reports: "M4 20h16M6 16l4-5 4 3 5-7M6 20v-4M11 20v-8M16 20v-6M21 20V9",
   settings: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4-3a7.4 7.4 0 0 0-.1-1l2-1.5-2-3.4-2.3.9a7.5 7.5 0 0 0-1.7-1L15 3.5H9l-.3 2.5a7.5 7.5 0 0 0-1.7 1L4.7 6.1l-2 3.4 2 1.5a7.4 7.4 0 0 0 0 2l-2 1.5 2 3.4 2.3-.9a7.5 7.5 0 0 0 1.7 1L9 20.5h6l.3-2.5a7.5 7.5 0 0 0 1.7-1l2.3.9 2-3.4-2-1.5c.1-.3.1-.7.1-1Z",
 } as const;
@@ -43,6 +44,7 @@ export function portalNavItems(dict: Dictionary["portal"], opts: { overseer?: bo
     { href: "/portal/desafios", label: dict.nav.challenges, icon: ICONS.challenges, requires: ["admin", "coordination", "advisor"] },
     { href: "/portal/experiencias", label: dict.nav.experiences, icon: ICONS.experiences, requires: ["admin", "coordination"] },
     { href: "/portal/calendario", label: dict.nav.calendar, icon: ICONS.calendar, requires: ["admin", "coordination"] },
+    { href: "/portal/retrospectiva", label: dict.nav.highlights, icon: ICONS.highlights, requires: ["admin", "coordination"] },
     { href: "/portal/conteudos", label: dict.nav.content, icon: ICONS.content },
     { href: "/portal/arquivos", label: dict.nav.files, icon: ICONS.files },
     { href: "/portal/relatorios", label: dict.nav.reports, icon: ICONS.reports, requires: ["admin", "coordination"] },

@@ -232,6 +232,12 @@ export type Database = {
         Update: { id?: string; template?: string; title?: string; event_date?: string; owner_id?: string; project_id?: string | null; organization_id?: string | null; created_by?: string; created_at?: string };
         Relationships: [];
       };
+      year_highlight: {
+        Row: { id: string; year: number; happened_on: string | null; title: string; title_en: string; summary: string; summary_en: string; kind: Database["public"]["Enums"]["year_highlight_kind"]; cover_file_id: string | null; url: string; status: Database["public"]["Enums"]["year_highlight_status"]; position: number; source_note: string; created_by: string; updated_by: string; created_at: string; updated_at: string; version: number };
+        Insert: { id?: string; year: number; happened_on?: string | null; title: string; title_en?: string; summary?: string; summary_en?: string; kind?: Database["public"]["Enums"]["year_highlight_kind"]; cover_file_id?: string | null; url?: string; status?: Database["public"]["Enums"]["year_highlight_status"]; position?: number; source_note?: string; created_by: string; updated_by: string; created_at?: string; updated_at?: string; version?: number };
+        Update: { id?: string; year?: number; happened_on?: string | null; title?: string; title_en?: string; summary?: string; summary_en?: string; kind?: Database["public"]["Enums"]["year_highlight_kind"]; cover_file_id?: string | null; url?: string; status?: Database["public"]["Enums"]["year_highlight_status"]; position?: number; source_note?: string; created_by?: string; updated_by?: string; created_at?: string; updated_at?: string; version?: number };
+        Relationships: [];
+      };
     };
     Views: {
       public_project: {
@@ -244,6 +250,10 @@ export type Database = {
       };
       public_rail_event: {
         Row: { id: string | null; name: string | null; starts_on: string | null; ends_on: string | null; city: string | null; country: string | null; region: Database["public"]["Enums"]["rail_event_region"] | null; kind: Database["public"]["Enums"]["rail_event_kind"] | null; url: string | null; description: string | null; description_en: string | null };
+        Relationships: [];
+      };
+      public_year_highlight: {
+        Row: { id: string | null; year: number | null; happened_on: string | null; title: string | null; title_en: string | null; summary: string | null; summary_en: string | null; kind: Database["public"]["Enums"]["year_highlight_kind"] | null; url: string | null; position: number | null; cover_file_id: string | null };
         Relationships: [];
       };
     };
@@ -461,6 +471,8 @@ export type Database = {
       waiting_party: "coordination" | "admin" | "student" | "professor" | "company" | "supplier" | "secretariat" | "transport" | "ufsc" | "other";
       work_item_kind: "action" | "approval" | "decision" | "follow_up";
       work_item_status: "inbox" | "planned" | "in_progress" | "waiting" | "awaiting_approval" | "done" | "blocked" | "cancelled";
+      year_highlight_kind: "conquista" | "parceria" | "projeto" | "evento" | "viagem" | "ensino" | "outro";
+      year_highlight_status: "draft" | "published";
     };
     CompositeTypes: Record<string, never>;
   };

@@ -294,3 +294,11 @@ Relatório: `docs/baseline/MEDIA-002-RETRO-001-relatorio.md`.
 - O cron diário evita a pausa do Supabase gratuito e passa a enviar lembretes e e-mails quando configurados.
 - Nova aba "Retrospectiva" (`/[locale]/retrospectiva`): apresentação animada do ano, montada só com o que foi publicado.
 - Next.js 16.5.0, que corrige falhas críticas do 16.3.5. `npm audit` zerado.
+
+## Estado após RETRO-002 (2026-12-02)
+
+Relatório: `docs/baseline/RETRO-002-relatorio.md`.
+- A Retrospectiva saiu do menu principal e mora dentro do Curso (`/[locale]/curso/retrospectiva/<ano>`), com índice por ano e seção na página do Curso. Endereços antigos redirecionam.
+- Nova página clara e animada por rolagem; a apresentação em slides continua em `/apresentacao`.
+- Marcos do ano cadastrados pela coordenação no Portal (`/portal/retrospectiva`), com rascunho, publicação e auditoria. Migration `20261203000100` (aplicar com `npm run db:push`).
+- Oito rascunhos de 2026 tirados do Drive em `supabase/imports/`.

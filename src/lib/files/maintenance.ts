@@ -62,6 +62,10 @@ async function publicFiles(admin: Admin): Promise<{ files: Array<{ id: string; e
   const { data: images, error: e3 } = await admin.from("site_image").select("file_id");
   if (e3) reliable = false;
   for (const i of images ?? []) if (isUuid(i.file_id)) covers.add(i.file_id);
+  // fotos dos marcos do ano publicados (Retrospectiva, RETRO-002)
+  const { data: highlights, error: e4 } = await admin.from("public_year_highlight").select("cover_file_id");
+  if (e4) reliable = false;
+  for (const h of highlights ?? []) if (isUuid(h.cover_file_id)) covers.add(h.cover_file_id);
 
   const out: Array<{ id: string; externalId: string }> = [];
   for (const id of [...covers, ...[...others].filter((o) => !covers.has(o))]) {

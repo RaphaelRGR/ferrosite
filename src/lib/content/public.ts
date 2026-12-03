@@ -209,3 +209,40 @@ export async function listPublicRailEvents(): Promise<RailEvent[]> {
   if (!client) return [];
   return read("public_rail_event", [] as RailEvent[], () => client.from("public_rail_event").select("*").order("starts_on").order("name") as unknown as PromiseLike<Result<RailEvent[]>>);
 }
+
+/** Marco do ano publicado (RETRO-002), como a view pública entrega. */
+export interface PublicYearHighlightRow {
+  id: string;
+  year: number;
+  happened_on: string | null;
+  title: string;
+  title_en: string;
+  summary: string;
+  summary_en: string;
+  kind: string;
+  url: string;
+  position: number;
+  cover_file_id: string | null;
+}
+
+/**
+ * Marcos publicados de todos os anos (poucas linhas). A view já esconde rascunho, nota de fonte e
+ * foto que não pode ser pública; sem Drive e sem cache, a foto também sai.
+ */
+export async function listPublicYearHighlights(): Promise<PublicYearHighlightRow[]> {
+  const client = createPublicClient();
+  if (!client) return [];
+  const [rows, servable] = await Promise.all([
+    read("public_year_highlight", [] as PublicYearHighlightRow[], async () => {
+      const res = await (client.from("public_year_highlight").select("id, year, happened_on, title, title_en, summary, summary_en, kind, url, position, cover_file_id").limit(1000) as unknown as PromiseLike<Result<PublicYearHighlightRow[]> & { error: { message: string; code?: string } | null }>);
+      // banco ainda sem a migration dos marcos (deploy antes do db:push): a retrospectiva segue só com experiências
+      if (res.error && (res.error.code === "PGRST205" || res.error.code === "42P01")) {
+        logEvent("warn", "public.year_highlight_missing", { code: res.error.code });
+        return { data: [], error: null };
+      }
+      return res;
+    }),
+    isMediaServable(),
+  ]);
+  return servable ? rows : rows.map((r) => ({ ...r, cover_file_id: null }));
+}
