@@ -8,6 +8,7 @@ import { requireDriveManager } from "@/lib/files/drive-guard";
 import { createClient } from "@/lib/supabase/server";
 import { fail, type ActionState } from "@/lib/portal/action-state";
 import { importBatch, type ImportBatchResult } from "@/lib/files/import";
+import { runMaintenance, type MaintenanceReport } from "@/lib/files/maintenance";
 import { parseTarget } from "@/lib/files/upload";
 import { CLASSIFICATIONS } from "@/lib/portal/authz";
 import { CONSENT_STATUSES } from "@/lib/portal/content-constants";
@@ -123,4 +124,23 @@ export async function disconnectDrive(): Promise<ActionState & { revokedAtGoogle
   await audit("drive.disconnected", { revokedAtGoogle });
   revalidatePath(PAGE);
   return { ok: true, revokedAtGoogle };
+}
+
+export interface WarmMediaState extends ActionState {
+  report?: MaintenanceReport;
+}
+
+/**
+ * "Preparar fotos do site" (MEDIA-002): roda a manutenção agora, com tempo para
+ * caber numa requisição. Copia as miniaturas públicas que faltam no cache; se
+ * não acabar, a pessoa clica de novo (ou a manutenção diária continua).
+ */
+export async function warmSiteMedia(): Promise<WarmMediaState> {
+  const guard = await requireDriveManager();
+  if (!guard.ok) return { error: guard.reason };
+  const report = await runMaintenance({ budgetMs: 45_000 });
+  if (report.database !== "ok") return { error: "server" };
+  await audit("media.warm", { stored: report.cache.stored, complete: report.cache.complete, total: report.cache.publicFiles, pending: report.cache.pending });
+  revalidatePath(PAGE);
+  return { ok: true, report };
 }

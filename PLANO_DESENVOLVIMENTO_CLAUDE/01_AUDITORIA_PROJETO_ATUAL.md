@@ -285,3 +285,12 @@ Redesign editorial do site público na branch `redesign/design-d` ("o curso na l
 - fotos em WebP.
 
 O CLS máximo caiu de 0,395 para 0. O detalhe está em `docs/baseline/DESIGN-D-relatorio.md`, e as decisões, no 33.
+
+## Estado após MEDIA-002 e RETRO-001 (2026-12-02)
+
+Relatório: `docs/baseline/MEDIA-002-RETRO-001-relatorio.md`.
+- Fotos públicas não dependem mais do Drive ao vivo: cache privado de miniaturas no Supabase Storage, completado pelo cron diário e pelo botão "Preparar fotos do site".
+- Leitura pública com erro mantém a última página boa (ISR stale-if-error), em vez de guardar página vazia.
+- O cron diário evita a pausa do Supabase gratuito e passa a enviar lembretes e e-mails quando configurados.
+- Nova aba "Retrospectiva" (`/[locale]/retrospectiva`): apresentação animada do ano, montada só com o que foi publicado.
+- Next.js 16.5.0, que corrige falhas críticas do 16.3.5. `npm audit` zerado.

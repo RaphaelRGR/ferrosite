@@ -208,3 +208,24 @@ Não bloqueiam BASE-001, shells, tokens, testes ou protótipo com fixtures isola
 - **Pendente:**
   - fotos de projetos (capa pelo Portal) e de laboratórios (portfólio oficial, se a coordenação autorizar, ou Drive);
   - aprovação do usuário para o merge no `main`.
+
+## MEDIA-002 e RETRO-001 (2026-12-02)
+
+- **Incidente:** em 02/12 o site estava sem fotos e sem conteúdo. Duas causas juntas: o Supabase gratuito pausou por inatividade (o usuário restaurou) e o Drive estava revogado (app OAuth em modo Teste). Para não repetir:
+  - cron diário, que consulta o banco e testa o Drive;
+  - cache das miniaturas públicas no Storage;
+  - ISR mantém a última página boa quando o banco falha.
+- **Cache de fotos:** só miniaturas, nunca o original, e só de arquivo público, verificado e com consentimento. A autorização é conferida antes do cache a cada pedido. O cron apaga o que deixou de ser público.
+- **Retrospectiva:**
+  - sem conteúdo próprio, só experiências publicadas e projetos públicos;
+  - números contados do site, e participantes só quando o texto publicado declara;
+  - EN sem experiência EN fica pendente;
+  - fica no menu principal o ano todo (a página mostra o ano mais recente com experiência publicada).
+- **Atualizações:** Next 16.5.0, vitest 5.1.2 e `npm audit fix` (sharp e source-map-js). Versões principais novas (TypeScript 7, ESLint 10, `@supabase/ssr` 0.12, React 19.3) ficam para uma etapa própria.
+- **Pendente do usuário:**
+  - publicar o app OAuth do Google e reconectar o Drive;
+  - depois, "Preparar fotos do site" e importar a experiência Cavalos de Ferro 2026 (02/12);
+  - `CRON_SECRET` na Vercel (recomendado);
+  - Resend e `MAIL_DISPATCH_SECRET`;
+  - `.env.test.local`;
+  - convite da Andrea.

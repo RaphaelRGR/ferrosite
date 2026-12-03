@@ -31,6 +31,7 @@ export function PublicHeader({ locale, labels }: { locale: Locale; labels: Publi
     { name: labels.nav.course, href: localizePath(locale, "/curso") },
     { name: labels.nav.projects, href: localizePath(locale, "/projetos") },
     { name: labels.nav.experiences, href: localizePath(locale, "/experiencias") },
+    { name: labels.nav.retrospective, href: localizePath(locale, "/retrospectiva") },
     { name: labels.nav.calendar, href: localizePath(locale, "/calendario") },
     { name: labels.nav.news, href: localizePath(locale, "/noticias") },
     { name: labels.nav.companies, href: localizePath(locale, "/para-empresas") },
@@ -51,7 +52,7 @@ export function PublicHeader({ locale, labels }: { locale: Locale; labels: Publi
           className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
         >
           <BrandLogo width={54} />
-          {/* Entre lg e xl o nome sai e fica o logo, para os 6 links não quebrarem linha */}
+          {/* Entre lg e xl o nome sai e fica o logo, para os 7 links não quebrarem linha */}
           <span className="flex flex-col leading-tight lg:hidden xl:flex">
             <span className="f-display text-base font-black sm:text-lg">{labels.site.brandLine1}</span>
             <span className="text-xs font-semibold text-fg-muted">{labels.site.campus}</span>

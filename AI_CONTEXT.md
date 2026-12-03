@@ -99,6 +99,7 @@ de terceiros além do Supabase.
 | Coordenação | não | `/portal/coordenacao` (admin/coordenação) | só leitura: missões, projetos, conteúdos, desafios, empresas |
 | Experiências (atalho) | `/experiencias` | `/portal/experiencias/**` (admin/coordenação; publica direto por `publish_experience`) | `content_item` (`type = experience`, `photo_folder_id`), `content_file` |
 | Calendário ferroviário | `/calendario` (ano corrente) | `/portal/calendario` (ano atual e próximo editáveis) | `rail_event`, view `public_rail_event` |
+| Retrospectiva do ano | `/retrospectiva`, `/retrospectiva/<ano>` (apresentação) | não | só lê experiências e projetos publicados (`lib/content/retrospective.ts`) |
 | Ações (compromissos) | não | `/portal` (Minha mesa), `/portal/acoes/**`, "+ Criar" | `work_item`, `work_item_event`, `work_item_comment`, `work_item_file` |
 | E-mail | não | Configurações | `mail_outbox` (fila por trigger) |
 | Auditoria | não | não (append-only) | `audit_event`, `activity_event`, `crm_event` |
@@ -118,6 +119,7 @@ de terceiros além do Supabase.
 - Imagens do acervo passam pelo proxy `/api/midia/[id]?w=<largura>` (larguras em
   `src/lib/content/media.ts`); nunca link direto do Drive. A miniatura sai em **WebP**;
   og:image usa `shareImageUrl()` (`&f=jpg`, porque nem todo robô lê WebP). Orçamento: 300 KB por imagem.
+- **Fotos sem depender do Drive ao vivo (MEDIA-002):** as miniaturas públicas ficam em cache privado no Supabase Storage (`lib/files/media-cache.ts`, bucket `media-cache`), sempre depois da autorização (`public_file_info`). O cron diário `/api/cron/manutencao` (`vercel.json`) consulta o banco (o Supabase gratuito não pausa), testa o Drive, completa o cache e apaga o que deixou de ser público. Leitura pública com erro lança fora do build (`PublicDataUnavailable`): o ISR mantém a última página boa.
 - Animações leves em `src/components/public/motion` (respeitam reduced motion).
 - **Identidade do site (DESIGN-D)**: fonte Archivo (`src/fonts`, `next/font/local`; o "&" vem da Barlow por `unicode-range`) e tokens só sob
   `data-site="public"` (`layout/public-theme.css`, testado por `public-theme-scope.test.ts`): o Portal não

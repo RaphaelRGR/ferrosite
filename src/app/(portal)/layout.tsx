@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 import { getDictionary } from "@/i18n/dictionaries";
 import { signOut } from "@/lib/auth/actions";
 import { getCurrentSession } from "@/lib/auth/session";
+import { getDriveStatus } from "@/lib/files/drive-connection";
 import { isOverseer } from "@/lib/portal/authz";
 import { portalNavItems, visibleNavItems } from "@/lib/portal/navigation";
 import { quickCreateOptions } from "@/lib/portal/queries/work-items";
@@ -44,8 +45,10 @@ export default async function PortalLayout({ children }: { children: React.React
   const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
   const overseer = status === "active" && isOverseer(profile?.global_role);
   const items = visibleNavItems(portalNavItems(dict.portal, { overseer }), profile);
-  // "+ Criar" (ACT-001): opções carregadas só para quem pode criar ações.
-  const quickCreate = overseer ? await quickCreateOptions(user.id, dict.portal.roles) : null;
+  // "+ Criar" (ACT-001): opções carregadas só para quem pode criar ações. Aviso de Drive
+  // desconectado (MEDIA-002) só para admin/coordenação, que podem reconectar.
+  const [quickCreate, drive] = overseer ? await Promise.all([quickCreateOptions(user.id, dict.portal.roles), getDriveStatus()]) : [null, null];
+  const driveDown = overseer && drive !== null && drive.status !== "connected";
   const navLabels = { menu: dict.portal.nav.menu, open: dict.portal.nav.openMenu, close: dict.portal.nav.closeMenu };
 
   return (
@@ -105,6 +108,15 @@ export default async function PortalLayout({ children }: { children: React.React
               </div>
             </div>
           </header>
+
+          {driveDown && (
+            <p role="status" className="border-b border-danger bg-surface px-4 py-2 text-sm sm:px-6">
+              <span className="font-bold text-danger">{dict.portal.integrations.drive.banner}</span>{" "}
+              <Link href="/portal/configuracoes/integracoes" className="font-bold text-link underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                {dict.portal.integrations.drive.bannerLink}
+              </Link>
+            </p>
+          )}
 
           <main id="conteudo" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
             {status === "active" ? children : <AccessGate status={status} email={user.email ?? ""} dict={dict.auth} />}

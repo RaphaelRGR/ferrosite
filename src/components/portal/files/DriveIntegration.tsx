@@ -9,7 +9,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/i18n/format";
 import type { DriveStatus } from "@/lib/files/drive-connection";
 import { IDLE, type ActionState } from "@/lib/portal/action-state";
-import { disconnectDrive, setDriveFolder, testDriveConnection, type DriveTestState } from "@/lib/portal/actions/drive";
+import { disconnectDrive, setDriveFolder, testDriveConnection, warmSiteMedia, type DriveTestState, type WarmMediaState } from "@/lib/portal/actions/drive";
 import { ActionFeedback, fieldError } from "@/components/portal/ActionFeedback";
 
 type Dict = Dictionary["portal"];
@@ -22,8 +22,10 @@ const H2 = "text-xs font-bold uppercase tracking-[0.2em] text-fg-muted";
  * tokens: recebe só o estado da função `drive_integration_status`; as ações
  * revalidam a rota e o servidor decide (guard + service role).
  */
-export function DriveIntegrationCard({ dict, status, oauthConfigured, missingVars, serviceAccount, notice }: {
+export function DriveIntegrationCard({ dict, status, oauthConfigured, missingVars, serviceAccount, notice, cachedPhotos }: {
   dict: Dict;
+  /** Fotos com cópia no cache de miniaturas (MEDIA-002). */
+  cachedPhotos: number;
   status: DriveStatus | null;
   oauthConfigured: boolean;
   missingVars: string[];
@@ -95,6 +97,7 @@ export function DriveIntegrationCard({ dict, status, oauthConfigured, missingVar
       ) : (
         <div className="mt-5 flex flex-col gap-3">
           {revoked && <p className="text-sm text-danger">{d.revokedHelp}{status?.lastError ? ` (${status.lastError})` : ""}</p>}
+          {revoked && <p className="text-sm text-fg-muted">{d.testModeHint}</p>}
           {serviceAccount && <p className="text-sm text-fg-muted">{d.serviceAccountFallback}</p>}
           <div className="flex flex-wrap gap-3">
             <LinkButton href="/api/auth/google/start" prefetch={false} aria-disabled={!oauthConfigured} className={oauthConfigured ? "" : "pointer-events-none opacity-50"}>
@@ -105,7 +108,38 @@ export function DriveIntegrationCard({ dict, status, oauthConfigured, missingVar
           {serviceAccount && <TestForm dict={dict} />}
         </div>
       )}
+      <MediaCachePanel dict={dict} cachedPhotos={cachedPhotos} />
     </section>
+  );
+}
+
+const fill = (text: string, values: Record<string, number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? ""));
+
+/** Cópias das fotos do site (MEDIA-002): quantas já existem e o botão para completar agora. */
+function MediaCachePanel({ dict, cachedPhotos }: { dict: Dict; cachedPhotos: number }) {
+  const d = dict.integrations.drive.media;
+  const [state, formAction, pending] = useActionState(warmSiteMedia, IDLE as WarmMediaState);
+  const r = state.report?.cache;
+  return (
+    <form action={formAction} className="mt-6 flex flex-col gap-3 border-t border-line pt-4" aria-labelledby="media-cache-title">
+      <h3 id="media-cache-title" className="font-bold">{d.title}</h3>
+      <p className="text-sm text-fg-muted">{d.help}</p>
+      <p className="text-sm">{cachedPhotos > 0 ? fill(d.cached, { n: cachedPhotos }) : d.empty}</p>
+      <div>
+        <Button type="submit" variant="secondary" loading={pending}>
+          {d.run}
+        </Button>
+      </div>
+      {state.ok && r ? (
+        <div role="status" className="rounded-lg border border-line bg-surface px-4 py-3 text-sm">
+          <p className="font-bold">{fill(d.result, { complete: r.complete, total: r.publicFiles, stored: r.stored })}</p>
+          {r.pending > 0 && <p className="mt-1 text-fg-muted">{state.report?.drive.ok ? fill(d.pending, { n: r.pending }) : d.driveOff}</p>}
+          {r.failed > 0 && <p className="mt-1 text-warning">{fill(d.failed, { n: r.failed })}</p>}
+        </div>
+      ) : (
+        <ActionFeedback state={state} dict={dict} />
+      )}
+    </form>
   );
 }
 

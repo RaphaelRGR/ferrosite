@@ -1,0 +1,297 @@
+/* Retrospectiva (RETRO-001): apresentação escura dentro do site público.
+   Sem JS (data-deck="off") os slides ficam um embaixo do outro, tudo visível.
+   Com JS (data-deck="on") vira um palco de um slide por vez, com trilho de progresso.
+   Movimento só com prefers-reduced-motion: no-preference. */
+
+.retro {
+  --retro-top: 4.5rem; /* altura do cabeçalho fixo do site */
+  --retro-accent: #ffa37a; /* laranja claro: AA sobre o fundo escuro (mesmo par do quadro de partidas) */
+  --retro-ink: #f3f4f6;
+  --retro-muted: #b4bac3;
+  position: relative;
+  background: #0b0c0e;
+  color: var(--retro-ink);
+  isolation: isolate;
+}
+
+.retro-accent { color: var(--retro-accent); }
+.retro-muted { color: var(--retro-muted); }
+
+.retro-slide {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  scroll-margin-top: var(--retro-top);
+  padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 5vw, 5rem);
+}
+
+/* Centraliza sem cortar o topo quando o conteúdo é maior que a tela (margem automática vira 0). */
+.retro-slide > * { margin-block: auto; }
+
+/* Palco: um slide por vez. A altura desconta o cabeçalho; em tela cheia, a tela toda. */
+.retro[data-deck="on"] {
+  height: calc(100svh - var(--retro-top));
+  min-height: 30rem;
+  overflow: hidden;
+}
+.retro[data-deck="on"]:fullscreen { height: 100vh; }
+.retro[data-deck="on"] .retro-stage { position: absolute; inset: 0 0 4.75rem 0; }
+.retro[data-deck="on"] .retro-slide {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-margin-top: 100vh; /* âncora #s-N: a página fica no topo, o palco troca o slide */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(3%);
+}
+.retro[data-deck="on"][data-settled="true"] .retro-slide {
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.7s;
+}
+/* Só o slide atual e os vizinhos existem na tela: as fotos dos demais não baixam antes da hora. */
+.retro[data-deck="on"] .retro-slide:not([data-near]) { display: none; }
+.retro[data-deck="on"] .retro-slide[data-pos="before"] { transform: translateX(-3%); }
+.retro[data-deck="on"] .retro-slide[data-pos="active"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.retro[data-deck="on"][data-settled="true"] .retro-slide[data-pos="active"] {
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+
+/* Controles: trilho com estações, locomotiva que anda e botões. */
+.retro-controls {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 clamp(0.75rem, 3vw, 2rem);
+  border-top: 1px solid #23272c;
+  background: linear-gradient(to top, #0b0c0e, #0b0c0ee6);
+  z-index: 5;
+}
+.retro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid #3a4048;
+  color: var(--retro-ink);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.retro-btn:hover { background: #1b1e22; }
+.retro-btn:disabled { opacity: 0.4; }
+.retro-btn:focus-visible, .retro-dot:focus-visible, .retro a:focus-visible, .retro button:focus-visible {
+  outline: 2px solid var(--retro-accent);
+  outline-offset: 2px;
+}
+.retro-rail { position: relative; flex: 1; height: 2.75rem; min-width: 6rem; }
+.retro-rail::before {
+  /* trilho: dois perfis e dormentes */
+  content: "";
+  position: absolute;
+  inset: auto 0 0.85rem 0;
+  height: 6px;
+  border-block: 1.5px solid #4a5058;
+  background: repeating-linear-gradient(90deg, #4a5058 0 2px, transparent 2px 12px);
+}
+.retro-rail-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0.85rem;
+  height: 6px;
+  border-block: 1.5px solid var(--retro-accent);
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.retro-dot {
+  position: absolute;
+  bottom: 0.35rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+}
+.retro-dot::after {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: #0b0c0e;
+  border: 2px solid #6b727b;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+}
+.retro-dot[data-done="true"]::after { border-color: var(--retro-accent); background: var(--retro-accent); }
+.retro-dot[aria-current="step"]::after { transform: scale(1.35); }
+.retro-train {
+  position: absolute;
+  bottom: 1.3rem;
+  width: 2.75rem;
+  translate: -50% 0;
+  color: var(--retro-accent);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Vídeo (ShortsStrip) dentro do palco: menos respiro e o vídeo cabe na altura da tela. */
+.retro [data-shorts] { background: transparent; }
+.retro[data-deck="on"] [data-shorts] > div { padding-block: 0; }
+.retro[data-deck="on"] [data-shorts] [aria-busy] { width: auto; height: min(52vh, 569px); margin-inline: auto; }
+
+/* Capa: mosaico de fotos que desliza devagar sob um véu escuro. */
+.retro-mosaic {
+  position: absolute;
+  inset: -6% -6%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  opacity: 0.55;
+  z-index: -1;
+}
+.retro-mosaic img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.retro-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 20% 60%, #0b0c0ecc 0%, #0b0c0ef2 55%, #0b0c0e 100%),
+    linear-gradient(to top, #0b0c0e 0%, transparent 40%);
+}
+.retro-year {
+  font-size: clamp(5rem, 3rem + 14vw, 15rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  font-variation-settings: "wdth" 80;
+}
+
+/* Números */
+.retro-stat { border-top: 2px solid #2b3036; padding-top: 1rem; }
+.retro-stat-value {
+  font-size: clamp(2.75rem, 2rem + 4vw, 5.5rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: "wdth" 80;
+}
+
+/* Linha do ano: estações em ordem (horizontal no desktop, vertical no celular). */
+.retro-line { position: relative; list-style: none; padding: 0; margin: 0; }
+.retro-line::before {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 4px;
+  background: #3a4048;
+  border-radius: 2px;
+}
+.retro-line-stop { position: relative; padding-left: 2rem; }
+.retro-line-stop::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  background: #0b0c0e;
+  border: 3px solid var(--retro-accent);
+}
+@media (min-width: 1024px) {
+  .retro-line { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem; }
+  .retro-line::before { left: 0; right: 0; top: 0.55rem; bottom: auto; width: auto; height: 4px; }
+  .retro-line-stop { padding-left: 0; padding-top: 2.25rem; }
+}
+
+/* Capítulo: foto grande com Ken Burns e tira de fotos. */
+.retro-photo { position: relative; overflow: hidden; border-radius: 16px; background: #16191d; }
+.retro-photo img { width: 100%; height: 100%; object-fit: cover; }
+.retro-strip img { aspect-ratio: 1; width: 100%; object-fit: cover; border-radius: 10px; }
+.retro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background: #2a1b14;
+  color: var(--retro-accent);
+}
+.retro-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  color: var(--retro-accent);
+  text-underline-offset: 4px;
+}
+.retro-link:hover { text-decoration: underline; }
+.retro-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: var(--brand-orange-deep);
+  color: #fff;
+  font-weight: 800;
+}
+.retro-cta:hover { background: var(--brand-orange-deeper); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes retro-drift {
+    from { transform: translate3d(0, 0, 0) scale(1.02); }
+    to { transform: translate3d(-3%, -4%, 0) scale(1.06); }
+  }
+  .retro-mosaic { animation: retro-drift 40s ease-in-out infinite alternate; }
+
+  @keyframes retro-kenburns {
+    from { transform: scale(1.02) translate3d(0, 0, 0); }
+    to { transform: scale(1.14) translate3d(var(--kb-x, -2%), var(--kb-y, -2%), 0); }
+  }
+  .retro[data-deck="on"] [data-pos="active"] .retro-kb img { animation: retro-kenburns 16s ease-out both; }
+
+  @keyframes retro-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  .retro[data-deck="on"] [data-pos="active"] [data-enter] {
+    animation: retro-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--d, 0) * 90ms + 150ms);
+  }
+
+  @keyframes retro-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (min-width: 1024px) {
+    .retro[data-deck="on"] [data-pos="active"] .retro-line::before {
+      transform-origin: left;
+      animation: retro-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) both 0.2s;
+    }
+  }
+
+  @keyframes retro-closing { from { left: -20%; } to { left: 100%; } }
+  .retro-closing-train { animation: retro-closing 9s linear infinite; }
+
+  .retro-train .loco-wheel { transform-box: fill-box; transform-origin: center; }
+  .retro[data-moving="true"] .retro-train .loco-wheel { animation: retro-wheel 0.5s linear infinite; }
+  @keyframes retro-wheel { to { rotate: 360deg; } }
+}
+
+/* Movimento reduzido: troca de slide só por opacidade, sem deslocamento. */
+@media (prefers-reduced-motion: reduce) {
+  .retro[data-deck="on"] .retro-slide { transform: none; }
+  .retro-train, .retro-rail-fill { transition: none; }
+}
