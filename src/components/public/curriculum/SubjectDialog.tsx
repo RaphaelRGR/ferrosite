@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import type { Subject } from "@/content/curriculums";
 import type { CurriculumGraph } from "@/lib/curriculum/graph";
+import { isSlot, type SubjectStatus } from "@/lib/curriculum/progress";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 type Labels = Dictionary["flowchart"];
@@ -18,15 +19,29 @@ export function SubjectDialog({
   subject,
   graph,
   labels,
+  status,
+  missing,
+  external,
+  done,
   onClose,
   onSelect,
+  onToggle,
+  onMarkWithPrereqs,
 }: {
   subject: Subject | null;
   graph: CurriculumGraph;
   labels: Labels;
+  /** Progresso do aluno (FLOW-003). */
+  status: SubjectStatus;
+  missing: string;
+  external: string[];
+  done: ReadonlySet<string>;
   onClose: () => void;
   onSelect: (id: string) => void;
+  onToggle: (id: string) => void;
+  onMarkWithPrereqs: (id: string) => void;
 }) {
+  const P = labels.progress;
   const chips = (ids: string[]) =>
     ids.length === 0 ? (
       <p className="text-sm text-fg-muted">{labels.none}</p>
@@ -40,8 +55,10 @@ export function SubjectDialog({
                 type="button"
                 onClick={() => onSelect(id)}
                 title={s?.name}
-                className="rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-left text-sm hover:border-action focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+                className={`rounded-lg border px-3 py-1.5 text-left text-sm hover:border-action focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${done.has(id) ? "border-success bg-surface" : "border-line bg-surface-2"}`}
               >
+                {done.has(id) && <span className="sr-only">{P.status.done}: </span>}
+                <span aria-hidden="true" className={done.has(id) ? "text-success" : "hidden"}>✓ </span>
                 <span className="font-mono text-xs text-fg-muted">{id}</span> {s?.shortName ?? ""}
               </button>
             </li>
@@ -64,6 +81,27 @@ export function SubjectDialog({
             </span>
           </div>
 
+          {/* Meu progresso: status e ação */}
+          <section className="mb-6 flex flex-col gap-3 rounded-xl border border-line bg-canvas p-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-1 text-sm">
+              <Badge tone={status === "done" ? "success" : status === "available" ? "info" : "warning"}>{P.status[status]}</Badge>
+              {isSlot(subject) ? (
+                <p className="text-fg-muted">{P.slotHint}</p>
+              ) : status === "locked" ? (
+                <p><span className="font-bold">{P.missingTitle}</span> {missing}</p>
+              ) : null}
+            </div>
+            {!isSlot(subject) && (
+              status === "locked" ? (
+                <Button variant="secondary" onClick={() => onMarkWithPrereqs(subject.id)}>{P.markWithPrereqs}</Button>
+              ) : (
+                <Button variant={status === "done" ? "secondary" : "primary"} onClick={() => onToggle(subject.id)}>
+                  {status === "done" ? P.unmark : P.markDone}
+                </Button>
+              )
+            )}
+          </section>
+
           <section className="mb-6">
             <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-fg-muted">{labels.syllabus}</h3>
             <p className="text-sm leading-relaxed">{subject.syllabus || labels.noSyllabus}</p>
@@ -77,6 +115,12 @@ export function SubjectDialog({
                 ({group.join(" / ")})
               </p>
             ))}
+            {subject.minHours ? (
+              <p className="mt-2 text-sm text-fg-muted">
+                {(subject.minHoursScope === "mandatory" ? P.minHoursMandatory : P.minHours).replace("{hours}", String(subject.minHours))}
+              </p>
+            ) : null}
+            {external.length > 0 && <p className="mt-2 text-sm text-fg-muted">{P.external.replace("{list}", external.join(", "))}</p>}
           </section>
 
           <section className="mb-6">

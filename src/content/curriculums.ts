@@ -33,6 +33,10 @@ export interface Subject {
   ext: boolean;
   /** Ementa oficial (PDF); vazia para slots/atividades. */
   syllabus: string;
+  /** "Pré CH" do PDF: carga mínima (h/a) já cursada para matricular. */
+  minHours?: number;
+  /** "mandatory" quando o PDF marca "Ob" (só obrigatórias contam). */
+  minHoursScope?: "mandatory" | "all";
 }
 
 export interface Phase {
@@ -48,6 +52,8 @@ export interface CurriculumData {
   prerequisitesSource: "pdf" | "legacy-unverified";
   /** Códigos citados como pré-requisito que não pertencem a este currículo (constam no PDF). */
   unknownPrerequisites: string[];
+  /** Horas-aula de optativas exigidas (observação do PDF); null quando o PDF não informa (2012). */
+  optativeHours: number | null;
   phases: Phase[];
   optatives: Subject[];
   activities: Subject[];

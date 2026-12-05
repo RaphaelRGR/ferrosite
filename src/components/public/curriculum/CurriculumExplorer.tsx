@@ -2,10 +2,17 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { CURRICULUMS, type Subject, type SubjectCategory } from "@/content/curriculums";
+import { allSubjects, CURRICULUMS, type Subject, type SubjectCategory } from "@/content/curriculums";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { buildGraph, neighborhood, searchSubjects } from "@/lib/curriculum/graph";
+import {
+  completedHours, isSlot, mandatorySubjects, missingFor, optativeHoursDone, recommend, requiredOptativeHours,
+  statusOf, withPrerequisites, type Missing, type ProgressState, type SubjectStatus,
+} from "@/lib/curriculum/progress";
+import { useStoredProgress } from "@/lib/curriculum/progress-store";
+import { NextSemester } from "./NextSemester";
+import { ProgressPanel } from "./ProgressPanel";
 import { SubjectDialog } from "./SubjectDialog";
 
 type Labels = Dictionary["flowchart"];
@@ -60,6 +67,76 @@ export function CurriculumExplorer({ labels, locale }: { labels: Labels; locale:
   const boardRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef(new Map<string, HTMLButtonElement>());
   const headingId = useId();
+
+  // ─── Progresso do aluno (FLOW-003): só no navegador ─────────────────────────
+  const P = labels.progress;
+  const [stored, updateStored] = useStoredProgress(year);
+  const [announcement, setAnnouncement] = useState("");
+  const progress = useMemo<ProgressState>(
+    () => ({ done: new Set(stored.done.filter((id) => graph.byId.has(id))), extraOptativeHours: stored.extraOptativeHours }),
+    [stored, graph],
+  );
+  const statuses = useMemo(
+    () => new Map(allSubjects(curriculum).map((s) => [s.id, statusOf(graph, curriculum, s.id, progress)] as const)),
+    [curriculum, graph, progress],
+  );
+  const statusFor = (id: string): SubjectStatus => statuses.get(id) ?? "locked";
+  const recommendation = useMemo(
+    () => recommend(graph, curriculum, progress, { maxClasses: stored.maxClasses }),
+    [graph, curriculum, progress, stored.maxClasses],
+  );
+  const progressSummary = useMemo(() => {
+    const mandatory = mandatorySubjects(curriculum);
+    return {
+      mandatoryDone: mandatory.filter((s) => progress.done.has(s.id)).length,
+      mandatoryTotal: mandatory.length,
+      hoursDone: completedHours(curriculum, progress),
+      optativeDone: optativeHoursDone(curriculum, progress),
+      optativeRequired: requiredOptativeHours(curriculum),
+      available: [...mandatory, ...curriculum.optatives].filter((s) => statuses.get(s.id) === "available").length,
+    };
+  }, [curriculum, progress, statuses]);
+
+  const nameOf = useCallback((id: string) => `${id} ${graph.byId.get(id)?.shortName ?? ""}`.trim(), [graph]);
+  const describeMissing = useCallback(
+    (m: Missing) => [
+      ...m.pre.map(nameOf),
+      ...m.anyGroups.map((g) => P.missingAny.replace("{list}", g.map(nameOf).join(` ${P.or} `))),
+      ...(m.hours > 0 ? [P.missingHours.replace("{hours}", String(m.hours))] : []),
+    ].join("; "),
+    [P, nameOf],
+  );
+
+  const addDone = (ids: string[]) => updateStored((p) => ({ ...p, done: [...new Set([...p.done, ...ids])] }));
+  const toggleDone = (id: string) => {
+    if (isSlot({ id })) {
+      select(id);
+      setAnnouncement(P.slotHint);
+      return;
+    }
+    if (progress.done.has(id)) {
+      updateStored((p) => ({ ...p, done: p.done.filter((d) => d !== id) }));
+      setAnnouncement(P.unmarked.replace("{name}", nameOf(id)));
+      return;
+    }
+    if (statusFor(id) === "locked") {
+      select(id);
+      setAnnouncement(`${P.lockedHint.replace("{name}", nameOf(id))} ${describeMissing(missingFor(graph, curriculum, id, progress))}`);
+      return;
+    }
+    addDone([id]);
+    setAnnouncement(P.marked.replace("{name}", nameOf(id)));
+  };
+  const markWithPrerequisites = (id: string) => {
+    const ids = withPrerequisites(graph, id, progress);
+    addDone(ids);
+    setAnnouncement(P.markedMany.replace("{count}", String(ids.length)));
+  };
+  const markUpTo = (phase: number) => {
+    const ids = curriculum.phases.filter((p) => p.phase <= phase).flatMap((p) => p.subjects).filter((s) => !isSlot(s)).map((s) => s.id);
+    addDone(ids);
+    setAnnouncement(P.markedMany.replace("{count}", String(ids.filter((id) => !progress.done.has(id)).length)));
+  };
 
   const activeId = selectedId ?? previewId;
   const hood = useMemo(() => (activeId && graph.byId.has(activeId) ? neighborhood(graph, activeId) : null), [activeId, graph]);
@@ -174,8 +251,11 @@ export function CurriculumExplorer({ labels, locale }: { labels: Labels; locale:
       case "Home": e.preventDefault(); move(colIndex, 0); break;
       case "End": e.preventDefault(); move(colIndex, Number.MAX_SAFE_INTEGER); break;
       case "Escape": e.preventDefault(); select(null); break;
-      case "Enter":
       case " ":
+        e.preventDefault();
+        toggleDone(id);
+        break;
+      case "Enter":
         e.preventDefault();
         if (e.shiftKey) { select(id); setDialogId(id); } else select(id);
         break;
@@ -199,11 +279,11 @@ export function CurriculumExplorer({ labels, locale }: { labels: Labels; locale:
   };
 
   const stateClass: Record<ReturnType<typeof cardState>, string> = {
-    idle: "border-line bg-surface hover:border-line-strong",
-    selected: "border-action bg-surface ring-2 ring-action ring-offset-2 ring-offset-canvas z-20",
-    ancestor: "border-info bg-surface z-10",
-    descendant: "border-success bg-surface z-10",
-    dimmed: "border-line bg-surface opacity-40",
+    idle: "border-line hover:border-line-strong",
+    selected: "border-action ring-2 ring-action ring-offset-2 ring-offset-canvas z-20",
+    ancestor: "border-info z-10",
+    descendant: "border-success z-10",
+    dimmed: "border-line opacity-40",
   };
 
   return (
@@ -283,10 +363,40 @@ export function CurriculumExplorer({ labels, locale }: { labels: Labels; locale:
         )}
       </div>
 
+      <ProgressPanel
+        curriculum={curriculum}
+        summary={progressSummary}
+        extraOptativeHours={stored.extraOptativeHours}
+        labels={P}
+        onMarkUpTo={markUpTo}
+        onExtraHours={(h) => updateStored((p) => ({ ...p, extraOptativeHours: Math.min(1000, Math.max(0, Math.round(h))) }))}
+        onReset={() => { updateStored((p) => ({ ...p, done: [], extraOptativeHours: 0 })); setAnnouncement(P.resetDone); }}
+      />
+
       {/* ─── Seleção atual (anúncio + ações) ─── */}
       <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <p aria-live="polite" className="text-sm font-bold">{summary}</p>
-        <div className="flex gap-2">
+        <div className="flex flex-col gap-1">
+          <p aria-live="polite" className="text-sm font-bold">{summary}</p>
+          {selectedId && (
+            <SelectionStatus
+              status={statusFor(selectedId)}
+              slot={isSlot({ id: selectedId })}
+              missing={statusFor(selectedId) === "locked" ? describeMissing(missingFor(graph, curriculum, selectedId, progress)) : ""}
+              labels={P}
+            />
+          )}
+          <p aria-live="polite" className="sr-only">{announcement}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {selectedId && !isSlot({ id: selectedId }) && (
+            statusFor(selectedId) === "locked" ? (
+              <button type="button" onClick={() => markWithPrerequisites(selectedId)} className={toolBtn}>{P.markWithPrereqs}</button>
+            ) : (
+              <button type="button" onClick={() => toggleDone(selectedId)} aria-pressed={progress.done.has(selectedId)} className={toolBtn}>
+                {progress.done.has(selectedId) ? P.unmark : P.markDone}
+              </button>
+            )
+          )}
           <button type="button" disabled={!selectedId} onClick={() => selectedId && setDialogId(selectedId)} className={`${toolBtn} disabled:opacity-40`}>
             {labels.details}
           </button>
@@ -344,9 +454,11 @@ export function CurriculumExplorer({ labels, locale }: { labels: Labels; locale:
                     </h3>
                     {col.subjects.map((s, rowIndex) => {
                       const st = cardState(s.id);
+                      const ps = statusFor(s.id);
+                      const slot = isSlot(s);
                       return (
+                        <div key={s.id} className="relative">
                         <button
-                          key={s.id}
                           type="button"
                           ref={(el) => { if (el) cardRefs.current.set(s.id, el); else cardRefs.current.delete(s.id); }}
                           onClick={() => (selectedId === s.id ? setDialogId(s.id) : select(s.id))}
@@ -355,17 +467,27 @@ export function CurriculumExplorer({ labels, locale }: { labels: Labels; locale:
                           onFocus={() => !selectedId && setPreviewId(s.id)}
                           onKeyDown={(e) => onCardKeyDown(e, colIndex, rowIndex, s.id)}
                           aria-pressed={selectedId === s.id}
-                          aria-label={`${s.id} ${s.name}, ${s.hours} ${labels.hours}${st === "ancestor" ? `, ${labels.ancestor}` : st === "descendant" ? `, ${labels.descendant}` : ""}`}
-                          className={`relative flex min-h-[84px] flex-col gap-1 rounded-lg border p-2.5 text-left text-fg transition-[opacity,border-color] duration-150 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${stateClass[st]}`}
+                          aria-label={`${s.id} ${s.name}, ${s.hours} ${labels.hours}, ${P.status[ps]}${st === "ancestor" ? `, ${labels.ancestor}` : st === "descendant" ? `, ${labels.descendant}` : ""}`}
+                          className={`relative flex min-h-[84px] w-full flex-col gap-1 rounded-lg border p-2.5 pr-9 text-left transition-[opacity,border-color,background-color] duration-150 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${stateClass[st]} ${progressClass[ps]}`}
                           style={{ borderTopWidth: 4, borderTopColor: CAT_COLORS[s.cat] }}
                         >
-                          <span className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-2">
                             <span className="font-mono text-[10px] font-bold text-fg-muted">{s.id}</span>
                             {s.ext && <span className="rounded bg-action px-1 text-[9px] font-black text-fg-on-action">EXT</span>}
                           </span>
                           <span className="text-[12px] font-bold leading-snug">{s.shortName}</span>
-                          <span className="mt-auto text-[10px] font-bold text-fg-muted">{s.hours} {labels.hours}</span>
+                          <span className="mt-auto flex items-center justify-between gap-1 text-[10px] font-bold text-fg-muted">
+                            <span>{s.hours} {labels.hours}</span>
+                            {ps === "available" && !slot && <span className="text-success">{P.statusShort.available}</span>}
+                          </span>
                         </button>
+                        <DoneToggle
+                          status={ps}
+                          slot={slot}
+                          label={(progress.done.has(s.id) ? P.toggleUndo : ps === "locked" ? P.toggleLocked : P.toggle).replace("{name}", `${s.id} ${s.shortName}`)}
+                          onToggle={() => toggleDone(s.id)}
+                        />
+                        </div>
                       );
                     })}
                   </div>
@@ -386,15 +508,22 @@ export function CurriculumExplorer({ labels, locale }: { labels: Labels; locale:
                   const st = cardState(s.id);
                   return (
                     <li key={s.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+                      <DoneToggle
+                        status={statusFor(s.id)}
+                        slot={isSlot(s)}
+                        inline
+                        label={(progress.done.has(s.id) ? P.toggleUndo : statusFor(s.id) === "locked" ? P.toggleLocked : P.toggle).replace("{name}", `${s.id} ${s.shortName}`)}
+                        onToggle={() => toggleDone(s.id)}
+                      />
                       <button
                         type="button"
                         onClick={() => (selectedId === s.id ? setDialogId(s.id) : select(s.id))}
                         aria-pressed={selectedId === s.id}
-                        className={`rounded text-left font-bold underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${st === "selected" ? "text-link" : ""}`}
+                        className={`min-w-0 basis-[calc(100%-2.75rem)] rounded text-left font-bold underline-offset-4 hover:underline sm:basis-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus ${st === "selected" ? "text-link" : ""}`}
                       >
                         <span className="font-mono text-xs text-fg-muted">{s.id}</span> {s.name}
                       </button>
-                      <span className="text-xs text-fg-muted">{s.hours} {labels.hours} · {labels.categories[s.cat]}</span>
+                      <span className="text-xs text-fg-muted">{s.hours} {labels.hours} · {labels.categories[s.cat]} · <span className={statusFor(s.id) === "available" ? "font-bold text-success" : ""}>{P.status[statusFor(s.id)]}</span></span>
                       {(s.pre.length > 0 || s.preAny.length > 0) && (
                         <span className="text-xs text-fg-muted">
                           {labels.prerequisites}: {[...s.pre, ...s.preAny.map((g) => `(${g.join(" / ")})`)].join(", ")}
@@ -411,9 +540,25 @@ export function CurriculumExplorer({ labels, locale }: { labels: Labels; locale:
         </div>
       )}
 
+      <NextSemester
+        recommendation={recommendation}
+        graph={graph}
+        labels={labels.next}
+        hoursLabel={labels.hours}
+        maxClasses={stored.maxClasses}
+        nothingMarked={progress.done.size === 0 && progress.extraOptativeHours === 0}
+        onMaxClasses={(n) => updateStored((p) => ({ ...p, maxClasses: n }))}
+        onOpen={(id) => { select(id); setDialogId(id); }}
+      />
+
       {/* ─── Legenda ─── */}
       <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4 text-sm">
         <p className="text-sm font-bold text-fg">{labels.legend}</p>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          <li className="flex items-center gap-2"><span aria-hidden="true" className={`inline-flex size-5 items-center justify-center rounded-full border ${toggleClass.done}`}><CheckIcon /></span> {P.status.done}</li>
+          <li className="flex items-center gap-2"><span aria-hidden="true" className={`inline-flex size-5 items-center justify-center rounded-full border ${toggleClass.available}`} /> {P.status.available}</li>
+          <li className="flex items-center gap-2"><span aria-hidden="true" className={`inline-flex size-5 items-center justify-center rounded-full border ${toggleClass.locked}`}><LockIcon /></span> {P.status.locked}</li>
+        </ul>
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           <li className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-6 rounded border-2 border-action" /> {labels.selected}</li>
           <li className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-6 rounded border-2 border-info" /> {labels.ancestor}</li>
@@ -441,11 +586,82 @@ export function CurriculumExplorer({ labels, locale }: { labels: Labels; locale:
         subject={dialogId ? graph.byId.get(dialogId) ?? null : null}
         graph={graph}
         labels={labels}
+        status={dialogId ? statusFor(dialogId) : "locked"}
+        missing={dialogId && statusFor(dialogId) === "locked" ? describeMissing(missingFor(graph, curriculum, dialogId, progress)) : ""}
+        external={dialogId ? missingFor(graph, curriculum, dialogId, progress).external : []}
+        done={progress.done}
+        onToggle={toggleDone}
+        onMarkWithPrereqs={markWithPrerequisites}
         onClose={() => setDialogId(null)}
         onSelect={(id) => { select(id); setDialogId(id); }}
       />
     </section>
   );
+}
+
+/** Fundo por progresso (a borda continua com a seleção/vizinhança). */
+const progressClass: Record<SubjectStatus, string> = {
+  done: "bg-[color-mix(in_srgb,var(--status-success)_14%,var(--bg-surface))] text-fg",
+  available: "bg-surface text-fg",
+  locked: "bg-surface text-fg-muted",
+};
+
+const toggleClass: Record<SubjectStatus, string> = {
+  done: "border-success bg-success text-fg-on-action",
+  available: "border-success bg-surface text-success",
+  locked: "border-line-strong bg-canvas text-fg-muted",
+};
+
+function CheckIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+      <path d="m5 12 5 5L20 7" />
+    </svg>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </svg>
+  );
+}
+
+/** Marcador "cursada": liberada = círculo vazio; cursada = check; trancada = cadeado (clicar mostra o que falta). */
+function DoneToggle({ status, slot, label, inline = false, onToggle }: { status: SubjectStatus; slot: boolean; label: string; inline?: boolean; onToggle: () => void }) {
+  if (slot) {
+    return (
+      <span aria-hidden="true" className={`${inline ? "" : "absolute right-2 top-3"} inline-flex size-7 items-center justify-center rounded-full border ${toggleClass[status]}`}>
+        {status === "done" ? <CheckIcon /> : null}
+      </span>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={label}
+      aria-pressed={status === "done"}
+      title={label}
+      className={`${inline ? "" : "absolute right-1.5 top-2.5 z-[25]"} inline-flex size-8 shrink-0 items-center justify-center rounded-full border-2 transition-colors hover:border-action focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus motion-reduce:transition-none ${toggleClass[status]}`}
+    >
+      {status === "done" ? <CheckIcon /> : status === "locked" ? <LockIcon /> : null}
+    </button>
+  );
+}
+
+function SelectionStatus({ status, slot, missing, labels }: { status: SubjectStatus; slot: boolean; missing: string; labels: Dictionary["flowchart"]["progress"] }) {
+  if (slot) return <p className="text-sm text-fg-muted">{labels.slotHint}</p>;
+  if (status === "locked") {
+    return (
+      <p className="text-sm">
+        <span className="font-bold">{labels.missingTitle}</span> {missing}
+      </p>
+    );
+  }
+  return <p className={`text-sm ${status === "available" ? "text-success" : "text-fg-muted"}`}>{labels.status[status]}</p>;
 }
 
 const toolBtn =

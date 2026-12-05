@@ -208,3 +208,10 @@ Não bloqueiam BASE-001, shells, tokens, testes ou protótipo com fixtures isola
 - **Pendente:**
   - fotos de projetos (capa pelo Portal) e de laboratórios (portfólio oficial, se a coordenação autorizar, ou Drive);
   - aprovação do usuário para o merge no `main`.
+
+## FLOW-003 (2026-12-05)
+
+- **Progresso só no navegador:** as marcações do aluno ficam em `localStorage`, sem conta e sem envio ao servidor (o site público não coleta dados pessoais).
+- **Trancada não se marca direto:** o cadeado mostra o que falta; "Marcar com os pré-requisitos" marca a cadeia inteira (cobre quem tem quebra de pré-requisito ou equivalência). Desmarcar não desmarca as dependentes.
+- **Sugestão:** teto de aulas semanais escolhido pelo aluno (16 a 28, faixa do PDF); prioridade para pendências de fases anteriores e caminho crítico; optativas a partir do 1º slot (2016) ou da 6ª fase (demais). Não conhece oferta de turmas nem horários: o texto manda conferir no CAGR e com a coordenação.
+- **Pendente da coordenação:** 2012 não informa horas de optativas no PDF (a barra mostra só o que foi cursado); confirmar a regra dos blocos I a IV de 2016 e se as 450 h/a de extensão de 2025 devem entrar no acompanhamento.

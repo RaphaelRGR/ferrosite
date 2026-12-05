@@ -10,11 +10,12 @@
     "sha256": "b4437988572c81b682899b2b3fff412f1fb4d3219c096bd7df49741360a54685",
     "title": "604 - ENGENHARIA FERROVIÁRIA E METROVIÁRIA [Campus Joinville]",
     "curriculumCode": "20251",
-    "extractedAt": "2026-09-15",
+    "extractedAt": "2026-12-05",
     "tool": "scripts/curriculum_from_pdf.py"
   },
   "prerequisitesSource": "pdf",
   "unknownPrerequisites": [],
+  "optativeHours": 108,
   "phases": [
     {
       "phase": 1,
@@ -92,7 +93,7 @@
         },
         {
           "id": "EMB5540",
-          "name": "Introdução à Engenharia Ferroviária e",
+          "name": "Introdução à Engenharia Ferroviária e Metroviária (EXT 36h-a)",
           "shortName": "Intro. Eng. Ferroviária",
           "cat": "railway",
           "hours": 72,
@@ -264,7 +265,7 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Introdução à matemática computacional, erros e aritmética de ponto flutuante. Solução de equações algébricas e transcendentais. Solução de sistemas de equações lineares, métodos diretos e iterativos. Solução de sistemas de equações não-lineares. Interpolação. Ajuste de curvas. Integração numérica. ehEMB5005"
+          "syllabus": "Introdução à matemática computacional, erros e aritmética de ponto flutuante. Solução de equações algébricas e transcendentais. Solução de sistemas de equações lineares, métodos diretos e iterativos. Solução de sistemas de equações não-lineares. Interpolação. Ajuste de curvas. Integração numérica."
         },
         {
           "id": "EMB5030",
@@ -317,7 +318,7 @@
         },
         {
           "id": "EMB5059",
-          "name": "Metodologia de Projeto (EXT 18h-a) 720 hs Ob",
+          "name": "Metodologia de Projeto (EXT 18h-a)",
           "shortName": "Metodologia de Projeto",
           "cat": "project",
           "hours": 72,
@@ -326,7 +327,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": true,
-          "syllabus": "Introdução: contexto e importância do projeto de produtos. Modelos do processo e planejamento do projeto de produtos/serviços. Métodos e ferramentas para a especificação de problemas de projeto e de concepção de produtos/serviços. Projeto preliminar: modelagem, análise e simulação de soluções de projeto. Projeto detalhado. Técnicas de prototipagem. Desenvolvimento de projetos com a Comunidade. Técnicas e conceitos de Desenho Universal em projetos de engenharia."
+          "syllabus": "Introdução: contexto e importância do projeto de produtos. Modelos do processo e planejamento do projeto de produtos/serviços. Métodos e ferramentas para a especificação de problemas de projeto e de concepção de produtos/serviços. Projeto preliminar: modelagem, análise e simulação de soluções de projeto. Projeto detalhado. Técnicas de prototipagem. Desenvolvimento de projetos com a Comunidade. Técnicas e conceitos de Desenho Universal em projetos de engenharia.",
+          "minHours": 720,
+          "minHoursScope": "mandatory"
         }
       ]
     },
@@ -584,7 +587,7 @@
         },
         {
           "id": "EMB5120",
-          "name": "Gestão e Organização 1400 hs Ob",
+          "name": "Gestão e Organização",
           "shortName": "Gestão e Organização",
           "cat": "mgmt",
           "hours": 72,
@@ -593,7 +596,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Histórico da teoria geral da administração. Abordagens básicas e evolução do pensamento administrativo. Conceito de Administração e funções administrativas. Gestão da Produção e Operações. Estratégia de Produção e Operações. Noções de Planejamento e Controle da Produção. Just in Time e Operações Enxutas. Gestão da Qualidade. Gestão de Pessoas. Noções de Empreendedorismo."
+          "syllabus": "Histórico da teoria geral da administração. Abordagens básicas e evolução do pensamento administrativo. Conceito de Administração e funções administrativas. Gestão da Produção e Operações. Estratégia de Produção e Operações. Noções de Planejamento e Controle da Produção. Just in Time e Operações Enxutas. Gestão da Qualidade. Gestão de Pessoas. Noções de Empreendedorismo.",
+          "minHours": 1400,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5123",
@@ -631,7 +636,7 @@
         },
         {
           "id": "EMB5543",
-          "name": "Vagões Ferroviários e Carros de",
+          "name": "Vagões Ferroviários e Carros de Passageiros",
           "shortName": "Vagões e Carros",
           "cat": "railway",
           "hours": 72,
@@ -667,7 +672,7 @@
             "EMB5536"
           ],
           "ext": false,
-          "syllabus": "Introdução às Características do Material Rodante e aos Elementos da Via Permanente. Teoria do Contato Roda-Trilho. Conceitos de Dinâmica de Corpos Rígidos. Forças de Resistência ao Movimento: Normais e Ocasionais. Trabalho, Potência e Torque: Esforço de Tração e Frenagem. Fundamentos de Material Rodante e Via Permanente referente à Dinâmica Longitudinal para Transporte de Passageiros. Limites para Velocidades em Via Permanente. Princípios da Modelagem da Dinâmica Longitudinal Ferroviária e Metroviária. ehEMB5535 ehEMB5542"
+          "syllabus": "Introdução às Características do Material Rodante e aos Elementos da Via Permanente. Teoria do Contato Roda-Trilho. Conceitos de Dinâmica de Corpos Rígidos. Forças de Resistência ao Movimento: Normais e Ocasionais. Trabalho, Potência e Torque: Esforço de Tração e Frenagem. Fundamentos de Material Rodante e Via Permanente referente à Dinâmica Longitudinal para Transporte de Passageiros. Limites para Velocidades em Via Permanente. Princípios da Modelagem da Dinâmica Longitudinal Ferroviária e Metroviária."
         },
         {
           "id": "EMB5545",
@@ -754,7 +759,7 @@
         },
         {
           "id": "EMB5961",
-          "name": "Engenharia Econômica 1800 hs Ob",
+          "name": "Engenharia Econômica",
           "shortName": "Engenharia Econômica",
           "cat": "mgmt",
           "hours": 54,
@@ -765,7 +770,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Fundamentos de economia. Princípios básicos de Engenharia Econômica. Matemática financeira. Investimento e modalidades de financiamento. Bases para comparação de alternativas de investimento. Impostos e depreciação. Análise da relação: custo x volume x lucro (ACVL). Análise de sensibilidade. Análise de substituição de equipamentos. Análise de alternativas sob condições de risco e incerteza. Tópicos de Finanças e investimentos. Utilização de simulação na Engenharia Econômica em estudo de caso."
+          "syllabus": "Fundamentos de economia. Princípios básicos de Engenharia Econômica. Matemática financeira. Investimento e modalidades de financiamento. Bases para comparação de alternativas de investimento. Impostos e depreciação. Análise da relação: custo x volume x lucro (ACVL). Análise de sensibilidade. Análise de substituição de equipamentos. Análise de alternativas sob condições de risco e incerteza. Tópicos de Finanças e investimentos. Utilização de simulação na Engenharia Econômica em estudo de caso.",
+          "minHours": 1800,
+          "minHoursScope": "mandatory"
         }
       ]
     },
@@ -787,7 +794,7 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Conceito de inovação. Tipos de inovação. Estratégias de Inovação. A inovação como um processo organizacional. Mecanismos de fomento e cooperação em pesquisa e desenvolvimento. Empreendedorismo. Características, tipos e habilidades do empreendedor. Plano de Negócios: etapas, processos e elaboração. ehEMB5120"
+          "syllabus": "Conceito de inovação. Tipos de inovação. Estratégias de Inovação. A inovação como um processo organizacional. Mecanismos de fomento e cooperação em pesquisa e desenvolvimento. Empreendedorismo. Características, tipos e habilidades do empreendedor. Plano de Negócios: etapas, processos e elaboração."
         },
         {
           "id": "EMB5547",
@@ -806,7 +813,7 @@
             "EMB5512"
           ],
           "ext": false,
-          "syllabus": "Conceitos básicos de manutenção, confiabilidade e mantenabilidade. Tipos de manutenção: corretiva, preventiva e preditiva. Análise e Interpretação de Falhas Mecânicas: Fractografia, Princípios da Mecânica da Fratura, Falhas por Fadiga, Fluência, Desgaste e Corrosão. Técnicas preditivas de manutenção. Manutenção e reparo de componentes e sistemas ferroviários: caldeiraria, freios, truques e rodeiros e sistemas eletromecânicos. Oficinas para material rodante: instalações, equipamentos e organização de oficinas. ehEMB5542"
+          "syllabus": "Conceitos básicos de manutenção, confiabilidade e mantenabilidade. Tipos de manutenção: corretiva, preventiva e preditiva. Análise e Interpretação de Falhas Mecânicas: Fractografia, Princípios da Mecânica da Fratura, Falhas por Fadiga, Fluência, Desgaste e Corrosão. Técnicas preditivas de manutenção. Manutenção e reparo de componentes e sistemas ferroviários: caldeiraria, freios, truques e rodeiros e sistemas eletromecânicos. Oficinas para material rodante: instalações, equipamentos e organização de oficinas."
         },
         {
           "id": "EMB5550",
@@ -874,7 +881,7 @@
         },
         {
           "id": "EMB5557",
-          "name": "Planejamento do Projeto de Fim de Curso -",
+          "name": "Planejamento do Projeto de Fim de Curso - PFC",
           "shortName": "Planejamento PFC",
           "cat": "project",
           "hours": 36,
@@ -883,7 +890,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "A pesquisa e o método científico. Formulação do problema de pesquisa. Construção de hipóteses. Tipos e características da pesquisa. Elaboração de projetos de pesquisa. Nesta etapa será proposto o projeto para o trabalho de conclusão do curso, tendo o seguinte conteúdo: Título, tema, problematização, hipóteses, objetivos, justificativa, fundamentação teórica, metodologia, resultados esperados, cronograma e relação das principais referências"
+          "syllabus": "A pesquisa e o método científico. Formulação do problema de pesquisa. Construção de hipóteses. Tipos e características da pesquisa. Elaboração de projetos de pesquisa. Nesta etapa será proposto o projeto para o trabalho de conclusão do curso, tendo o seguinte conteúdo: Título, tema, problematização, hipóteses, objetivos, justificativa, fundamentação teórica, metodologia, resultados esperados, cronograma e relação das principais referências",
+          "minHours": 2592,
+          "minHoursScope": "mandatory"
         }
       ]
     },
@@ -991,7 +1000,7 @@
       "subjects": [
         {
           "id": "EMB5599",
-          "name": "Estágio Curricular Obrigatório 3942 hs Ob",
+          "name": "Estágio Curricular Obrigatório",
           "shortName": "Estágio Obrigatório",
           "cat": "railway",
           "hours": 216,
@@ -1000,7 +1009,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Estágio Curricular Obrigatório"
+          "syllabus": "Estágio Curricular Obrigatório",
+          "minHours": 3942,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5598",
