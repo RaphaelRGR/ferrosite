@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/config";
 import { institutionalDate } from "@/i18n/format";
 import { compareHighlights, HIGHLIGHT_KINDS, type HighlightKind } from "@/lib/portal/highlights";
 import { listPublicProjects, listPublicYearHighlights, listPublished, publicCoverId, publicCoverIds, publicGallery, type PublicGalleryItem, type PublicProject, type PublicYearHighlightRow, type PublishedItem } from "./public";
+import { retroPlaces, type RetroPlace } from "./places";
 
 /**
  * Retrospectiva do ano (RETRO-001, RETRO-002): tudo o que o curso fez no ano, para
@@ -137,6 +138,8 @@ export interface Retrospective {
   highlights: RetroHighlight[];
   /** Fotos para o mosaico da capa e do encerramento (capas primeiro). */
   mosaic: Array<{ fileId: string; alt: string }>;
+  /** Cidades e empresas do ano (RETRO-003), tiradas das experiências publicadas. */
+  places: RetroPlace[];
 }
 
 export function retroStats(chapters: RetroChapter[], projects: PublicProject[], highlights: RetroHighlight[] = []): RetroStats {
@@ -199,7 +202,8 @@ export async function loadRetrospective(locale: Locale, year: number): Promise<R
   for (const c of chapters) if (c.coverId) mosaic.push({ fileId: c.coverId, alt: c.item.cover_alt });
   for (const c of chapters) for (const p of c.photos.slice(0, 2)) mosaic.push({ fileId: p.fileId, alt: p.alt });
   const unique = [...new Map(mosaic.map((m) => [m.fileId, m])).values()];
-  return { year, chapters, projects, projectCovers, highlights, stats: retroStats(chapters, projects, highlights), mosaic: unique.slice(0, 18) };
+  const places = retroPlaces(chapters.map((c) => ({ slug: c.item.slug, title: c.item.title, summary: c.item.summary, event_place: c.item.event_place, date: c.date })));
+  return { year, chapters, projects, projectCovers, highlights, stats: retroStats(chapters, projects, highlights), mosaic: unique.slice(0, 18), places };
 }
 
 /** Resumo de um ano para os cartões (Curso e índice das retrospectivas). */

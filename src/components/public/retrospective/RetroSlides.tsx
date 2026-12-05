@@ -11,6 +11,7 @@ import { LOCALE_TAGS, localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/i18n/format";
 import { mediaImage, mediaSrcSet, mediaUrl } from "@/lib/content/media";
+import { retroOrgs } from "@/lib/content/places";
 import { shortTitle, type RetroStats, type Retrospective } from "@/lib/content/retrospective";
 import type { ShortVideo } from "@/lib/content/videos";
 import { CountUp } from "./CountUp";
@@ -54,7 +55,10 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
   const dateLabel = (iso: string) => formatDate(locale, new Date(iso), { day: "numeric", month: "long" });
   const { highlights } = retro;
   // capítulos começam depois de capa, números, marcos (se houver) e linha (se houver)
-  const chapterSlide = (i: number) => 2 + (highlights.length > 0 ? 1 : 0) + (chapters.length > 0 ? 1 : 0) + i + 1;
+  const places = retro.places;
+  const orgs = retroOrgs(places);
+  const hasRoute = places.length >= 2;
+  const chapterSlide = (i: number) => 2 + (highlights.length > 0 ? 1 : 0) + (hasRoute ? 1 : 0) + (chapters.length > 0 ? 1 : 0) + i + 1;
 
   // 1. Capa
   add(
@@ -162,6 +166,40 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
             </li>
           ))}
         </ul>
+      </div>,
+    );
+  }
+
+  // 3b. Por onde passamos (cidades como estações e as empresas do ano)
+  if (hasRoute) {
+    const routeTitle = fill(t.placesTitle, { year });
+    add(
+      routeTitle,
+      <div className="mx-auto w-full max-w-7xl">
+        <p className="retro-badge" data-enter>
+          {fill(t.placesCount, { places: places.length, orgs: orgs.length })}
+        </p>
+        <h2 className="t-title mt-4 font-black" data-enter style={d(1)}>
+          {routeTitle}
+        </h2>
+        <ol className="retro-route mt-10">
+          {places.map((p, i) => (
+            <li key={p.name} className="retro-route-stop" data-home={p.home || undefined} data-enter style={d(i + 2)}>
+              <span aria-hidden="true" className="retro-route-dot">{p.home ? "★" : i}</span>
+              <p className="text-xs font-bold uppercase tracking-wide retro-muted">{p.home ? t.placesHome : new Intl.DateTimeFormat(LOCALE_TAGS[locale], { month: "long", timeZone: "America/Sao_Paulo" }).format(new Date(p.firstDate))}</p>
+              <p className="mt-1 text-2xl font-black leading-tight">{p.name}</p>
+              {p.orgs.length > 0 && (
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {p.orgs.map((o) => (
+                    <li key={o.key} className="retro-badge" title={o.full}>
+                      {o.name}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
       </div>,
     );
   }
@@ -315,8 +353,8 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
       </p>
       <div className="relative my-4 h-14 w-full max-w-xl overflow-hidden" aria-hidden="true" data-enter style={d(3)}>
         <span className="absolute inset-x-0 bottom-1 h-1.5 border-y border-[#4a5058]" />
-        <span className="retro-closing-train absolute bottom-2 w-20 retro-accent">
-          <Locomotive running className="w-full" />
+        <span className="retro-closing-train absolute bottom-1 w-40">
+          <Locomotive running cars={2} className="w-full" />
         </span>
       </div>
       <nav aria-label={t.closingLinks} className="flex flex-wrap justify-center gap-3" data-enter style={d(4)}>

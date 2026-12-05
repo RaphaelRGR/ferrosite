@@ -46,6 +46,8 @@ export function RetroDeck({ slides, titles, labels }: { slides: ReactNode[]; tit
   const [fullscreen, setFullscreen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [moving, setMoving] = useState(false);
+  // sentido da última troca (1 = avançou): a cortina laranja passa no mesmo sentido
+  const [dir, setDir] = useState<1 | -1>(1);
   const inView = useRef(false);
   const touch = useRef<{ x: number; y: number } | null>(null);
 
@@ -53,6 +55,7 @@ export function RetroDeck({ slides, titles, labels }: { slides: ReactNode[]; tit
     (to: number) => {
       const next = Math.max(0, Math.min(total - 1, to));
       if (next === index) return;
+      setDir(next > index ? 1 : -1);
       setIndex(next);
       setMoving(true);
       history.replaceState(null, "", next === 0 ? location.pathname + location.search : `#s-${next + 1}`);
@@ -194,6 +197,7 @@ export function RetroDeck({ slides, titles, labels }: { slides: ReactNode[]; tit
       data-deck={enhanced ? "on" : "off"}
       data-settled={settled}
       data-moving={moving}
+      data-dir={dir === 1 ? "next" : "prev"}
       role="region"
       aria-roledescription="carousel"
       aria-label={labels.deckLabel}
@@ -244,6 +248,16 @@ export function RetroDeck({ slides, titles, labels }: { slides: ReactNode[]; tit
           );
         })}
       </div>
+
+      {/* troca de slide: faixa laranja com o trem do curso cruzando o palco */}
+      {enhanced && moving && (
+        <div key={index} className="retro-wipe" aria-hidden="true">
+          <span className="retro-wipe-band" />
+          <span className="retro-wipe-train">
+            <Locomotive running cars={1} steam={false} className="w-full" />
+          </span>
+        </div>
+      )}
 
       {enhanced && (
         <div className="retro-controls">

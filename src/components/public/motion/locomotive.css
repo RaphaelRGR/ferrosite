@@ -1,0 +1,39 @@
+/* Trem do curso (Locomotive.tsx): cores próprias, as mesmas em fundo claro e escuro.
+   Laranja e amarelo do logo; partes escuras em marrom quase preto (não some no fundo claro). */
+.loco {
+  vertical-align: bottom; /* sem o vão da linha de base: as rodas assentam no trilho */
+  --loco-body: #e84e1b;
+  --loco-car: #f06a36;
+  --loco-roof: #b8380c;
+  --loco-shine: #ffb08a;
+  --loco-stripe: #ffd43b;
+  --loco-light: #ffe45c;
+  --loco-glass: #1f2933;
+  --loco-glass-light: #fff1e6;
+  --loco-frame: #3a2a22;
+  --loco-wheel: #2a201b;
+  --loco-rim: #c9b8ad;
+  --loco-rail: #9a8f88;
+}
+
+/* fumacinha neutra: aparece no fundo claro e no escuro */
+.loco .steam i { background: radial-gradient(circle, rgb(168 158 150 / 0.75), transparent 70%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .loco-wheel { transform-box: fill-box; transform-origin: center; }
+  .loco:hover .loco-wheel, .loco-run .loco-wheel { animation: loco-wheel 0.7s linear infinite; }
+  @keyframes loco-wheel { to { transform: rotate(360deg); } }
+
+  /* balanço leve da caixa sobre os truques */
+  .loco-run .loco-body { animation: loco-bob 0.42s ease-in-out infinite alternate; }
+  @keyframes loco-bob { from { transform: translateY(0); } to { transform: translateY(-0.7px); } }
+
+  /* farol pulsando */
+  .loco-glow { transform-box: fill-box; transform-origin: center; }
+  .loco-run .loco-glow { animation: loco-glow 1.6s ease-in-out infinite; }
+  @keyframes loco-glow { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 0.55; transform: scale(1.25); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loco .steam { display: none; }
+}

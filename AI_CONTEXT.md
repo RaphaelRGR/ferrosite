@@ -171,6 +171,7 @@ de terceiros além do Supabase.
   começo do título (`lib/portal/experiences.ts` ↔ `experienceKind`). Mexer em fotos/capa/texto volta
   a rascunho até "Atualizar no site".
 - **Retrospectiva** (RETRO-002): fora do menu, dentro do Curso. Marcos do ano (conquistas, parcerias, viagens, editais) nascem rascunho em `/portal/retrospectiva` e só vão ao site publicados; regras puras em `lib/portal/highlights.ts`. Texto com `[CONTEÚDO PENDENTE]` não publica. EN só com título EN.
+- **Retrospectiva na Home** (RETRO-003): a do ano abre o site (`HomeRetroBanner`); "Por onde passamos" sai de `lib/content/places.ts` (cidade = fim do local publicado; empresa só se citada no texto, lista `KNOWN_ORGS`). O trem do site é `motion/Locomotive.tsx` (cores próprias, `cars` para vagões).
 - **Calendário** (CAL-001): `lib/calendar/rail.ts` (puro) + `guard_rail_event_window` (janela de anos).
   País em código ISO (nome traduzido por `Intl.DisplayNames`).
 - **Excluir conta** (ACC-001): só admin, só conta desativada, nunca a própria. `erase_profile()` remove o perfil ou, se houver histórico, anonimiza ("Conta excluída", sem e-mail); depois o servidor apaga o login no Auth (service role). `profile` não tem mais FK para `auth.users`.

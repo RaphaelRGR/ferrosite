@@ -302,3 +302,10 @@ Relatório: `docs/baseline/RETRO-002-relatorio.md`.
 - Nova página clara e animada por rolagem; a apresentação em slides continua em `/apresentacao`.
 - Marcos do ano cadastrados pela coordenação no Portal (`/portal/retrospectiva`), com rascunho, publicação e auditoria. Migration `20261203000100` (aplicar com `npm run db:push`).
 - Oito rascunhos de 2026 tirados do Drive em `supabase/imports/`.
+
+## Estado após RETRO-003 (2026-12-05)
+
+Relatório: `docs/baseline/RETRO-003-relatorio.md`.
+- A Retrospectiva do ano abre a Home (primeira dobra), com logo, fotos, números e paradas do ano.
+- Trem do site redesenhado (laranja e amarelo do logo, com vagões); transições animadas na página e na apresentação.
+- Nova seção e slide "Por onde passamos": cidades e empresas tiradas das experiências publicadas.

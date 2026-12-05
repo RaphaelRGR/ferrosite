@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { PendingSection } from "@/components/editorial/PendingContent";
 import { CourseFronts, ExperiencesPreview, FeaturedProjects, HomeHero, IndicatorsStrip, NewsPreview, PartnersStrip } from "@/components/public/home/HomeSections";
 import { HomeExperiences } from "@/components/public/home/HomeExperiences";
+import { HomeRetroBanner } from "@/components/public/home/HomeRetroBanner";
+import { loadRetrospective } from "@/lib/content/retrospective";
 import { ResearchTeaser } from "@/components/public/home/ResearchTeaser";
 import { UpcomingEvents } from "@/components/public/home/UpcomingEvents";
-import { DEFAULT_LOCALE, hasLocale } from "@/i18n/config";
+import { DEFAULT_LOCALE, hasLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { shareImageUrl } from "@/lib/content/media";
 import { institutionalToday, upcomingEvents } from "@/lib/calendar/rail";
@@ -42,9 +44,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const sortedExperiences = [...experiences].sort((a, b) => (b.event_at ?? b.published_at).localeCompare(a.event_at ?? a.published_at)).slice(0, 5);
   const [covers, projectCovers] = await Promise.all([publicCoverIds(sortedExperiences), publicCoverIds(visibleProjects.map((p) => ({ id: p.id, cover_file_id: p.cover_file_id })))]);
   const today = institutionalToday();
+  // RETRO-003: a Retrospectiva do ano abre o site (em janeiro, ainda a do ano que acabou).
+  const retro = await homeRetrospective(l, Number(today.slice(0, 4)), Number(today.slice(5, 7)));
 
   return (
     <>
+      {retro && <HomeRetroBanner retro={retro} locale={l} dict={dict} />}
       <HomeHero locale={l} dict={dict.home.hero} hero={hero} />
       <HomeExperiences locale={l} dict={dict.home.experiences} items={sortedExperiences} covers={covers} cardDict={dict.experiences} />
       <UpcomingEvents locale={l} dict={dict.home.upcoming} regions={dict.calendar.regions} events={upcomingEvents(railEvents, today)} year={Number(today.slice(0, 4))} />
@@ -65,4 +70,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       )}
     </>
   );
+}
+
+async function homeRetrospective(locale: Locale, year: number, month: number) {
+  const current = await loadRetrospective(locale, year);
+  if (current || month > 1) return current;
+  return loadRetrospective(locale, year - 1);
 }

@@ -1,0 +1,149 @@
+/* "Por onde passamos" (RetroRoute.tsx, RETRO-003): faixa escura com as cidades como estações de metrô,
+   o trem do curso andando pela linha com a rolagem e a parede das empresas rolando devagar.
+   Pares de cor AA do quadro de partidas (--board-*). Movimento só com prefers-reduced-motion: no-preference. */
+
+.rp-route {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(232 78 27 / 0.28), transparent 65%),
+    radial-gradient(40rem 24rem at -10% 110%, rgb(255 212 59 / 0.1), transparent 60%),
+    var(--board-bg);
+  color: var(--board-fg);
+}
+.rp-route-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.3rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #1b1208;
+  background: #ffd43b;
+}
+.rp-route-logo { opacity: 0.95; }
+
+/* Mapa: no celular, linha vertical à esquerda; no desktop, linha horizontal com as estações em colunas. */
+.rp-map { position: relative; --rail-y: 1.25rem; }
+.rp-map-rail {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 1.1rem;
+  width: 0.6rem;
+  border-inline: 2px solid #8a929c;
+  background: repeating-linear-gradient(180deg, #3d444c 0 4px, transparent 4px 0.6rem);
+}
+.rp-map-train { display: none; }
+.rp-map-stops { position: relative; display: flex; flex-direction: column; gap: 2rem; }
+.rp-map-stop { position: relative; display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+.rp-map-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 9999px;
+  border: 4px solid var(--board-date);
+  background: var(--board-bg);
+  font-weight: 900;
+  font-size: 1rem;
+  color: var(--board-date);
+  font-variant-numeric: tabular-nums;
+}
+.rp-map-stop[data-home] .rp-map-dot { background: #e84e1b; border-color: #ffd43b; color: #ffd43b; font-size: 1.15rem; }
+.rp-map-label { padding-top: 0.2rem; }
+.rp-map-label p:first-child::first-letter { text-transform: uppercase; }
+.rp-org-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  border-radius: 0.5rem;
+  padding: 0 0.7rem;
+  font-weight: 900;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  color: var(--board-fg);
+  background: rgb(255 255 255 / 0.07);
+  border: 1px solid rgb(255 255 255 / 0.16);
+}
+
+@media (min-width: 1024px) {
+  .rp-map { padding-top: 3.25rem; }
+  .rp-map-rail {
+    top: calc(3.25rem + 1.4rem - 0.3rem);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 0.6rem;
+    border-inline: 0;
+    border-block: 2px solid #8a929c;
+    background: repeating-linear-gradient(90deg, #3d444c 0 4px, transparent 4px 0.6rem);
+  }
+  .rp-map-train {
+    display: block;
+    position: absolute;
+    top: calc(3.25rem + 1.4rem - 0.3rem - 3.35rem);
+    left: 0;
+    width: 8.5rem;
+    z-index: 2;
+  }
+  .rp-map-stops { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.5rem; }
+  .rp-map-stop { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+/* Parede das empresas: letreiros grandes; os ímpares só com contorno. */
+.rp-wordmark {
+  font-family: var(--font-display, inherit);
+  font-weight: 900;
+  font-size: clamp(2rem, 5.5vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.rp-marquee { display: none; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.rp-marquee-track { display: flex; width: max-content; }
+.rp-marquee-group { display: flex; flex-shrink: 0; align-items: center; }
+.rp-marquee-item { display: inline-flex; align-items: center; }
+.rp-marquee-item:nth-child(odd) .rp-wordmark { color: var(--board-fg); }
+.rp-marquee-item:nth-child(even) .rp-wordmark { color: transparent; -webkit-text-stroke: 1.5px var(--board-date); }
+.rp-marquee-sep { margin-inline: clamp(1.25rem, 3vw, 2.5rem); font-size: 1rem; color: #e84e1b; }
+.rp-orgs-static { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+.rp-orgs-static .rp-wordmark { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rp-orgs-static { display: none; }
+  .rp-marquee { display: block; }
+  .rp-marquee-track { animation: rp-marquee 38s linear infinite; }
+  .rp-marquee:hover .rp-marquee-track { animation-play-state: paused; }
+  @keyframes rp-marquee { to { transform: translateX(-50%); } }
+
+  /* estações acendem em sequência quando a faixa entra na tela */
+  .rp-map-dot { transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s; }
+  html.js-motion [data-reveal-group]:not(.is-in) .rp-map-dot { transform: scale(0); }
+  .rp-map-stop:nth-child(2) .rp-map-dot { transition-delay: 0.15s; }
+  .rp-map-stop:nth-child(3) .rp-map-dot { transition-delay: 0.3s; }
+  .rp-map-stop:nth-child(4) .rp-map-dot { transition-delay: 0.45s; }
+  .rp-map-stop:nth-child(5) .rp-map-dot { transition-delay: 0.6s; }
+  .rp-map-stop:nth-child(n + 6) .rp-map-dot { transition-delay: 0.75s; }
+  .rp-map-stop[data-home] .rp-map-dot { animation: rp-pulse 2.4s ease-out infinite 1s; }
+  @keyframes rp-pulse { 0% { box-shadow: 0 0 0 0 rgb(255 212 59 / 0.55); } 70%, 100% { box-shadow: 0 0 0 1rem rgb(255 212 59 / 0); } }
+
+  /* o trem anda da primeira à última estação conforme a faixa passa pela tela */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1024px) {
+      .rp-map-train { animation: rp-ride linear both; animation-timeline: view(); animation-range: entry 30% exit 25%; }
+      @keyframes rp-ride { from { left: 0; } to { left: calc(100% - 8.5rem); } }
+    }
+  }
+  /* sem suporte: o trem passeia sozinho pela linha */
+  @supports not (animation-timeline: view()) {
+    @media (min-width: 1024px) {
+      .rp-map-train { animation: rp-ride-loop 14s ease-in-out infinite alternate; }
+      @keyframes rp-ride-loop { from { left: 0; } to { left: calc(100% - 8.5rem); } }
+    }
+  }
+}

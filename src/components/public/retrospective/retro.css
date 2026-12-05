@@ -305,3 +305,59 @@
   .retro[data-deck="on"] .retro-slide { transform: none; }
   .retro-train, .retro-rail-fill { transition: none; }
 }
+
+/* Troca de slide (RETRO-003): uma faixa laranja inclinada atravessa o palco com o trem do curso, e o slide
+   novo aparece atrás dela. Voltando, tudo passa no sentido contrário. */
+.retro-wipe { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .retro-wipe { display: block; position: absolute; inset: 0 0 4.75rem 0; z-index: 4; overflow: hidden; pointer-events: none; }
+  .retro[data-dir="prev"] .retro-wipe { transform: scaleX(-1); }
+  .retro-wipe-band {
+    position: absolute;
+    top: -10%;
+    bottom: -10%;
+    left: 0;
+    width: 55%;
+    skew: -14deg 0;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 2.5rem, rgb(255 255 255 / 0.07) 2.5rem 2.8rem),
+      linear-gradient(90deg, #a8330b, #e84e1b 35%, #ff7a3d 75%, #ffd43b);
+    box-shadow: 0 0 80px 10px rgb(232 78 27 / 0.45);
+    animation: retro-wipe 0.75s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  .retro-wipe-train { position: absolute; bottom: 12%; left: 0; width: clamp(9rem, 20vw, 15rem); animation: retro-wipe-train 0.75s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  @keyframes retro-wipe { from { translate: -120% 0; } to { translate: 220% 0; } }
+  @keyframes retro-wipe-train { from { translate: -110% 0; } to { translate: calc(100vw + 10%) 0; } }
+
+  /* o slide novo se abre atrás da faixa */
+  .retro[data-deck="on"][data-settled="true"][data-moving="true"] .retro-slide[data-pos="active"] { animation: retro-reveal-next 0.75s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  .retro[data-deck="on"][data-settled="true"][data-moving="true"][data-dir="prev"] .retro-slide[data-pos="active"] { animation-name: retro-reveal-prev; }
+  @keyframes retro-reveal-next { from { clip-path: inset(0 100% 0 0); } 30% { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes retro-reveal-prev { from { clip-path: inset(0 0 0 100%); } 30% { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+}
+
+/* Slide "Por onde passamos": estações numa linha (vertical no celular, horizontal no desktop). */
+.retro-route { position: relative; display: grid; gap: 1.75rem; }
+.retro-route::before { content: ""; position: absolute; top: 0.5rem; bottom: 0.5rem; left: 1.15rem; width: 4px; border-radius: 4px; background: linear-gradient(#e84e1b, #ffd43b); }
+.retro-route-stop { position: relative; padding-left: 3.5rem; }
+.retro-route-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 4px solid var(--retro-accent);
+  background: #0b0c0e;
+  color: var(--retro-accent);
+  font-weight: 900;
+}
+.retro-route-stop[data-home] .retro-route-dot { background: #e84e1b; border-color: #ffd43b; color: #ffd43b; }
+.retro-route-stop p:first-of-type::first-letter { text-transform: uppercase; }
+@media (min-width: 1024px) {
+  .retro-route { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-top: 0; }
+  .retro-route::before { top: 1.15rem; bottom: auto; left: 0; right: 0; width: auto; height: 4px; background: linear-gradient(90deg, #e84e1b, #ffd43b); }
+  .retro-route-stop { padding-left: 0; padding-top: 3.5rem; }
+}

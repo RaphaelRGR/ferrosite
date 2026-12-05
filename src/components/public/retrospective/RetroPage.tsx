@@ -12,7 +12,9 @@ import { mediaImage, mediaSrcSet, mediaUrl } from "@/lib/content/media";
 import { shortTitle, yearTimeline, type RetroHighlight, type RetroStats, type Retrospective } from "@/lib/content/retrospective";
 import type { ShortVideo } from "@/lib/content/videos";
 import { highlightDateLabel, type HighlightKind } from "@/lib/portal/highlights";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { CountUp } from "./CountUp";
+import { RetroRoute } from "./RetroRoute";
 import { retroPaths } from "./paths";
 import "./retro-page.css";
 
@@ -97,6 +99,15 @@ export function RetroPage({ retro, locale, dict, shorts, years }: {
 
   return (
     <div className="rp">
+      {/* Abertura: uma cortina laranja com o trem do curso passa e revela a página (só com movimento). */}
+      <div aria-hidden="true" className="rp-curtain">
+        <span className="rp-curtain-panel">
+          <span className="rp-curtain-year f-display font-black">{year}</span>
+        </span>
+        <span className="rp-curtain-train">
+          <Locomotive running cars={2} className="w-full" />
+        </span>
+      </div>
       {/* ── Capa ───────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-surface">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-10 pt-8 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:pb-16 lg:pt-12">
@@ -116,6 +127,7 @@ export function RetroPage({ retro, locale, dict, shorts, years }: {
                   </Link>
                 ))}
             </nav>
+            <BrandLogo width={76} priority className="rp-rise rp-hero-logo" />
             <h1 className="flex flex-col">
               <span className="eyebrow">
                 <span aria-hidden="true" className="h-0.5 w-6 rounded-full bg-action" />
@@ -169,7 +181,7 @@ export function RetroPage({ retro, locale, dict, shorts, years }: {
         {/* trilho com a locomotiva atravessando uma vez */}
         <div aria-hidden="true" className="rp-track">
           <span className="rp-track-train">
-            <Locomotive running className="w-full" />
+            <Locomotive running cars={1} className="w-full" />
           </span>
         </div>
       </section>
@@ -216,6 +228,9 @@ export function RetroPage({ retro, locale, dict, shorts, years }: {
           </div>
         </section>
       )}
+
+      {/* ── Por onde passamos (cidades e empresas) ──────────── */}
+      <RetroRoute places={retro.places} year={year} t={t} locale={locale} />
 
       {/* ── A linha do ano ─────────────────────────────────── */}
       {timeline.length > 0 && (
@@ -338,14 +353,15 @@ export function RetroPage({ retro, locale, dict, shorts, years }: {
       {/* ── Encerramento ───────────────────────────────────── */}
       <section aria-labelledby="fim" className="rp-board section-generous">
         <div data-reveal className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-4 text-center sm:px-6">
+          <BrandLogo onDark width={120} />
           <h2 id="fim" className="t-title font-black">
             {t.closingTitle}
           </h2>
           <p className="t-lead rp-board-muted max-w-2xl">{fill(t.closingLead, { year, next: year + 1 })}</p>
-          <div aria-hidden="true" className="relative my-2 h-14 w-full max-w-xl overflow-hidden">
+          <div aria-hidden="true" className="relative my-2 h-20 w-full max-w-xl overflow-hidden">
             <span className="absolute inset-x-0 bottom-1 h-1.5 border-y border-[#4a5058]" />
-            <span className="rp-closing-train absolute bottom-2 w-20">
-              <Locomotive running className="w-full" />
+            <span className="rp-closing-train absolute bottom-1 w-44">
+              <Locomotive running cars={2} className="w-full" />
             </span>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
