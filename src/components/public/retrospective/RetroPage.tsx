@@ -305,10 +305,10 @@ export function RetroPage({ retro, locale, dict, shorts, years }: {
             </div>
             <ul data-reveal-group className="rp-gallery mt-10">
               {gallery.map((g, i) => (
-                <li key={`${g.fileId}-${i}`} className="media-hover relative">
-                  <Link href={localizePath(locale, `/experiencias/${g.slug}`)} className="zoom-media block overflow-hidden rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <li key={`${g.fileId}-${i}`} className={`media-hover relative ${i % 7 === 0 ? "is-big" : ""}`}>
+                  <Link href={localizePath(locale, `/experiencias/${g.slug}`)} className="zoom-media block h-full overflow-hidden rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
                     {/* eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia) */}
-                    <img {...mediaImage(g.fileId, "thumb")} alt={g.alt || g.label} loading="lazy" className="h-auto w-full" />
+                    <img {...mediaImage(g.fileId, i % 7 === 0 ? "card" : "thumb")} alt={g.alt || g.label} loading="lazy" className="h-full w-full object-cover" />
                     <span className="rp-gallery-label">{g.label}</span>
                   </Link>
                 </li>
