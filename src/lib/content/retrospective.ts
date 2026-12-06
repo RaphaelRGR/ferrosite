@@ -20,8 +20,11 @@ export function shortTitle(title: string): string {
   return rest.length > 0 ? rest : title;
 }
 
-/** Primeiro ano com experiências publicadas pelo Portal; antes disso não há retrospectiva. */
-export const FIRST_RETRO_YEAR = 2025;
+/**
+ * Primeiro ano com retrospectiva. 2025 tem poucas experiências no Portal e ficou de fora por decisão da
+ * coordenação (RETRO-004): o ano não aparece em links e a página dá 404.
+ */
+export const FIRST_RETRO_YEAR = 2026;
 
 /** Ano do acontecimento no fuso do curso (a data guardada é UTC). */
 export function experienceYear(item: Pick<PublishedItem, "event_at" | "published_at">): number {
@@ -44,7 +47,7 @@ export function declaredParticipants(text: string): number | null {
  * em diante) e os com marco publicado. Nunca um ano futuro.
  */
 export function retroYears(items: Array<Pick<PublishedItem, "event_at" | "published_at">>, currentYear: number, highlightYears: number[] = []): number[] {
-  const years = new Set([...items.map(experienceYear).filter((y) => y >= FIRST_RETRO_YEAR), ...highlightYears].filter((y) => y <= currentYear));
+  const years = new Set([...items.map(experienceYear), ...highlightYears].filter((y) => y >= FIRST_RETRO_YEAR && y <= currentYear));
   return [...years].sort((a, b) => b - a);
 }
 

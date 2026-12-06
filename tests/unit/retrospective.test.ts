@@ -53,7 +53,10 @@ describe("retrospectiva (RETRO-001)", () => {
       item({ event_at: "2024-06-01T15:00:00Z" }),
       item({ event_at: "2027-03-01T15:00:00Z" }),
     ];
-    expect(retroYears(items, 2026)).toEqual([2026, 2025]);
+    expect(retroYears(items, 2026)).toEqual([2026]);
+    expect(retroYears(items, 2027)).toEqual([2027, 2026]);
+    // marco de ano anterior à primeira retrospectiva também fica de fora
+    expect(retroYears([], 2026, [2025, 2026])).toEqual([2026]);
   });
 
   it("conta por tipo e soma participantes só das visitas que declaram", () => {
@@ -89,7 +92,7 @@ const row = (over: Partial<PublicYearHighlightRow> = {}): PublicYearHighlightRow
 
 describe("marcos do ano (RETRO-002)", () => {
   it("ano com marco publicado entra na lista, mesmo sem experiência; futuro não", () => {
-    expect(retroYears([item({ event_at: "2026-04-29T15:00:00Z" })], 2026, [2026, 2024, 2027])).toEqual([2026, 2024]);
+    expect(retroYears([item({ event_at: "2026-04-29T15:00:00Z" })], 2027, [2027, 2024, 2028])).toEqual([2027, 2026]);
   });
 
   it("EN só mostra marco com título em inglês, sem cair no PT", () => {

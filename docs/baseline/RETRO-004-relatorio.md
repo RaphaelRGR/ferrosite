@@ -33,3 +33,5 @@ em 1280×800, 1024×768 e 375×812.
 - Números da apresentação: blocos mais altos no telão; no celular, 2 por linha.
 - Botão de tela cheia some no celular (a regra `.retro-btn` anulava o `hidden` do Tailwind e empurrava o ✕ para fora).
 - Marco do Fundo Catarina ganhou capa (foto do robô da Cavalos de Ferro).
+- Código SIGPEX tirado do texto publicado da palestra da Lanfranco (resumo e corpo).
+- Retrospectiva 2025 escondida: `FIRST_RETRO_YEAR = 2026` vale também para marcos; /curso/retrospectiva/2025 dá 404 e o ano some dos links.
