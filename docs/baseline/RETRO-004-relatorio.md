@@ -27,3 +27,9 @@ Também: melhorar o trem, o "2026" cortado na Home e números que não fazem sen
 ## Validação
 typecheck, eslint (arquivos alterados), vitest (282 testes), build strict. Verificado no navegador
 em 1280×800, 1024×768 e 375×812.
+
+## Ajustes após o teste visual (2026-12-06)
+- Trem maior na Home e nos encerramentos (página e apresentação), cruzando a tela inteira.
+- Números da apresentação: blocos mais altos no telão; no celular, 2 por linha.
+- Botão de tela cheia some no celular (a regra `.retro-btn` anulava o `hidden` do Tailwind e empurrava o ✕ para fora).
+- Marco do Fundo Catarina ganhou capa (foto do robô da Cavalos de Ferro).

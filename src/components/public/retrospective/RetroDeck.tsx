@@ -310,7 +310,7 @@ export function RetroDeck({ slides, titles, labels, exitHref }: { slides: ReactN
           <button type="button" className="retro-btn" onClick={() => setPlaying((p) => !p)} aria-pressed={playing} aria-label={playing ? labels.pause : labels.autoplay} title={playing ? labels.pause : labels.autoplay}>
             <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span>
           </button>
-          <button type="button" className="retro-btn hidden sm:inline-flex" onClick={() => void toggleFullscreen()} aria-label={fullscreen ? labels.exitPresent : labels.present} title={`${fullscreen ? labels.exitPresent : labels.present} (F)`}>
+          <button type="button" className="retro-btn retro-btn-wide" onClick={() => void toggleFullscreen()} aria-label={fullscreen ? labels.exitPresent : labels.present} title={`${fullscreen ? labels.exitPresent : labels.present} (F)`}>
             <span aria-hidden="true">{fullscreen ? "⤡" : "⤢"}</span>
           </button>
           <a href={exitHref} className="retro-btn" aria-label={labels.exit} title={labels.exit}>

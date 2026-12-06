@@ -352,9 +352,9 @@ export function RetroPage({ retro, locale, dict, shorts, years }: {
             {t.closingTitle}
           </h2>
           <p className="t-lead rp-board-muted max-w-2xl">{fill(t.closingLead, { year, next: year + 1 })}</p>
-          <div aria-hidden="true" className="relative my-2 h-20 w-full max-w-xl overflow-hidden">
+          <div aria-hidden="true" className="relative my-2 h-24 w-full max-w-2xl overflow-hidden sm:h-28">
             <span className="absolute inset-x-0 bottom-1 h-1.5 border-y border-[#4a5058]" />
-            <span className="rp-closing-train absolute bottom-1 w-44">
+            <span className="rp-closing-train absolute bottom-1 w-60 sm:w-80">
               <Locomotive running cars={2} className="w-full" />
             </span>
           </div>

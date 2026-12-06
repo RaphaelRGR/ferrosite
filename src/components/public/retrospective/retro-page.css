@@ -253,10 +253,10 @@
   .rp-track-train { animation: rp-cross 7s cubic-bezier(0.45, 0, 0.55, 1) 1.6s both; }
 
   @keyframes rp-shuttle {
-    from { transform: translateX(-12rem); }
-    to { transform: translateX(min(36rem, 100vw)); }
+    from { left: -21rem; }
+    to { left: 100%; }
   }
-  .rp-closing-train { left: 0; animation: rp-shuttle 6s linear infinite; }
+  .rp-closing-train { left: -21rem; animation: rp-shuttle 8s linear infinite; }
 
   /* a linha do ano se pinta de laranja conforme a rolagem (onde houver suporte) */
   @supports (animation-timeline: view()) {

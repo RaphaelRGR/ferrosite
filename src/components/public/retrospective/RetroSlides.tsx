@@ -129,7 +129,7 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
       <h2 className="t-title font-black" data-enter>
         {t.numbersTitle}
       </h2>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-4">
         {big.map((k, i) => {
           const photo = allPhotos[(i * 5 + 2) % Math.max(1, allPhotos.length)];
           return (
@@ -475,9 +475,9 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
       <p className="max-w-2xl text-lg retro-muted" data-enter style={d(3)}>
         {fill(t.closingLead, { year, next: year + 1 })}
       </p>
-      <div className="relative my-2 h-24 w-full overflow-hidden" aria-hidden="true" data-enter style={d(4)}>
+      <div className="relative my-2 h-28 w-full overflow-hidden sm:h-32" aria-hidden="true" data-enter style={d(4)}>
         <span className="absolute inset-x-0 bottom-1 h-1.5 border-y border-[#4a5058]" />
-        <span className="retro-closing-train absolute bottom-1 w-64">
+        <span className="retro-closing-train absolute bottom-1 w-72 sm:w-[26rem]">
           <Locomotive running cars={3} className="w-full" />
         </span>
       </div>

@@ -51,15 +51,17 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: clamp(11rem, 30vh, 17rem);
+  min-height: clamp(8.5rem, 26vh, 11rem);
   border-radius: 1.25rem;
   padding: 1.25rem;
   background: #1b1f24;
 }
 .retro-bigstat-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
 .retro-bigstat::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(11 12 14 / 0.1), rgb(11 12 14 / 0.92) 75%); }
-.retro-bigstat-value { font-size: clamp(3.5rem, 2rem + 5vw, 6.5rem); line-height: 0.9; color: #ffa37a; font-variant-numeric: tabular-nums; font-variation-settings: "wdth" 80; }
-.retro-bigstat-label { margin-top: 0.4rem; font-size: 1.125rem; font-weight: 800; line-height: 1.25; }
+@media (min-width: 640px) { .retro-bigstat { min-height: clamp(11rem, 30vh, 17rem); } }
+@media (min-width: 1024px) { .retro[data-deck="on"] .retro-bigstat { min-height: clamp(14rem, 42vh, 24rem); } }
+.retro-bigstat-value { font-size: clamp(3rem, 2rem + 5vw, 6.5rem); line-height: 0.9; color: #ffa37a; font-variant-numeric: tabular-nums; font-variation-settings: "wdth" 80; }
+.retro-bigstat-label { margin-top: 0.4rem; font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.125rem); font-weight: 800; line-height: 1.25; }
 
 /* ── Mapa ── */
 .retro-mapstat { border-top: 2px solid #2b3036; padding-top: 0.75rem; }

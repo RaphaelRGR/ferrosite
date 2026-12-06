@@ -89,6 +89,8 @@
   font-size: 0.875rem;
 }
 .retro-btn:hover { background: #1b1e22; }
+/* tela cheia só onde cabe (no celular a barra não comporta todos os botões) */
+@media (max-width: 639.98px) { .retro-btn-wide { display: none; } }
 .retro-btn:disabled { opacity: 0.4; }
 .retro-btn:focus-visible, .retro-dot:focus-visible, .retro a:focus-visible, .retro button:focus-visible {
   outline: 2px solid var(--retro-accent);
@@ -292,7 +294,7 @@
     }
   }
 
-  @keyframes retro-closing { from { left: -20%; } to { left: 100%; } }
+  @keyframes retro-closing { from { left: -27rem; } to { left: 100%; } }
   .retro-closing-train { animation: retro-closing 9s linear infinite; }
 
   .retro-train .loco-wheel { transform-box: fill-box; transform-origin: center; }
