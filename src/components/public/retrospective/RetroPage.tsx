@@ -9,37 +9,21 @@ import { LOCALE_TAGS, localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/i18n/format";
 import { mediaImage, mediaSrcSet, mediaUrl } from "@/lib/content/media";
-import { shortTitle, yearTimeline, type RetroHighlight, type RetroStats, type Retrospective } from "@/lib/content/retrospective";
+import { monthActivity, shortTitle, yearTimeline, type RetroHighlight, type RetroStats, type Retrospective } from "@/lib/content/retrospective";
 import type { ShortVideo } from "@/lib/content/videos";
 import { highlightDateLabel, type HighlightKind } from "@/lib/portal/highlights";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { CountUp } from "./CountUp";
+import { KindIcon } from "./KindIcon";
+import { RetroRhythm } from "./RetroRhythm";
 import { RetroRoute } from "./RetroRoute";
 import { retroPaths } from "./paths";
 import "./retro-page.css";
 
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? `{${k}}`));
-const STAT_ORDER: Array<keyof RetroStats> = ["experiences", "highlights", "visits", "talks", "events", "visitParticipants", "photos", "projects"];
+// RETRO-003: o que uma banca entende de cara (sem "experiências no site" nem fotos)
+const STAT_ORDER: Array<keyof RetroStats> = ["visits", "talks", "events", "visitParticipants", "companies", "cities", "highlights", "projects"];
 
-
-/** Ícone simples por tipo de marco (24x24, traço). */
-const KIND_ICON: Record<HighlightKind, string> = {
-  conquista: "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3",
-  parceria: "M3 12l4-4 5 3 5-3 4 4M7 8l5 6 5-6M8 15l2 2M11 15l2 2",
-  projeto: "M12 3l2 3h3l1 3-2 2 1 3-3 1-2 3-2-3-3-1 1-3-2-2 1-3h3zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4",
-  evento: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
-  viagem: "M3 15l18-8-6 14-3-6zM12 15l9-8",
-  ensino: "M3 8l9-4 9 4-9 4zM7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5",
-  outro: "m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z",
-};
-
-function KindIcon({ kind, className = "size-5" }: { kind: HighlightKind; className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
-      <path d={KIND_ICON[kind]} />
-    </svg>
-  );
-}
 
 function KindChip({ kind, label }: { kind: HighlightKind; label: string }) {
   return (
@@ -84,8 +68,9 @@ export function RetroPage({ retro, locale, dict, shorts, years }: {
   const tag = LOCALE_TAGS[locale];
   const plural = new Intl.PluralRules(tag);
   const title = fill(t.title, { year });
-  const statItems = STAT_ORDER.filter((k) => k === "experiences" ? stats.experiences > 0 || stats.highlights === 0 : stats[k] > 0);
+  const statItems = STAT_ORDER.filter((k) => stats[k] > 0);
   const timeline = yearTimeline(chapters, highlights);
+  const months = monthActivity(chapters, highlights);
   const monthName = (m: number) => new Intl.DateTimeFormat(tag, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(year, m - 1, 15)));
   const expDate = (iso: string) => formatDate(locale, new Date(iso), { day: "numeric", month: "long" });
   const collage = retro.mosaic.slice(0, 5);
@@ -203,8 +188,17 @@ export function RetroPage({ retro, locale, dict, shorts, years }: {
             ))}
           </ul>
           <p data-reveal className="rp-board-muted mt-10 max-w-3xl text-sm">
-            {t.statsNote}
+            {fill(t.statsNote, { year })}
           </p>
+          {months.some((m) => m.experiences + m.highlights > 0) && (
+            <div data-reveal className="mt-16">
+              <h3 className="t-section font-black">{t.rhythmTitle}</h3>
+              <p className="rp-board-muted mt-2 max-w-2xl">{fill(t.rhythmLead, { year })}</p>
+              <div className="mt-8">
+                <RetroRhythm months={months} year={year} locale={locale} labels={{ experiences: t.rhythmExperiences, highlights: t.rhythmHighlights, peak: t.rhythmPeak, peaks: t.rhythmPeaks }} />
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

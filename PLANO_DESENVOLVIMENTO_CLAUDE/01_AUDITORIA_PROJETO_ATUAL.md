@@ -309,3 +309,9 @@ Relatório: `docs/baseline/RETRO-003-relatorio.md`.
 - A Retrospectiva do ano abre a Home (primeira dobra), com logo, fotos, números e paradas do ano.
 - Trem do site redesenhado (laranja e amarelo do logo, com vagões); transições animadas na página e na apresentação.
 - Nova seção e slide "Por onde passamos": cidades e empresas tiradas das experiências publicadas.
+
+## Estado após RETRO-004 (2026-12-05)
+
+Relatório: `docs/baseline/RETRO-004-relatorio.md`.
+- Números da Retrospectiva pensados para a banca (visitas, palestras, empresas, cidades), ritmo do ano por mês e mapa com rotas reais a partir de Joinville.
+- Apresentação em tela cheia com mural de fotos, capítulos e encerramento; trem redesenhado; "2026" da Home sem corte.

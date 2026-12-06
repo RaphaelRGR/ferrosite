@@ -11,17 +11,22 @@ import { LOCALE_TAGS, localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/i18n/format";
 import { mediaImage, mediaSrcSet, mediaUrl } from "@/lib/content/media";
-import { retroOrgs } from "@/lib/content/places";
-import { shortTitle, type RetroStats, type Retrospective } from "@/lib/content/retrospective";
+import { retroOrgs, roundTripKm } from "@/lib/content/places";
+import { monthActivity, shortTitle, type RetroStats, type Retrospective } from "@/lib/content/retrospective";
 import type { ShortVideo } from "@/lib/content/videos";
 import { CountUp } from "./CountUp";
+import { KindIcon } from "./KindIcon";
+import { RetroMap } from "./RetroMap";
+import { RetroRhythm } from "./RetroRhythm";
 import { retroPaths } from "./paths";
+import "./retro-show.css";
 
 /** Atraso de entrada em cascata (`--d` em retro.css). */
 const d = (n: number) => ({ "--d": n }) as CSSProperties;
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? `{${k}}`));
 
-const STAT_ORDER: Array<keyof RetroStats> = ["experiences", "highlights", "visits", "talks", "events", "visitParticipants", "photos", "projects"];
+// RETRO-003: números que uma banca entende de cara; os quatro primeiros abrem o slide em destaque
+const STAT_ORDER: Array<keyof RetroStats> = ["visits", "talks", "visitParticipants", "companies", "events", "cities", "highlights", "projects"];
 
 // Ken Burns: cada capítulo anda para um lado
 const KB = [
@@ -44,159 +49,255 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
   years: number[];
 }): { slides: ReactNode[]; titles: string[] } {
   const t = dict.retrospective;
-  const { year, chapters, stats } = retro;
+  const { year, chapters, stats, highlights, places } = retro;
   const slides: ReactNode[] = [];
   const titles: string[] = [];
   const add = (title: string, node: ReactNode) => {
     titles.push(title);
     slides.push(node);
   };
+  const tag = LOCALE_TAGS[locale];
   const title = fill(t.title, { year });
   const dateLabel = (iso: string) => formatDate(locale, new Date(iso), { day: "numeric", month: "long" });
-  const { highlights } = retro;
-  // capítulos começam depois de capa, números, marcos (se houver) e linha (se houver)
-  const places = retro.places;
+  const plural = new Intl.PluralRules(tag);
+  const statLabel = (k: keyof RetroStats) => (plural.select(stats[k]) === "one" ? t.statsOne[k] : t.stats[k]);
   const orgs = retroOrgs(places);
-  const hasRoute = places.length >= 2;
-  const chapterSlide = (i: number) => 2 + (highlights.length > 0 ? 1 : 0) + (hasRoute ? 1 : 0) + (chapters.length > 0 ? 1 : 0) + i + 1;
+  const km = roundTripKm(places);
+  // todas as fotos do ano (capas primeiro), para a capa e o mural
+  const allPhotos = [
+    ...retro.mosaic,
+    ...chapters.flatMap((c) => c.photos.map((p) => ({ fileId: p.fileId, alt: p.alt }))),
+  ].filter((p, i, list) => list.findIndex((q) => q.fileId === p.fileId) === i);
 
-  // 1. Capa
+  // 1. Capa: três colunas de fotos correndo (sobe, desce, sobe) e o ano grande
+  const columns = [0, 1, 2].map((col) => allPhotos.filter((_, i) => i % 3 === col).slice(0, 6));
   add(
     title,
-    <div className="relative flex min-h-full flex-1 flex-col justify-center">
-      {retro.mosaic.length === 0 && (
-        // sem fotos autorizadas: trilhos em perspectiva no lugar do mosaico
-        <svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" className="pointer-events-none absolute bottom-0 right-0 -z-10 hidden h-[85%] w-1/2 retro-accent opacity-25 lg:block" fill="none" stroke="currentColor">
-          {Array.from({ length: 11 }, (_, i) => {
-            const k = i / 10;
-            const y = 300 - k * k * 200;
-            const half = 190 - k * 165;
-            return <line key={i} x1={200 - half} y1={y} x2={200 + half} y2={y} strokeWidth={10 - k * 8} strokeLinecap="round" />;
-          })}
-          <line x1="60" y1="300" x2="188" y2="100" strokeWidth="6" />
-          <line x1="340" y1="300" x2="212" y2="100" strokeWidth="6" />
-        </svg>
+    <div className="retro-cover">
+      {allPhotos.length > 0 && (
+        <div aria-hidden="true" className="retro-cover-cols">
+          {columns.map((col, c) => (
+            <div key={c} className="retro-cover-col" data-dir={c % 2 === 0 ? "up" : "down"}>
+              {[0, 1].map((copy) => (
+                <div key={copy} className="retro-cover-run">
+                  {col.map((m, i) => (
+                    // eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia)
+                    <img key={`${m.fileId}-${i}`} src={mediaUrl(m.fileId, 480)} srcSet={mediaSrcSet(m.fileId, [320, 480, 640])} sizes="20vw" alt="" loading={copy === 0 && i < 3 ? "eager" : "lazy"} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       )}
-      {retro.mosaic.length > 0 && (
-        <div aria-hidden="true" className="pointer-events-none absolute -inset-[clamp(1.5rem,4vw,4rem)] -z-10 overflow-hidden">
-          <div className="retro-mosaic">
-            {Array.from({ length: 18 }, (_, i) => retro.mosaic[i % retro.mosaic.length]).map((m, i) => (
-              // eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia)
-              <img key={i} src={mediaUrl(m.fileId, 320)} srcSet={mediaSrcSet(m.fileId, [240, 320, 480])} sizes="17vw" alt="" loading={i < 6 ? "eager" : "lazy"} />
+      <div className="retro-cover-veil" aria-hidden="true" />
+      <div className="relative flex w-full max-w-3xl flex-col items-start gap-5">
+        <div className="flex items-center gap-4" data-enter>
+          <Image src="/brand/efm-logo-lockup-white.png" alt={t.course} width={96} height={Math.round(96 * LOGO_RATIO)} priority className="h-auto w-16 sm:w-20" />
+          <span className="retro-pill">★ {t.eyebrow}</span>
+        </div>
+        <h1 className="retro-cover-year f-display font-black">
+          <span className="sr-only">{title}</span>
+          {String(year)
+            .split("")
+            .map((digit, i) => (
+              <span key={i} aria-hidden="true" style={{ "--i": i } as CSSProperties}>
+                {digit}
+              </span>
             ))}
-          </div>
-          <div className="retro-veil" />
-        </div>
-      )}
-      <div className="mx-auto flex w-full max-w-7xl flex-col items-start gap-6">
-        <Image src="/brand/efm-logo-lockup-white.png" alt={t.course} width={96} height={Math.round(96 * LOGO_RATIO)} priority className="h-auto w-16 sm:w-24" data-enter style={d(0)} />
-        <div>
-          <p className="text-lg font-bold retro-accent" data-enter style={d(1)}>
-            {t.eyebrow}
-          </p>
-          <h1 className="f-display retro-year font-black" data-enter style={d(2)}>
-            <span className="sr-only">{title}</span>
-            <span aria-hidden="true">{year}</span>
-          </h1>
-        </div>
-        <p className="max-w-2xl text-lg retro-muted sm:text-xl" data-enter style={d(3)}>
+        </h1>
+        <p className="max-w-2xl text-lg retro-muted sm:text-2xl" data-enter style={d(4)}>
           {t.lead}
         </p>
-        <p className="text-sm font-bold" data-enter style={d(4)}>
+        <p className="text-sm font-bold sm:text-base" data-enter style={d(5)}>
           {t.course} · {dict.site.campus}
         </p>
-        <a href="#s-2" className="retro-cta" data-enter style={d(5)}>
+        <a href="#s-2" className="retro-cta" data-enter style={d(6)}>
           {t.start} <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>,
   );
 
-  // 2. O ano em números
-  const plural = new Intl.PluralRules(LOCALE_TAGS[locale]);
-  const statItems = STAT_ORDER.filter((k) => (k === "experiences" ? stats.experiences > 0 || stats.highlights === 0 : stats[k] > 0));
+  // 2. O ano em números: quatro em destaque (com foto atrás) e o resto em linha
+  const statItems = STAT_ORDER.filter((k) => stats[k] > 0);
+  const big = statItems.slice(0, 4);
+  const small = statItems.slice(4);
   add(
     t.numbersTitle,
     <div className="mx-auto w-full max-w-7xl">
       <h2 className="t-title font-black" data-enter>
         {t.numbersTitle}
       </h2>
-      <ul className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {statItems.map((k, i) => (
-          <li key={k} className="retro-stat" data-enter style={d(i + 1)}>
-            <p className="f-display retro-stat-value font-black retro-accent">
-              <CountUp value={stats[k]} format={LOCALE_TAGS[locale]} />
-            </p>
-            <p className="mt-2 text-lg font-bold">{plural.select(stats[k]) === "one" ? t.statsOne[k] : t.stats[k]}</p>
-          </li>
-        ))}
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {big.map((k, i) => {
+          const photo = allPhotos[(i * 5 + 2) % Math.max(1, allPhotos.length)];
+          return (
+            <li key={k} className="retro-bigstat" data-enter style={d(i + 1)}>
+              {photo && (
+                // eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia)
+                <img src={mediaUrl(photo.fileId, 480)} alt="" loading="lazy" className="retro-bigstat-img" />
+              )}
+              <p className="f-display retro-bigstat-value font-black">
+                <CountUp value={stats[k]} format={tag} />
+              </p>
+              <p className="retro-bigstat-label">{statLabel(k)}</p>
+            </li>
+          );
+        })}
       </ul>
-      <p className="mt-10 max-w-3xl text-sm retro-muted" data-enter style={d(statItems.length + 1)}>
-        {t.statsNote}
+      {small.length > 0 && (
+        <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+          {small.map((k, i) => (
+            <li key={k} className="flex items-baseline gap-3" data-enter style={d(i + 5)}>
+              <span className="f-display text-5xl font-black retro-accent">
+                <CountUp value={stats[k]} format={tag} />
+              </span>
+              <span className="text-lg font-bold">{statLabel(k)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-8 max-w-3xl text-sm retro-muted" data-enter style={d(9)}>
+        {fill(t.statsNote, { year })}
       </p>
     </div>,
   );
 
-  // 3. Marcos do ano (cadastrados e publicados pela coordenação)
-  if (highlights.length > 0) {
-    const hlTitle = fill(t.highlightsTitle, { year });
-    const shown = highlights.slice(0, 6);
+  // 3. O ritmo do ano: atividades e marcos por mês
+  const months = monthActivity(chapters, highlights);
+  if (months.some((m) => m.experiences + m.highlights > 0)) {
     add(
-      hlTitle,
+      t.rhythmTitle,
       <div className="mx-auto w-full max-w-7xl">
         <h2 className="t-title font-black" data-enter>
-          {hlTitle}
+          {t.rhythmTitle}
         </h2>
         <p className="mt-3 max-w-3xl text-lg retro-muted" data-enter style={d(1)}>
-          {t.highlightsLead}
+          {fill(t.rhythmLead, { year })}
         </p>
-        <ul className={`mt-8 grid gap-4 sm:grid-cols-2 ${shown.length >= 3 ? "lg:grid-cols-3" : ""}`}>
-          {shown.map((h, i) => (
-            <li key={h.id} className="retro-highlight" data-enter style={d(i + 2)}>
-              {h.coverId && (
-                // eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia)
-                <img {...mediaImage(h.coverId, "card")} alt="" loading="lazy" className="aspect-[16/9] w-full rounded-xl object-cover" />
-              )}
-              <p className="flex flex-wrap items-center gap-2">
-                <span className="retro-badge">{t.highlightKinds[h.kind]}</span>
-                <span className="meta">{h.date ? formatDate(locale, new Date(`${h.date}T12:00:00Z`), { day: "numeric", month: "long", timeZone: "UTC" }) : t.wholeYear}</span>
-              </p>
-              <p className="text-xl font-black leading-snug">{h.title}</p>
-              {h.summary && <p className="retro-muted line-clamp-4">{h.summary}</p>}
+        <div className="mt-10">
+          <RetroRhythm months={months} year={year} locale={locale} labels={{ experiences: t.rhythmExperiences, highlights: t.rhythmHighlights, peak: t.rhythmPeak, peaks: t.rhythmPeaks }} />
+        </div>
+      </div>,
+    );
+  }
+
+  // 4. O mapa: de Joinville até cada cidade do ano
+  if (places.filter((p) => !p.home).length > 0) {
+    const mapTitle = fill(t.placesTitle, { year });
+    add(
+      mapTitle,
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
+        <div className="order-2 lg:order-1" data-enter style={d(2)}>
+          <RetroMap places={places} labels={{ home: t.mapHome, ocean: t.mapOcean, trip: t.mapTrip }} />
+        </div>
+        <div className="order-1 flex flex-col gap-5 lg:order-2">
+          <h2 className="t-title font-black" data-enter>
+            {mapTitle}
+          </h2>
+          <p className="text-lg retro-muted" data-enter style={d(1)}>
+            {t.mapLead}
+          </p>
+          <dl className="grid grid-cols-2 gap-4" data-enter style={d(3)}>
+            <div className="retro-mapstat">
+              <dt className="sr-only">{statLabel("cities")}</dt>
+              <dd className="f-display text-5xl font-black retro-accent">{stats.cities}</dd>
+              <dd className="font-bold">{statLabel("cities")}</dd>
+            </div>
+            <div className="retro-mapstat">
+              <dt className="sr-only">{statLabel("companies")}</dt>
+              <dd className="f-display text-5xl font-black retro-accent">{stats.companies}</dd>
+              <dd className="font-bold">{statLabel("companies")}</dd>
+            </div>
+            {km > 0 && (
+              <div className="retro-mapstat col-span-2">
+                <dt className="sr-only">{t.mapKm}</dt>
+                <dd className="f-display text-5xl font-black retro-accent">≈ {new Intl.NumberFormat(tag).format(km)}</dd>
+                <dd className="font-bold">{t.mapKm}</dd>
+                <dd className="mt-1 text-sm retro-muted">{t.mapKmNote}</dd>
+              </div>
+            )}
+          </dl>
+          {orgs.length > 0 && (
+            <ul className="flex flex-wrap gap-2" data-enter style={d(4)}>
+              {orgs.map((o) => (
+                <li key={o.key} className="retro-org">
+                  {o.full}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>,
+    );
+  }
+
+  // 5. Marcos do ano, quatro por slide, em cartões grandes (sem texto cortado)
+  const hlTitle = fill(t.highlightsTitle, { year });
+  const pages = Array.from({ length: Math.ceil(highlights.length / 4) }, (_, i) => highlights.slice(i * 4, i * 4 + 4));
+  pages.forEach((page, pi) => {
+    const pageTitle = pages.length > 1 ? `${hlTitle} (${fill(t.highlightsPage, { n: pi + 1, total: pages.length })})` : hlTitle;
+    add(
+      pageTitle,
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="t-title font-black" data-enter>
+            {hlTitle}
+          </h2>
+          {pages.length > 1 && (
+            <span className="retro-pill" data-enter style={d(1)}>
+              {fill(t.highlightsPage, { n: pi + 1, total: pages.length })}
+            </span>
+          )}
+        </div>
+        <ul className="mt-8 grid gap-5 lg:grid-cols-2">
+          {page.map((h, i) => (
+            <li key={h.id} className="retro-hl" data-kind={h.kind} data-enter style={d(i + 2)}>
+              <div className="retro-hl-media" aria-hidden="true">
+                {h.coverId ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia)
+                  <img src={mediaUrl(h.coverId, 480)} srcSet={mediaSrcSet(h.coverId, [320, 480, 640])} sizes="12rem" alt="" loading="lazy" />
+                ) : (
+                  <KindIcon kind={h.kind} className="size-12" />
+                )}
+              </div>
+              <div className="min-w-0">
+                <p className="flex flex-wrap items-center gap-2">
+                  <span className="retro-badge">{t.highlightKinds[h.kind]}</span>
+                  <span className="text-sm font-bold retro-muted">{h.date ? formatDate(locale, new Date(`${h.date}T12:00:00Z`), { day: "numeric", month: "long", timeZone: "UTC" }) : t.wholeYear}</span>
+                </p>
+                <p className="mt-2 text-xl font-black leading-snug sm:text-2xl">{h.title}</p>
+                {h.summary && <p className="mt-2 retro-muted">{h.summary}</p>}
+              </div>
             </li>
           ))}
         </ul>
       </div>,
     );
-  }
+  });
 
-  // 3b. Por onde passamos (cidades como estações e as empresas do ano)
-  if (hasRoute) {
-    const routeTitle = fill(t.placesTitle, { year });
+  // 6. A linha do ano (índice dos capítulos, que vêm logo depois)
+  const lineTitle = fill(t.lineTitle, { year });
+  if (chapters.length > 0) {
+    const firstChapter = titles.length + 2; // a linha é o próximo slide; os capítulos vêm em seguida (1-based)
     add(
-      routeTitle,
+      lineTitle,
       <div className="mx-auto w-full max-w-7xl">
-        <p className="retro-badge" data-enter>
-          {fill(t.placesCount, { places: places.length, orgs: orgs.length })}
-        </p>
-        <h2 className="t-title mt-4 font-black" data-enter style={d(1)}>
-          {routeTitle}
+        <h2 className="t-title font-black" data-enter>
+          {lineTitle}
         </h2>
-        <ol className="retro-route mt-10">
-          {places.map((p, i) => (
-            <li key={p.name} className="retro-route-stop" data-home={p.home || undefined} data-enter style={d(i + 2)}>
-              <span aria-hidden="true" className="retro-route-dot">{p.home ? "★" : i}</span>
-              <p className="text-xs font-bold uppercase tracking-wide retro-muted">{p.home ? t.placesHome : new Intl.DateTimeFormat(LOCALE_TAGS[locale], { month: "long", timeZone: "America/Sao_Paulo" }).format(new Date(p.firstDate))}</p>
-              <p className="mt-1 text-2xl font-black leading-tight">{p.name}</p>
-              {p.orgs.length > 0 && (
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {p.orgs.map((o) => (
-                    <li key={o.key} className="retro-badge" title={o.full}>
-                      {o.name}
-                    </li>
-                  ))}
-                </ul>
-              )}
+        <p className="mt-3 text-lg retro-muted" data-enter style={d(1)}>
+          {t.lineLead}
+        </p>
+        <ol className="retro-line mt-10 flex flex-col gap-6 lg:gap-4">
+          {chapters.map((c, i) => (
+            <li key={c.item.id} className="retro-line-stop" data-enter style={d(i + 2)}>
+              <a href={`#s-${firstChapter + i}`} className="group block rounded">
+                <span className="meta block retro-accent">{dateLabel(c.date)}</span>
+                <span className="mt-1 block font-bold leading-snug group-hover:underline">{shortTitle(c.item.title)}</span>
+                <span className="mt-1 block text-sm retro-muted">{dict.experiences.kinds[c.kind]}</span>
+              </a>
             </li>
           ))}
         </ol>
@@ -204,93 +305,105 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
     );
   }
 
-  // 4. A linha do ano
-  const lineTitle = fill(t.lineTitle, { year });
-  if (chapters.length > 0) add(
-    lineTitle,
-    <div className="mx-auto w-full max-w-7xl">
-      <h2 className="t-title font-black" data-enter>
-        {lineTitle}
-      </h2>
-      <p className="mt-3 text-lg retro-muted" data-enter style={d(1)}>
-        {t.lineLead}
-      </p>
-      <ol className="retro-line mt-10 flex flex-col gap-6 lg:gap-4">
-        {chapters.map((c, i) => (
-          <li key={c.item.id} className="retro-line-stop" data-enter style={d(i + 2)}>
-            <a href={`#s-${chapterSlide(i)}`} className="group block rounded">
-              <span className="meta block retro-accent">{dateLabel(c.date)}</span>
-              <span className="mt-1 block font-bold leading-snug group-hover:underline">{shortTitle(c.item.title)}</span>
-              <span className="mt-1 block text-sm retro-muted">{dict.experiences.kinds[c.kind]}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </div>,
-  );
-
-  // 5. Um capítulo por experiência
+  // 7. Um capítulo por atividade: foto de ponta a ponta, texto embaixo
   chapters.forEach((c, i) => {
-    const flip = i % 2 === 1;
     const strip = c.photos.slice(0, 4);
     const more = c.photos.length - strip.length;
+    const day = new Intl.DateTimeFormat(tag, { day: "2-digit", timeZone: "America/Sao_Paulo" }).format(new Date(c.date));
+    const month = new Intl.DateTimeFormat(tag, { month: "short", timeZone: "America/Sao_Paulo" }).format(new Date(c.date)).replace(".", "");
     add(
       shortTitle(c.item.title),
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
-        <div className={`retro-photo retro-kb aspect-[4/3] lg:aspect-auto lg:h-[min(62vh,38rem)] ${flip ? "lg:order-2" : ""}`} style={KB[i % KB.length]} data-enter>
+      <div className="retro-chapter">
+        <div className="retro-chapter-bg retro-kb" style={KB[i % KB.length]} aria-hidden="true">
           {c.coverId ? (
             // eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia)
-            <img {...mediaImage(c.coverId, "feature")} alt={c.item.cover_alt} loading="lazy" />
+            <img {...mediaImage(c.coverId, "hero")} alt="" loading="lazy" />
           ) : (
             <FallbackCover label={dict.experiences.kinds[c.kind]} />
           )}
         </div>
-        <div className="flex flex-col gap-4">
-          <p className="flex flex-wrap items-center gap-2" data-enter style={d(1)}>
-            <span className="retro-badge">{fill(t.station, { n: i + 1 })}</span>
-            <span className="retro-badge">{dict.experiences.kinds[c.kind]}</span>
-          </p>
-          <p className="meta" data-enter style={d(2)}>
-            {dateLabel(c.date)}
-            {c.item.event_place ? ` · ${c.item.event_place}` : ""}
-          </p>
-          <h2 className={`${c.item.title.length > 48 ? "t-section" : "t-title"} font-black`} data-enter style={d(3)}>
-            {c.item.title}
-          </h2>
-          {c.item.summary && (
-            <p className="text-lg retro-muted" data-enter style={d(4)}>
-              {c.item.summary}
-            </p>
-          )}
-          {c.participants !== null && (
-            <p className="text-lg font-bold" data-enter style={d(5)}>
-              <span className="f-display text-3xl font-black retro-accent">{c.participants}</span> {fill(t.participants, { n: "" }).trim()}
-            </p>
-          )}
+        <div className="retro-chapter-veil" aria-hidden="true" />
+        <div className="relative mx-auto grid w-full max-w-7xl items-end gap-6 lg:grid-cols-[1fr_auto]">
+          <div className="flex max-w-3xl flex-col gap-3">
+            <div className="flex items-end gap-4" data-enter>
+              <p className="retro-chapter-date f-display font-black" aria-hidden="true">
+                <span>{day}</span>
+                <span>{month}</span>
+              </p>
+              <p className="flex flex-wrap items-center gap-2 pb-2">
+                <span className="retro-badge">{fill(t.station, { n: i + 1 })}</span>
+                <span className="retro-badge">{dict.experiences.kinds[c.kind]}</span>
+              </p>
+            </div>
+            <p className="sr-only">{dateLabel(c.date)}</p>
+            <h2 className={`${c.item.title.length > 48 ? "t-section" : "t-title"} font-black`} data-enter style={d(1)}>
+              {c.item.title}
+            </h2>
+            {c.item.event_place && (
+              <p className="font-bold retro-accent" data-enter style={d(2)}>
+                {c.item.event_place}
+              </p>
+            )}
+            {c.item.summary && (
+              <p className="line-clamp-3 text-lg text-white/85" data-enter style={d(3)}>
+                {c.item.summary}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2" data-enter style={d(4)}>
+              {c.participants !== null && (
+                <p className="text-lg font-bold">
+                  <span className="f-display text-4xl font-black retro-accent">{c.participants}</span> {fill(t.participants, { n: "" }).trim()}
+                </p>
+              )}
+              <Link href={localizePath(locale, `/experiencias/${c.item.slug}`)} className="retro-link">
+                {t.readMore} <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
           {strip.length > 0 && (
-            <ul className="retro-strip grid max-w-md grid-cols-4 gap-2" data-enter style={d(6)}>
+            <ul className="retro-strip grid w-full max-w-sm grid-cols-4 gap-2 lg:w-80" data-enter style={d(5)}>
               {strip.map((p, k) => (
                 <li key={p.fileId} className="relative">
                   {/* eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia) */}
-                  <img src={mediaUrl(p.fileId, 240)} srcSet={mediaSrcSet(p.fileId, [240, 320])} sizes="110px" alt={p.alt} loading="lazy" />
+                  <img src={mediaUrl(p.fileId, 240)} srcSet={mediaSrcSet(p.fileId, [240, 320])} sizes="80px" alt={p.alt} loading="lazy" />
                   {k === strip.length - 1 && more > 0 && (
-                    <span className="absolute inset-0 grid place-items-center rounded-[10px] bg-black/60 text-sm font-black">{fill(t.morePhotos, { n: more })}</span>
+                    <span className="absolute inset-0 grid place-items-center rounded-[10px] bg-black/60 text-xs font-black">{fill(t.morePhotos, { n: more })}</span>
                   )}
                 </li>
               ))}
             </ul>
           )}
-          <p data-enter style={d(7)}>
-            <Link href={localizePath(locale, `/experiencias/${c.item.slug}`)} className="retro-link">
-              {t.readMore} <span aria-hidden="true">→</span>
-            </Link>
-          </p>
         </div>
       </div>,
     );
   });
 
-  // 6. Projetos
+  // 8. Mural de fotos do ano
+  const wall = allPhotos.slice(0, 32);
+  // o mural só fecha a grade 8 x 4 com 32 fotos; com menos, repete as primeiras
+  while (wall.length > 0 && wall.length < 32 && allPhotos.length >= 8) wall.push(allPhotos[wall.length % allPhotos.length]);
+  if (wall.length >= 8) {
+    const wallTitle = fill(t.wallTitle, { n: new Intl.NumberFormat(tag).format(stats.photos + chapters.filter((c) => c.coverId).length) });
+    add(
+      wallTitle,
+      <div className="retro-wall">
+        <ul aria-hidden="true" className="retro-wall-grid">
+          {wall.map((m, i) => (
+            <li key={`${m.fileId}-${i}`} style={d(i)}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia) */}
+              <img src={mediaUrl(m.fileId, 320)} srcSet={mediaSrcSet(m.fileId, [240, 320, 480])} sizes="14vw" alt="" />
+            </li>
+          ))}
+        </ul>
+        <div className="retro-wall-card" data-enter style={d(6)}>
+          <h2 className="t-title font-black">{wallTitle}</h2>
+          <p className="mt-2 text-lg retro-muted">{fill(t.wallLead, { year })}</p>
+        </div>
+      </div>,
+    );
+  }
+
+  // 9. Projetos
   const projects = retro.projects
     .map((p) => ({ p, text: projectText(p, locale) }))
     .filter((x): x is { p: typeof x.p; text: { name: string; summary: string } } => x.text !== null)
@@ -334,30 +447,41 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
     );
   }
 
-  // 7. Vídeo (um por vez, YouTube só depois do clique)
+  // 10. Vídeo (um por vez, YouTube só depois do clique)
   if (shorts.length > 0) {
     add(t.videoTitle, <ShortsStrip videos={shorts} labels={{ ...dict.videos, eyebrow: t.videoTitle }} tone="canvas" />);
   }
 
-  // 8. Encerramento
+  // 11. Encerramento: o ano resumido numa linha e o trem saindo
   const others = years.filter((y) => y !== year);
+  const recap = (["visits", "talks", "companies", "cities"] as const).filter((k) => stats[k] > 0);
   add(
     t.closingTitle,
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 text-center">
-      <Image src="/brand/efm-logo-lockup-white.png" alt={t.course} width={80} height={Math.round(80 * LOGO_RATIO)} className="h-auto w-14 sm:w-20" data-enter />
+      <Image src="/brand/efm-logo-lockup-white.png" alt={t.course} width={120} height={Math.round(120 * LOGO_RATIO)} className="h-auto w-20 sm:w-28" data-enter />
       <h2 className="t-title font-black" data-enter style={d(1)}>
         {t.closingTitle}
       </h2>
-      <p className="max-w-2xl text-lg retro-muted" data-enter style={d(2)}>
+      {recap.length > 0 && (
+        <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3" data-enter style={d(2)}>
+          {recap.map((k) => (
+            <li key={k} className="flex items-baseline gap-2">
+              <span className="f-display text-4xl font-black retro-accent">{stats[k]}</span>
+              <span className="font-bold">{statLabel(k)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="max-w-2xl text-lg retro-muted" data-enter style={d(3)}>
         {fill(t.closingLead, { year, next: year + 1 })}
       </p>
-      <div className="relative my-4 h-14 w-full max-w-xl overflow-hidden" aria-hidden="true" data-enter style={d(3)}>
+      <div className="relative my-2 h-24 w-full overflow-hidden" aria-hidden="true" data-enter style={d(4)}>
         <span className="absolute inset-x-0 bottom-1 h-1.5 border-y border-[#4a5058]" />
-        <span className="retro-closing-train absolute bottom-1 w-40">
-          <Locomotive running cars={2} className="w-full" />
+        <span className="retro-closing-train absolute bottom-1 w-64">
+          <Locomotive running cars={3} className="w-full" />
         </span>
       </div>
-      <nav aria-label={t.closingLinks} className="flex flex-wrap justify-center gap-3" data-enter style={d(4)}>
+      <nav aria-label={t.closingLinks} className="flex flex-wrap justify-center gap-3" data-enter style={d(5)}>
         {[
           { href: retroPaths.year(year), label: t.backToPage },
           { href: "/experiencias", label: dict.nav.experiences },
@@ -369,7 +493,7 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
         ))}
       </nav>
       {others.length > 0 && (
-        <nav aria-label={t.otherYears} className="flex flex-wrap items-center justify-center gap-2 text-sm" data-enter style={d(5)}>
+        <nav aria-label={t.otherYears} className="flex flex-wrap items-center justify-center gap-2 text-sm" data-enter style={d(6)}>
           <span className="retro-muted">{t.otherYears}:</span>
           {others.map((y) => (
             <Link key={y} href={localizePath(locale, retroPaths.deck(y))} className="retro-link">

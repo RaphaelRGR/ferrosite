@@ -71,8 +71,8 @@
 }
 
 @media (min-width: 1024px) {
-  .rp-map { padding-top: 3.25rem; }
-  .rp-map-rail {
+  .rp-map:not(.rp-map-vertical) { padding-top: 3.25rem; }
+  .rp-map:not(.rp-map-vertical) .rp-map-rail {
     top: calc(3.25rem + 1.4rem - 0.3rem);
     bottom: auto;
     left: 0;
@@ -83,7 +83,7 @@
     border-block: 2px solid #8a929c;
     background: repeating-linear-gradient(90deg, #3d444c 0 4px, transparent 4px 0.6rem);
   }
-  .rp-map-train {
+  .rp-map:not(.rp-map-vertical) .rp-map-train {
     display: block;
     position: absolute;
     top: calc(3.25rem + 1.4rem - 0.3rem - 3.35rem);
@@ -91,8 +91,8 @@
     width: 8.5rem;
     z-index: 2;
   }
-  .rp-map-stops { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.5rem; }
-  .rp-map-stop { grid-template-columns: 1fr; gap: 1rem; }
+  .rp-map:not(.rp-map-vertical) .rp-map-stops { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.5rem; }
+  .rp-map:not(.rp-map-vertical) .rp-map-stop { grid-template-columns: 1fr; gap: 1rem; }
 }
 
 /* Parede das empresas: letreiros grandes; os ímpares só com contorno. */

@@ -15,6 +15,7 @@ export interface DeckLabels {
   slideOf: string;
   hint: string;
   railLabel: string;
+  exit: string;
 }
 
 /** Tempo de cada slide na reprodução automática (telão em evento). */
@@ -37,7 +38,7 @@ const isTypingTarget = (t: EventTarget | null) =>
  * Os slides chegam prontos do servidor; sem JS, ficam empilhados como uma página longa
  * (data-deck="off"). Slides fora de cena ficam `inert`, fora da leitura e do Tab.
  */
-export function RetroDeck({ slides, titles, labels }: { slides: ReactNode[]; titles: string[]; labels: DeckLabels }) {
+export function RetroDeck({ slides, titles, labels, exitHref }: { slides: ReactNode[]; titles: string[]; labels: DeckLabels; exitHref: string }) {
   const total = slides.length;
   const root = useRef<HTMLDivElement>(null);
   const [enhanced, setEnhanced] = useState(false);
@@ -92,6 +93,17 @@ export function RetroDeck({ slides, titles, labels }: { slides: ReactNode[]; tit
   }, [total]);
 
   // O palco ocupa a tela abaixo do cabeçalho fixo (a altura dele muda com a largura).
+  // palco em tela inteira (cobre o cabeçalho do site): a página por trás não rola
+  useEffect(() => {
+    if (!enhanced) return;
+    const html = document.documentElement;
+    const before = html.style.overflow;
+    html.style.overflow = "hidden";
+    return () => {
+      html.style.overflow = before;
+    };
+  }, [enhanced]);
+
   useEffect(() => {
     const el = root.current;
     const header = document.querySelector("header");
@@ -129,6 +141,10 @@ export function RetroDeck({ slides, titles, labels }: { slides: ReactNode[]; tit
         case " ":
           if (onControl) return; // espaço num botão ou link é o clique dele
           go(e.shiftKey ? index - 1 : index + 1);
+          break;
+        case "Escape":
+          if (document.fullscreenElement) return;
+          window.location.assign(exitHref);
           break;
         case "Home":
           go(0);
@@ -297,6 +313,9 @@ export function RetroDeck({ slides, titles, labels }: { slides: ReactNode[]; tit
           <button type="button" className="retro-btn hidden sm:inline-flex" onClick={() => void toggleFullscreen()} aria-label={fullscreen ? labels.exitPresent : labels.present} title={`${fullscreen ? labels.exitPresent : labels.present} (F)`}>
             <span aria-hidden="true">{fullscreen ? "⤡" : "⤢"}</span>
           </button>
+          <a href={exitHref} className="retro-btn" aria-label={labels.exit} title={labels.exit}>
+            <span aria-hidden="true">✕</span>
+          </a>
           <p className="sr-only">{labels.hint}</p>
         </div>
       )}

@@ -1,0 +1,36 @@
+/* "O ritmo do ano" (RetroRhythm.tsx): barras por mês sobre fundo escuro. Crescem quando entram em cena
+   (slide ativo ou bloco revelado); sem movimento, já aparecem cheias. */
+.rr { width: 100%; }
+.rr-bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(0.25rem, 1vw, 0.9rem); align-items: end; height: clamp(12rem, 34vh, 20rem); }
+.rr-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 0.4rem; }
+.rr-value { font-weight: 900; font-size: clamp(0.9rem, 1.6vw, 1.35rem); color: #f3f4f6; font-variant-numeric: tabular-nums; min-height: 1.2em; }
+.rr-bar {
+  position: relative;
+  width: 100%;
+  height: max(calc(var(--h) * 0.8), 4px);
+  border-radius: 0.6rem 0.6rem 0.2rem 0.2rem;
+  background: linear-gradient(180deg, #ff7a3d, #e84e1b 60%, #a8330b);
+  overflow: hidden;
+  transform-origin: bottom;
+}
+.rr-col:not([data-peak]) .rr-bar { opacity: 0.85; }
+.rr-col[data-empty] .rr-bar { background: rgb(255 255 255 / 0.12); }
+.rr-bar-hl { position: absolute; inset: 0 0 auto 0; height: var(--p); background: #ffd43b; }
+.rr-col[data-peak] .rr-bar { box-shadow: 0 0 0 3px #ffd43b, 0 18px 40px -12px rgb(255 212 59 / 0.6); }
+.rr-month { font-size: clamp(0.7rem, 1.2vw, 0.95rem); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #b4bac3; }
+.rr-col[data-peak] .rr-month { color: #ffd43b; }
+.rr-caption { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; color: #b4bac3; font-weight: 700; }
+.rr-key { display: inline-flex; align-items: center; gap: 0.5rem; }
+.rr-key i { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 0.25rem; }
+.rr-key-exp { background: #e84e1b; }
+.rr-key-hl { background: #ffd43b; }
+.rr-peak { color: #f3f4f6; font-size: 1.05rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rr-bar { transform: scaleY(0); }
+  .rr-value { opacity: 0; }
+  :is([data-pos="active"], .is-in, [data-deck="off"]) .rr-bar { animation: rr-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(0.3s + var(--i) * 0.07s); }
+  :is([data-pos="active"], .is-in, [data-deck="off"]) .rr-value { animation: rr-fade 0.4s ease both; animation-delay: calc(0.9s + var(--i) * 0.07s); }
+  @keyframes rr-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes rr-fade { from { opacity: 0; } to { opacity: 1; } }
+}

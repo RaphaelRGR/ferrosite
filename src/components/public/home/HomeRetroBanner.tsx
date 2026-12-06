@@ -6,7 +6,6 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LOCALE_TAGS, localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { mediaUrl, mediaSrcSet } from "@/lib/content/media";
-import { retroOrgs } from "@/lib/content/places";
 import type { Retrospective } from "@/lib/content/retrospective";
 import "./home-retro.css";
 
@@ -22,9 +21,8 @@ export function HomeRetroBanner({ retro, locale, dict }: { retro: Retrospective;
   const b = t.banner;
   const { year, stats } = retro;
   const plural = new Intl.PluralRules(LOCALE_TAGS[locale]);
-  const label = (k: "experiences" | "highlights" | "visits") => (plural.select(stats[k]) === "one" ? t.statsOne[k] : t.stats[k]);
-  const chips = (["experiences", "visits", "highlights"] as const).filter((k) => stats[k] > 0).map((k) => ({ k, n: stats[k], label: label(k) }));
-  const orgs = retroOrgs(retro.places);
+  const label = (k: "visits" | "talks" | "companies" | "cities") => (plural.select(stats[k]) === "one" ? t.statsOne[k] : t.stats[k]);
+  const chips = (["visits", "talks", "companies", "cities"] as const).filter((k) => stats[k] > 0).map((k) => ({ k, n: stats[k], label: label(k) }));
   const photos = retro.mosaic.slice(0, 3);
   const digits = String(year).split("");
   const stops = retro.places.map((p) => p.name.replace(/\s*\([A-Z]{2}\)$/, ""));
@@ -62,11 +60,6 @@ export function HomeRetroBanner({ retro, locale, dict }: { retro: Retrospective;
                   <strong className="f-display">{c.n}</strong> {c.label}
                 </li>
               ))}
-              {orgs.length > 0 && (
-                <li className="hr-chip">
-                  <strong className="f-display">{orgs.length}</strong> {orgs.length === 1 ? b.org : b.orgs}
-                </li>
-              )}
             </ul>
           )}
           <div className="hr-in flex w-full flex-col gap-3 sm:w-auto sm:flex-row" style={{ "--i": 7 } as CSSProperties}>

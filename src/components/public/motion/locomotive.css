@@ -13,25 +13,65 @@
   --loco-frame: #3a2a22;
   --loco-wheel: #2a201b;
   --loco-rim: #c9b8ad;
+  --loco-rod: #d9cfc8;
   --loco-rail: #9a8f88;
+  --loco-rider: #8a3a1c;
+  --loco-rider-light: #ffd9c4;
+  --loco-speed: #b0a69f;
 }
 
-/* fumacinha neutra: aparece no fundo claro e no escuro */
+/* fumaça neutra: aparece no fundo claro e no escuro */
 .loco .steam i { background: radial-gradient(circle, rgb(168 158 150 / 0.75), transparent 70%); }
+
+/* parado: sem facho, sem linhas de velocidade */
+.loco-beam, .loco-speed { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .loco-wheel { transform-box: fill-box; transform-origin: center; }
-  .loco:hover .loco-wheel, .loco-run .loco-wheel { animation: loco-wheel 0.7s linear infinite; }
+  .loco:hover .loco-wheel, .loco-run .loco-wheel { animation: loco-wheel 0.6s linear infinite; }
   @keyframes loco-wheel { to { transform: rotate(360deg); } }
 
-  /* balanço leve da caixa sobre os truques */
-  .loco-run .loco-body { animation: loco-bob 0.42s ease-in-out infinite alternate; }
-  @keyframes loco-bob { from { transform: translateY(0); } to { transform: translateY(-0.7px); } }
+  /* bielas: andam em círculo, no mesmo compasso das rodas */
+  .loco:hover .loco-rod, .loco-run .loco-rod { animation: loco-rod 0.6s linear infinite; }
+  @keyframes loco-rod {
+    0% { transform: translate(0, -1.6px); }
+    25% { transform: translate(1.6px, 0); }
+    50% { transform: translate(0, 1.6px); }
+    75% { transform: translate(-1.6px, 0); }
+    100% { transform: translate(0, -1.6px); }
+  }
 
-  /* farol pulsando */
+  /* balanço da caixa e dos passageiros */
+  .loco-run .loco-body { animation: loco-bob 0.3s ease-in-out infinite alternate; }
+  @keyframes loco-bob { from { transform: translateY(0); } to { transform: translateY(-0.8px); } }
+  .loco-rider { transform-box: fill-box; transform-origin: 50% 100%; }
+  .loco-run .loco-rider { animation: loco-rider 0.9s ease-in-out infinite alternate; }
+  @keyframes loco-rider { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-0.4px); } }
+
+  /* farol pulsando e facho à frente */
   .loco-glow { transform-box: fill-box; transform-origin: center; }
   .loco-run .loco-glow { animation: loco-glow 1.6s ease-in-out infinite; }
-  @keyframes loco-glow { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 0.55; transform: scale(1.25); } }
+  @keyframes loco-glow { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 0.6; transform: scale(1.3); } }
+  .loco-run .loco-beam { animation: loco-beam 1.6s ease-in-out infinite; }
+  @keyframes loco-beam { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+  /* linhas de velocidade passando para trás */
+  .loco-run .loco-speed path { animation: loco-speed 0.7s linear infinite; }
+  .loco-run .loco-speed path:nth-child(2) { animation-delay: 0.23s; }
+  .loco-run .loco-speed path:nth-child(3) { animation-delay: 0.46s; }
+  @keyframes loco-speed { 0% { opacity: 0; transform: translateX(6px); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translateX(-8px); } }
+  .loco-run .loco-speed { opacity: 1; }
+
+  /* fumaça: sobe e vai ficando para trás enquanto o trem anda */
+  .loco-run .steam i { animation-name: loco-steam; animation-duration: 1.8s; }
+  .loco-run .steam i:nth-child(2) { animation-delay: 0.45s; }
+  .loco-run .steam i:nth-child(3) { animation-delay: 0.9s; }
+  .loco-run .steam i:nth-child(4) { animation-delay: 1.35s; }
+  @keyframes loco-steam {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+    15% { opacity: 0.7; }
+    100% { opacity: 0; transform: translate(-30px, -22px) scale(2); }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

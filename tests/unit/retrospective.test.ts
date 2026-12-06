@@ -61,7 +61,7 @@ describe("retrospectiva (RETRO-001)", () => {
       [chapter("visit", 31, 4), chapter("visit", null, 2), chapter("talk", 80, 1), chapter("event", null)],
       [{} as PublicProject, {} as PublicProject],
     );
-    expect(stats).toEqual({ experiences: 4, visits: 2, talks: 1, events: 1, visitParticipants: 31, photos: 7, projects: 2, highlights: 0 });
+    expect(stats).toEqual({ experiences: 4, visits: 2, talks: 1, events: 1, visitParticipants: 31, photos: 7, projects: 2, highlights: 0, companies: 0, cities: 0 });
   });
 
   it("encurta o título tirando o tipo da frente", () => {

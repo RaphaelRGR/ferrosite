@@ -22,6 +22,8 @@
   mask-image: linear-gradient(90deg, transparent 30%, #000);
 }
 .hr-muted { color: var(--board-muted); }
+/* no desktop o ano divide a largura com as fotos: cabe sempre na coluna */
+@media (min-width: 1024px) { [data-site="public"] .hr-year { font-size: min(11rem, 10.5vw); } }
 .hr-pill {
   display: inline-flex;
   align-items: center;
@@ -35,9 +37,9 @@
 }
 [data-site="public"] .hr-year {
   display: flex;
-  font-size: clamp(5.5rem, 22vw, 12.5rem);
+  font-size: clamp(5rem, 24vw, 11rem);
   line-height: 0.82;
-  letter-spacing: -0.05em;
+  letter-spacing: 0;
 }
 [data-site="public"] .hr-year > span {
   display: inline-block;
@@ -45,7 +47,9 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-bottom: 0.04em;
+  /* folga para o desenho do algarismo (o gradiente só pinta dentro da caixa); o aperto vem da margem */
+  padding: 0.02em 0.06em 0.06em;
+  margin-inline: -0.045em;
 }
 .hr-chip {
   display: inline-flex;

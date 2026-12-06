@@ -80,7 +80,9 @@ export async function RetroDeckView({ locale, year, path }: { locale: Locale; ye
         slideOf: t.slideOf,
         hint: t.hint,
         railLabel: t.railLabel,
+        exit: t.exitPresentation,
       }}
+      exitHref={localizePath(locale, retroPaths.year(retro.year))}
     />
   );
 }

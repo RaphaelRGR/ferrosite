@@ -1,0 +1,41 @@
+/* Mapa da Retrospectiva (RetroMap.tsx): sempre sobre fundo escuro (faixa da página ou slide).
+   As linhas se desenham quando o mapa entra em cena: slide ativo da apresentação ([data-pos="active"])
+   ou bloco revelado pela rolagem (.is-in do MotionProvider). Sem movimento: tudo já desenhado. */
+.rm { overflow: visible; font-family: inherit; max-height: min(68vh, 44rem); margin-inline: auto; }
+.retro .rm { max-height: calc(100dvh - 11rem); }
+.rm-grid line { stroke: rgb(255 255 255 / 0.06); stroke-width: 1.5; stroke-dasharray: 4 8; }
+.rm-shore { fill: none; stroke: rgb(140 190 230 / 0.45); stroke-width: 2.5; stroke-linejoin: round; }
+.rm-ocean-label { fill: rgb(150 195 230 / 0.55); font-size: 26px; font-style: italic; font-weight: 600; letter-spacing: 0.08em; }
+.rm-state { fill: rgb(255 255 255 / 0.14); font-size: 64px; font-weight: 900; }
+.rm-route { fill: none; stroke: #e84e1b; stroke-width: 6; stroke-linecap: round; }
+.rm-route.is-trip { stroke: #ffd43b; stroke-dasharray: 0.015 0.02; }
+.rm-flow { fill: none; stroke: #ffd43b; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.03 0.12; opacity: 0.9; }
+.rm-dot-halo { fill: rgb(232 78 27 / 0.25); }
+.rm-dot { fill: #15181c; stroke: #ffa37a; stroke-width: 5; }
+.rm-dot.is-trip { stroke: #ffd43b; }
+.rm-leader { stroke: rgb(255 255 255 / 0.35); stroke-width: 1.5; }
+.rm-name { fill: #f3f4f6; font-size: 28px; font-weight: 900; paint-order: stroke; stroke: #15181c; stroke-width: 6px; stroke-linejoin: round; }
+.rm-orgs { fill: #ffa37a; font-size: 20px; font-weight: 800; paint-order: stroke; stroke: #15181c; stroke-width: 5px; stroke-linejoin: round; }
+.rm-home-dot { fill: #e84e1b; stroke: #ffd43b; stroke-width: 5; }
+.rm-home-star { fill: #ffd43b; font-size: 20px; font-weight: 900; }
+.rm-home-name { font-size: 34px; }
+.rm-home-pulse { fill: none; stroke: #ffd43b; stroke-width: 3; opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rm-flow { animation: rm-flow 3s linear infinite; }
+  @keyframes rm-flow { to { stroke-dashoffset: -0.15; } }
+  .rm-home-pulse { transform-box: fill-box; transform-origin: center; animation: rm-pulse 2.2s ease-out infinite; }
+  @keyframes rm-pulse { 0% { opacity: 0.8; transform: scale(0.5); } 100% { opacity: 0; transform: scale(1.6); } }
+
+  /* entrada: linhas se desenham uma a uma, paradas acendem em seguida */
+  .rm-route:not(.is-trip) { stroke-dasharray: 1; }
+  .rm-route, .rm-flow, .rm-stop { transition: none; }
+  :is([data-pos="active"], .is-in) .rm-route:not(.is-trip) { animation: rm-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) both; animation-delay: calc(0.4s + var(--i) * 0.35s); }
+  :is([data-pos="active"], .is-in) .rm-route.is-trip { animation: rm-fade 0.8s ease both; animation-delay: calc(0.4s + var(--i) * 0.35s); }
+  :is([data-pos="active"], .is-in) .rm-stop { animation: rm-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(1.1s + var(--i) * 0.35s); }
+  :is([data-pos="active"], .is-in) .rm-flow { animation: rm-fade 0.6s ease both, rm-flow 3s linear infinite; animation-delay: calc(1.5s + var(--i) * 0.35s), 0s; }
+  .rm-stop { transform-box: fill-box; transform-origin: center; }
+  @keyframes rm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes rm-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+  @keyframes rm-fade { from { opacity: 0; } to { opacity: 1; } }
+}

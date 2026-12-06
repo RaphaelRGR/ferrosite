@@ -11,9 +11,9 @@
 [data-site="public"] .rp-year {
   display: flex;
   margin-top: 0.15em;
-  font-size: clamp(6.5rem, 30vw, 15.5rem);
+  font-size: clamp(5.5rem, 26vw, 14rem);
   line-height: 0.8;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
 }
 [data-site="public"] .rp-year > span {
   display: inline-block;
@@ -22,8 +22,12 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-bottom: 0.04em;
+  /* folga para o desenho do algarismo (o gradiente só pinta dentro da caixa); o aperto vem da margem */
+  padding: 0.02em 0.06em 0.06em;
+  margin-inline: -0.045em;
 }
+
+@media (min-width: 1024px) { [data-site="public"] .rp-year { font-size: min(14rem, 11.5vw); } }
 
 .rp-year-pill {
   display: inline-flex;

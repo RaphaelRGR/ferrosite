@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
-import { Locomotive } from "@/components/public/motion/Locomotive";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LOCALE_TAGS, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { retroOrgs, type RetroPlace } from "@/lib/content/places";
+import { RetroMap } from "./RetroMap";
 import "./retro-route.css";
 
 const fill = (text: string, values: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k: string) => String(values[k] ?? `{${k}}`));
@@ -34,11 +34,12 @@ export function RetroRoute({ places, year, t, locale }: { places: RetroPlace[]; 
           <BrandLogo onDark width={88} className="rp-route-logo" />
         </div>
 
-        <div className="rp-map mt-12">
+        <div className="mt-12 grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
+        <div data-reveal>
+          <RetroMap places={places} labels={{ home: t.mapHome, ocean: t.mapOcean, trip: t.mapTrip }} />
+        </div>
+        <div className="rp-map rp-map-vertical">
           <span aria-hidden="true" className="rp-map-rail" />
-          <span aria-hidden="true" className="rp-map-train">
-            <Locomotive running cars={1} className="w-full" />
-          </span>
           <ol data-reveal-group className="rp-map-stops" style={{ "--n": places.length } as CSSProperties}>
             {places.map((p, i) => (
               <li key={p.name} className="rp-map-stop" data-home={p.home || undefined}>
@@ -46,7 +47,7 @@ export function RetroRoute({ places, year, t, locale }: { places: RetroPlace[]; 
                   {p.home ? "★" : i}
                 </span>
                 <div className="rp-map-label">
-                  <p className="text-xs font-bold uppercase tracking-wide rp-board-muted">{p.home ? t.placesHome : month(p.firstDate)}</p>
+                  <p className="text-xs font-bold uppercase tracking-wide rp-board-muted">{p.home ? t.placesHome : p.slugs.length === 0 ? t.mapTrip : month(p.firstDate)}</p>
                   <h3 className="mt-1 text-xl font-black leading-tight sm:text-2xl">{p.name}</h3>
                   {p.home && p.orgs.length > 0 && <p className="mt-1 text-sm rp-board-muted">{t.placesHomeNote}</p>}
                   {p.orgs.length > 0 && (
@@ -62,6 +63,7 @@ export function RetroRoute({ places, year, t, locale }: { places: RetroPlace[]; 
               </li>
             ))}
           </ol>
+        </div>
         </div>
       </div>
 

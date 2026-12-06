@@ -1,0 +1,29 @@
+# RETRO-004: Retrospectiva pronta para apresentar à banca (2026-12-05)
+
+## Pedido
+"Dá um grau nela com os dados, mostra uma retrospectiva legal no site para a gente poder apresentar."
+Também: melhorar o trem, o "2026" cortado na Home e números que não fazem sentido para a banca
+("8 experiências").
+
+## O que mudou
+- **Números para a banca**: saíram "experiências" e "fotos" soltos; entram visitas técnicas,
+  palestras, participantes, empresas do setor envolvidas, cidades e regiões visitadas, marcos e
+  projetos. Nota: "números contados a partir dos registros do curso em {ano}".
+- **Ritmo do ano** (`RetroRhythm`): uma barra por mês, atividades (laranja) e marcos com data
+  (amarelo); meses de pico em destaque. `monthActivity()` conta no fuso do curso.
+- **Mapa** (`RetroMap`): Sul e Sudeste com litoral, divisas e rotas curvas a partir de Joinville,
+  desenhadas na entrada. Coordenadas no `GAZETTEER` de `lib/content/places.ts`; viagens da
+  coordenação (marcos do tipo `viagem`) entram por `withTrips()` (linha tracejada amarela).
+  Quilometragem: estimativa em linha reta, ida e volta (`roundTripKm`).
+- **Apresentação** em tela cheia (Esc sai, ✕ nos controles): capa com colunas de fotos, números
+  grandes com foto, ritmo, mapa, marcos (4 por slide, sem cortar texto), capítulos em tela cheia,
+  mural de fotos, projetos, vídeo e encerramento com o trem.
+- **Trem** redesenhado: rodas com raios, bielas, passageiros, farol com facho, linhas de velocidade e
+  fumaça. **"2026"** da Home e da página não corta mais (sem espaçamento negativo, tamanho limitado
+  pela largura).
+- Dados (nuvem): marco do Fundo Catarina reescrito (Cavalos de Ferro entre as poucas propostas da
+  UFSC Joinville selecionadas após pitch; resultado pendente).
+
+## Validação
+typecheck, eslint (arquivos alterados), vitest (282 testes), build strict. Verificado no navegador
+em 1280×800, 1024×768 e 375×812.

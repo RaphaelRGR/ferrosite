@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/config";
 import { institutionalDate } from "@/i18n/format";
 import { compareHighlights, HIGHLIGHT_KINDS, type HighlightKind } from "@/lib/portal/highlights";
 import { listPublicProjects, listPublicYearHighlights, listPublished, publicCoverId, publicCoverIds, publicGallery, type PublicGalleryItem, type PublicProject, type PublicYearHighlightRow, type PublishedItem } from "./public";
-import { retroPlaces, type RetroPlace } from "./places";
+import { retroOrgs, retroPlaces, withTrips, type RetroPlace } from "./places";
 
 /**
  * Retrospectiva do ano (RETRO-001, RETRO-002): tudo o que o curso fez no ano, para
@@ -124,6 +124,10 @@ export interface RetroStats {
   projects: number;
   /** Marcos do ano publicados (conquistas, parcerias, viagens...). */
   highlights: number;
+  /** Empresas do setor citadas nas experiências do ano (lib/content/places.ts). */
+  companies: number;
+  /** Cidades e regiões visitadas (fora de Joinville), inclusive viagens da coordenação. */
+  cities: number;
 }
 
 export interface Retrospective {
@@ -142,7 +146,7 @@ export interface Retrospective {
   places: RetroPlace[];
 }
 
-export function retroStats(chapters: RetroChapter[], projects: PublicProject[], highlights: RetroHighlight[] = []): RetroStats {
+export function retroStats(chapters: RetroChapter[], projects: PublicProject[], highlights: RetroHighlight[] = [], places: RetroPlace[] = []): RetroStats {
   const count = (k: ExperienceKind) => chapters.filter((c) => c.kind === k).length;
   return {
     experiences: chapters.length,
@@ -153,7 +157,17 @@ export function retroStats(chapters: RetroChapter[], projects: PublicProject[], 
     photos: chapters.reduce((sum, c) => sum + c.photos.length, 0),
     projects: projects.length,
     highlights: highlights.length,
+    companies: retroOrgs(places).length,
+    cities: places.filter((p) => !p.home).length,
   };
+}
+
+/** Atividade de cada mês do ano (1 a 12): experiências e marcos com data. Para o gráfico "o ritmo do ano". */
+export function monthActivity(chapters: Array<Pick<RetroChapter, "date">>, highlights: Array<Pick<RetroHighlight, "date">>): Array<{ month: number; experiences: number; highlights: number }> {
+  const months = Array.from({ length: 12 }, (_, i) => ({ month: i + 1, experiences: 0, highlights: 0 }));
+  for (const c of chapters) months[Number(institutionalDate(new Date(c.date)).slice(5, 7)) - 1].experiences++;
+  for (const h of highlights) if (h.date) months[Number(h.date.slice(5, 7)) - 1].highlights++;
+  return months;
 }
 
 /** Experiências publicadas de um idioma (todas as datas). */
@@ -202,8 +216,9 @@ export async function loadRetrospective(locale: Locale, year: number): Promise<R
   for (const c of chapters) if (c.coverId) mosaic.push({ fileId: c.coverId, alt: c.item.cover_alt });
   for (const c of chapters) for (const p of c.photos.slice(0, 2)) mosaic.push({ fileId: p.fileId, alt: p.alt });
   const unique = [...new Map(mosaic.map((m) => [m.fileId, m])).values()];
-  const places = retroPlaces(chapters.map((c) => ({ slug: c.item.slug, title: c.item.title, summary: c.item.summary, event_place: c.item.event_place, date: c.date })));
-  return { year, chapters, projects, projectCovers, highlights, stats: retroStats(chapters, projects, highlights), mosaic: unique.slice(0, 18), places };
+  const trips = highlights.filter((h) => h.kind === "viagem").map((h) => ({ text: `${h.title} ${h.summary}`, date: h.date }));
+  const places = withTrips(retroPlaces(chapters.map((c) => ({ slug: c.item.slug, title: c.item.title, summary: c.item.summary, event_place: c.item.event_place, date: c.date }))), trips);
+  return { year, chapters, projects, projectCovers, highlights, stats: retroStats(chapters, projects, highlights, places), mosaic: unique.slice(0, 18), places };
 }
 
 /** Resumo de um ano para os cartões (Curso e índice das retrospectivas). */
