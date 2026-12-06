@@ -35,3 +35,10 @@ em 1280×800, 1024×768 e 375×812.
 - Marco do Fundo Catarina ganhou capa (foto do robô da Cavalos de Ferro).
 - Código SIGPEX tirado do texto publicado da palestra da Lanfranco (resumo e corpo).
 - Retrospectiva 2025 escondida: `FIRST_RETRO_YEAR = 2026` vale também para marcos; /curso/retrospectiva/2025 dá 404 e o ano some dos links.
+
+## Representação e revisão visual (2026-12-06)
+- Novos marcos (tipo viagem): Reunião do IQF (data e local a confirmar), X Brasil nos Trilhos (Brasília, 18/11, ANTF) e 55ª Reunião do GPAA (Belo Horizonte, 25 a 27/11). "Viagens da coordenação" agora cita Curitiba, São Paulo, Brasília e Belo Horizonte. Fontes no `source_note`.
+- Slide próprio "O curso pelo setor ferroviário" com esses marcos (saem das páginas de marcos).
+- Mapa com recorte automático: amplia quando há parada fora do Sul; litoral até a Bahia, textos e traços escalados.
+- Projetos com ícone próprio (`projects/ProjectIcon.tsx`, por slug; categoria como reserva), categoria e descrição, sem cartaz em degradê.
+- Visual mais sóbrio: sem selo amarelo com estrela na capa, ícones dos marcos sem degradê (cor só no traço), capítulos com "Palestra · 1 de 8" no lugar de "Estação N".

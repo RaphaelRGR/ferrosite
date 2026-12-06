@@ -2,17 +2,9 @@
    números em destaque com foto, marcos em cartões grandes, capítulos com foto de ponta a ponta e mural de
    fotos. Fundo escuro do palco (.retro). Movimento só com prefers-reduced-motion: no-preference. */
 
-.retro-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  border-radius: 999px;
-  padding: 0.35rem 0.9rem;
-  font-weight: 800;
-  font-size: 0.9375rem;
-  color: #1b1208;
-  background: #ffd43b;
-}
+/* rótulo discreto (capa, paginação): texto com traço, sem selo colorido */
+.retro-kicker { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1rem; color: #ffa37a; }
+.retro-kicker::before { content: ""; width: 1.75rem; height: 2px; background: currentColor; }
 
 /* ── Capa ── */
 .retro-cover { position: absolute; inset: 0; display: flex; align-items: center; padding: clamp(1.5rem, 5vw, 5rem); overflow: hidden; }
@@ -84,12 +76,20 @@
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 0.9rem;
-  color: #fff;
-  background: linear-gradient(135deg, #e84e1b, #a8330b);
+  color: var(--hl, #ffa37a);
+  background: color-mix(in srgb, var(--hl, #ffa37a) 12%, #16191d);
+  border: 1px solid color-mix(in srgb, var(--hl, #ffa37a) 30%, transparent);
 }
-.retro-hl[data-kind="conquista"] .retro-hl-media { background: linear-gradient(135deg, #ffd43b, #e8a21b); color: #1b1208; }
-.retro-hl[data-kind="viagem"] .retro-hl-media { background: linear-gradient(135deg, #3b82c4, #1f4e7a); }
-.retro-hl[data-kind="parceria"] .retro-hl-media { background: linear-gradient(135deg, #ff7a3d, #c63d0e); }
+/* cor por tipo: só no ícone e no rótulo, sem degradê */
+.retro-hl[data-kind="conquista"] { --hl: #ffd43b; }
+.retro-hl[data-kind="viagem"] { --hl: #8ec5ff; }
+.retro-hl[data-kind="parceria"] { --hl: #ff9a6b; }
+.retro-hl[data-kind="projeto"] { --hl: #7fd8a6; }
+.retro-hl[data-kind="evento"] { --hl: #ffa37a; }
+.retro-hl[data-kind="ensino"] { --hl: #d2b3f7; }
+.retro-hl-kind { font-size: 0.875rem; font-weight: 800; color: var(--hl, #ffa37a); }
+.retro-hl-compact { grid-template-columns: minmax(0, 1fr); padding: 1.1rem 1.3rem; }
+.retro-hl-compact .retro-muted { font-size: 0.975rem; line-height: 1.5; }
 .retro-hl-media img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ── Capítulos: foto de ponta a ponta ── */
@@ -130,3 +130,46 @@
   /* números grandes: a foto aproxima devagar */
   .retro[data-deck="on"] [data-pos="active"] .retro-bigstat-img { animation: retro-kenburns 12s ease-out both; }
 }
+
+/* ── Projetos: ícone próprio de cada projeto, categoria e o que ele faz ── */
+.retro-proj {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-radius: 1rem;
+  padding: 1.1rem 1.1rem 1.2rem;
+  background: #16191d;
+  border: 1px solid #2b3036;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  --c: #c4cad3;
+}
+.retro-proj:hover { border-color: color-mix(in srgb, var(--c) 55%, #2b3036); background: #1a1e23; }
+.retro-proj[data-category="communication"] { --c: #ffb08f; }
+.retro-proj[data-category="competition"] { --c: #f1cd6e; }
+.retro-proj[data-category="extension"] { --c: #7fd8a6; }
+.retro-proj[data-category="rd"] { --c: #9cc3ff; }
+.retro-proj[data-category="research"] { --c: #d2b3f7; }
+.retro-proj-icon {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  margin-bottom: 0.6rem;
+  border-radius: 0.8rem;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, #16191d);
+  border: 1px solid color-mix(in srgb, var(--c) 28%, transparent);
+}
+.retro-proj-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.6rem; margin-bottom: 0.6rem; }
+.retro-proj-cat { font-size: 0.8125rem; font-weight: 800; color: var(--c); }
+.retro-proj-summary {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--retro-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 1023.98px) { .retro-proj-summary { -webkit-line-clamp: 2; } }

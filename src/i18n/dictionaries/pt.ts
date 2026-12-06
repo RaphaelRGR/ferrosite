@@ -1713,6 +1713,9 @@ export const pt = {
     wallLead: "Cada foto é de uma atividade do curso em {year}, publicada com autorização.",
     exitPresentation: "Sair da apresentação",
     highlightsPage: "{n} de {total}",
+    representTitle: "O curso pelo setor ferroviário",
+    representLead: "Em reuniões e eventos do setor, a coordenação levou o nome do curso, fez contatos e trouxe empresas e instituições para perto dos estudantes.",
+    representKind: "Representação",
     banner: {
       eyebrow: "Retrospectiva",
       title: "O ano de {year} do curso",

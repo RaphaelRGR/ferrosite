@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { FallbackCover } from "@/components/public/experiences/ExperienceCard";
 import { Locomotive } from "@/components/public/motion/Locomotive";
-import { CategoryChip, ProjectPoster } from "@/components/public/projects/ProjectCover";
+import { categoryKey } from "@/components/public/projects/ProjectCover";
+import { ProjectIcon } from "@/components/public/projects/ProjectIcon";
 import { projectText } from "@/components/public/projects/ProjectCards";
 import { ShortsStrip } from "@/components/public/ShortsStrip";
 import { LOGO_RATIO } from "@/components/ui/BrandLogo";
@@ -94,7 +95,7 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
       <div className="relative flex w-full max-w-3xl flex-col items-start gap-5">
         <div className="flex items-center gap-4" data-enter>
           <Image src="/brand/efm-logo-lockup-white.png" alt={t.course} width={96} height={Math.round(96 * LOGO_RATIO)} priority className="h-auto w-16 sm:w-20" />
-          <span className="retro-pill">★ {t.eyebrow}</span>
+          <span className="retro-kicker">{t.eyebrow}</span>
         </div>
         <h1 className="retro-cover-year f-display font-black">
           <span className="sr-only">{title}</span>
@@ -234,8 +235,42 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
   }
 
   // 5. Marcos do ano, quatro por slide, em cartões grandes (sem texto cortado)
+  // 5a. O curso pelo setor: as viagens e eventos em que a coordenação representou o curso, num slide próprio
+  const trips = highlights.filter((h) => h.kind === "viagem");
+  const rest = highlights.filter((h) => h.kind !== "viagem");
+  const hlDate = (date: string | null) =>
+    date ? formatDate(locale, new Date(`${date}T12:00:00Z`), { day: "numeric", month: "long", timeZone: "UTC" }) : t.wholeYear;
+  if (trips.length > 0) {
+    add(
+      t.representTitle,
+      <div className="mx-auto w-full max-w-7xl">
+        <h2 className="t-title font-black" data-enter>
+          {t.representTitle}
+        </h2>
+        <p className="mt-3 max-w-3xl text-lg retro-muted" data-enter style={d(1)}>
+          {t.representLead}
+        </p>
+        <ul className={`mt-6 grid gap-4 ${trips.length > 1 ? "lg:grid-cols-2" : ""}`}>
+          {trips.map((h, i) => (
+            <li key={h.id} className="retro-hl retro-hl-compact" data-kind={h.kind} data-enter style={d(i + 2)}>
+              <div className="min-w-0">
+                <p className="flex flex-wrap items-center gap-2">
+                  <KindIcon kind={h.kind} className="retro-hl-kind size-5" />
+                  <span className="retro-hl-kind">{t.representKind}</span>
+                  <span className="text-sm font-bold retro-muted">{hlDate(h.date)}</span>
+                </p>
+                <p className="mt-2 text-xl font-black leading-snug sm:text-2xl">{h.title}</p>
+                {h.summary && <p className="mt-2 retro-muted">{h.summary}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>,
+    );
+  }
+
   const hlTitle = fill(t.highlightsTitle, { year });
-  const pages = Array.from({ length: Math.ceil(highlights.length / 4) }, (_, i) => highlights.slice(i * 4, i * 4 + 4));
+  const pages = Array.from({ length: Math.ceil(rest.length / 4) }, (_, i) => rest.slice(i * 4, i * 4 + 4));
   pages.forEach((page, pi) => {
     const pageTitle = pages.length > 1 ? `${hlTitle} (${fill(t.highlightsPage, { n: pi + 1, total: pages.length })})` : hlTitle;
     add(
@@ -246,7 +281,7 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
             {hlTitle}
           </h2>
           {pages.length > 1 && (
-            <span className="retro-pill" data-enter style={d(1)}>
+            <span className="text-lg font-bold retro-muted tabular-nums" data-enter style={d(1)}>
               {fill(t.highlightsPage, { n: pi + 1, total: pages.length })}
             </span>
           )}
@@ -259,13 +294,13 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
                   // eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia)
                   <img src={mediaUrl(h.coverId, 480)} srcSet={mediaSrcSet(h.coverId, [320, 480, 640])} sizes="12rem" alt="" loading="lazy" />
                 ) : (
-                  <KindIcon kind={h.kind} className="size-12" />
+                  <KindIcon kind={h.kind} className="size-10" />
                 )}
               </div>
               <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-2">
-                  <span className="retro-badge">{t.highlightKinds[h.kind]}</span>
-                  <span className="text-sm font-bold retro-muted">{h.date ? formatDate(locale, new Date(`${h.date}T12:00:00Z`), { day: "numeric", month: "long", timeZone: "UTC" }) : t.wholeYear}</span>
+                  <span className="retro-hl-kind">{t.highlightKinds[h.kind]}</span>
+                  <span className="text-sm font-bold retro-muted">{hlDate(h.date)}</span>
                 </p>
                 <p className="mt-2 text-xl font-black leading-snug sm:text-2xl">{h.title}</p>
                 {h.summary && <p className="mt-2 retro-muted">{h.summary}</p>}
@@ -330,9 +365,9 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
                 <span>{day}</span>
                 <span>{month}</span>
               </p>
-              <p className="flex flex-wrap items-center gap-2 pb-2">
-                <span className="retro-badge">{fill(t.station, { n: i + 1 })}</span>
-                <span className="retro-badge">{dict.experiences.kinds[c.kind]}</span>
+              <p className="pb-2 text-lg font-bold">
+                {dict.experiences.kinds[c.kind]}
+                <span className="retro-muted tabular-nums"> · {fill(t.highlightsPage, { n: i + 1, total: chapters.length })}</span>
               </p>
             </div>
             <p className="sr-only">{dateLabel(c.date)}</p>
@@ -419,26 +454,22 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
         <p className="mt-3 max-w-3xl text-lg retro-muted" data-enter style={d(1)}>
           {t.projectsLead}
         </p>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {projects.map(({ p, text }, i) => {
             const cover = retro.projectCovers[p.id];
             return (
-              <li key={p.id} className="relative overflow-hidden rounded-2xl border border-line bg-surface" data-enter style={d(i + 2)}>
+              <li key={p.id} className="retro-proj" data-category={categoryKey(p.category)} data-enter style={d(i + 2)}>
                 {cover ? (
-                  <>
-                    {/* eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia) */}
-                    <img {...mediaImage(cover, "card")} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
-                    <div className="flex flex-col gap-2 p-4">
-                      <CategoryChip category={p.category} label={label(p.category)} />
-                      <ProjectName href={localizePath(locale, `/projetos/${p.slug}`)} name={text.name} />
-                    </div>
-                  </>
+                  // eslint-disable-next-line @next/next/no-img-element -- proxy próprio (/api/midia)
+                  <img {...mediaImage(cover, "card")} alt="" loading="lazy" className="retro-proj-photo" />
                 ) : (
-                  <ProjectPoster category={p.category} className="flex min-h-44 flex-col p-4">
-                    <CategoryChip category={p.category} label={label(p.category)} />
-                    <ProjectName href={localizePath(locale, `/projetos/${p.slug}`)} name={text.name} />
-                  </ProjectPoster>
+                  <span className="retro-proj-icon">
+                    <ProjectIcon slug={p.slug} category={p.category} className="size-8" />
+                  </span>
                 )}
+                <p className="retro-proj-cat">{label(p.category)}</p>
+                <ProjectName href={localizePath(locale, `/projetos/${p.slug}`)} name={text.name} />
+                {text.summary && <p className="retro-proj-summary">{text.summary}</p>}
               </li>
             );
           })}

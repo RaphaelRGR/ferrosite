@@ -1714,6 +1714,9 @@ export const en: Dictionary = {
     wallLead: "Every photo is from a programme activity in {year}, published with permission.",
     exitPresentation: "Leave the presentation",
     highlightsPage: "{n} of {total}",
+    representTitle: "The programme across the rail sector",
+    representLead: "At industry meetings and events, the coordination carried the programme's name, built contacts and brought companies and institutions closer to the students.",
+    representKind: "Representation",
     banner: {
       eyebrow: "Year in review",
       title: "The programme's {year}",

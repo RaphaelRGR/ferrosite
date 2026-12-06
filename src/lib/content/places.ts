@@ -99,6 +99,8 @@ export const GAZETTEER: Readonly<Record<string, readonly [number, number]>> = {
   florianopolis: [-27.595, -48.548],
   "rio de janeiro": [-22.907, -43.173],
   "porto alegre": [-30.035, -51.218],
+  "belo horizonte": [-19.917, -43.934],
+  brasilia: [-15.794, -47.882],
 };
 
 /** Nome sem acento, minúsculo e sem a UF ("Araucária (PR)" → "araucaria"). */
@@ -116,7 +118,7 @@ export function placeCoords(name: string): readonly [number, number] | null {
 }
 
 /** UF de cada cidade com viagem citada só em texto (marcos do tipo viagem). */
-const TRIP_UF: Record<string, string> = { curitiba: "PR", araucaria: "PR", "sao paulo": "SP", florianopolis: "SC", "rio de janeiro": "RJ", "porto alegre": "RS", "sao francisco do sul": "SC" };
+const TRIP_UF: Record<string, string> = { curitiba: "PR", araucaria: "PR", "sao paulo": "SP", florianopolis: "SC", "rio de janeiro": "RJ", "porto alegre": "RS", "sao francisco do sul": "SC", brasilia: "DF", "belo horizonte": "MG" };
 
 /**
  * Acrescenta às paradas as cidades citadas nos marcos de viagem publicados ("viajou a Curitiba (PR) e a
@@ -140,7 +142,7 @@ export function withTrips(places: RetroPlace[], trips: Array<{ text: string; dat
   return out;
 }
 
-const PRETTY: Record<string, string> = { "sao paulo": "São Paulo", araucaria: "Araucária", florianopolis: "Florianópolis", "sao francisco do sul": "São Francisco do Sul" };
+const PRETTY: Record<string, string> = { "sao paulo": "São Paulo", araucaria: "Araucária", florianopolis: "Florianópolis", "sao francisco do sul": "São Francisco do Sul", brasilia: "Brasília" };
 
 /** Distância em linha reta (km) entre dois pontos, pela fórmula de haversine. */
 export function distanceKm(a: readonly [number, number], b: readonly [number, number]): number {

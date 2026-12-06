@@ -43,6 +43,10 @@ describe("por onde passamos (RETRO-003)", () => {
     expect(placeCoords("São Paulo (SP)")).toEqual(GAZETTEER["sao paulo"]);
     // texto sem cidade conhecida não cria parada
     expect(withTrips(base, [{ text: "[CONTEÚDO PENDENTE]", date: null }])).toHaveLength(2);
+    // eventos fora do Sul (RETRO-004): Brasília e Belo Horizonte entram com UF e coordenada
+    const far = withTrips(base, [{ text: "X Brasil nos Trilhos, em Brasília (DF)", date: "2026-11-18" }, { text: "55ª Reunião do GPAA em Belo Horizonte (MG)", date: "2026-11-25" }]);
+    expect(far.slice(2).map((p) => p.name)).toEqual(["Brasília (DF)", "Belo Horizonte (MG)"]);
+    expect(far.slice(2).every((p) => placeCoords(p.name) !== null)).toBe(true);
   });
 
   it("distâncias em linha reta, ida e volta a partir de Joinville", () => {

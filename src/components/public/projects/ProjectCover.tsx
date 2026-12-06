@@ -26,7 +26,8 @@ const ICONS: Record<ProjectCategoryKey, ReactNode> = {
   other: <path d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1m7-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm13 9v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8" />,
 };
 
-function Icon({ k, className }: { k: ProjectCategoryKey; className?: string }) {
+/** Ícone da categoria (24x24, traço); usado também como reserva do ícone por projeto (ProjectIcon). */
+export function Icon({ k, className }: { k: ProjectCategoryKey; className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className}>
       {ICONS[k]}

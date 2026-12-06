@@ -4,20 +4,20 @@
 .rm { overflow: visible; font-family: inherit; max-height: min(68vh, 44rem); margin-inline: auto; }
 .retro .rm { max-height: calc(100dvh - 11rem); }
 .rm-grid line { stroke: rgb(255 255 255 / 0.06); stroke-width: 1.5; stroke-dasharray: 4 8; }
-.rm-shore { fill: none; stroke: rgb(140 190 230 / 0.45); stroke-width: 2.5; stroke-linejoin: round; }
+.rm-shore { fill: none; stroke: rgb(140 190 230 / 0.45); stroke-width: calc(2.5px * var(--k, 1)); stroke-linejoin: round; }
 .rm-ocean-label { fill: rgb(150 195 230 / 0.55); font-size: 26px; font-style: italic; font-weight: 600; letter-spacing: 0.08em; }
 .rm-state { fill: rgb(255 255 255 / 0.14); font-size: 64px; font-weight: 900; }
-.rm-route { fill: none; stroke: #e84e1b; stroke-width: 6; stroke-linecap: round; }
+.rm-route { fill: none; stroke: #e84e1b; stroke-width: calc(6px * var(--k, 1)); stroke-linecap: round; }
 .rm-route.is-trip { stroke: #ffd43b; stroke-dasharray: 0.015 0.02; }
-.rm-flow { fill: none; stroke: #ffd43b; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.03 0.12; opacity: 0.9; }
+.rm-flow { fill: none; stroke: #ffd43b; stroke-width: calc(3px * var(--k, 1)); stroke-linecap: round; stroke-dasharray: 0.03 0.12; opacity: 0.9; }
 .rm-dot-halo { fill: rgb(232 78 27 / 0.25); }
-.rm-dot { fill: #15181c; stroke: #ffa37a; stroke-width: 5; }
+.rm-dot { fill: #15181c; stroke: #ffa37a; stroke-width: calc(5px * var(--k, 1)); }
 .rm-dot.is-trip { stroke: #ffd43b; }
 .rm-leader { stroke: rgb(255 255 255 / 0.35); stroke-width: 1.5; }
-.rm-name { fill: #f3f4f6; font-size: 28px; font-weight: 900; paint-order: stroke; stroke: #15181c; stroke-width: 6px; stroke-linejoin: round; }
-.rm-orgs { fill: #ffa37a; font-size: 20px; font-weight: 800; paint-order: stroke; stroke: #15181c; stroke-width: 5px; stroke-linejoin: round; }
-.rm-home-dot { fill: #e84e1b; stroke: #ffd43b; stroke-width: 5; }
-.rm-home-star { fill: #ffd43b; font-size: 20px; font-weight: 900; }
+.rm-name { fill: #f3f4f6; font-size: 28px; font-weight: 900; paint-order: stroke; stroke: #15181c; stroke-width: calc(6px * var(--k, 1)); stroke-linejoin: round; }
+.rm-orgs { fill: #ffa37a; font-size: 20px; font-weight: 800; paint-order: stroke; stroke: #15181c; stroke-width: calc(5px * var(--k, 1)); stroke-linejoin: round; }
+.rm-home-dot { fill: #e84e1b; stroke: #ffd43b; stroke-width: calc(5px * var(--k, 1)); }
+.rm-home-core { fill: #ffd43b; }
 .rm-home-name { font-size: 34px; }
 .rm-home-pulse { fill: none; stroke: #ffd43b; stroke-width: 3; opacity: 0; }
 
