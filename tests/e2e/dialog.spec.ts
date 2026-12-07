@@ -25,12 +25,11 @@ test("catálogo: diálogo abre, prende o foco, fecha com Escape e devolve o foco
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
 });
 
-test("fluxograma: selecionar uma disciplina e pedir detalhes abre um diálogo acessível com seu nome", async ({ page }) => {
+test("fluxograma: o botão (i) de uma disciplina abre um diálogo acessível com seu nome", async ({ page }) => {
   await page.goto("/pt/curso#fluxograma", { waitUntil: "load" });
   const region = page.getByRole("region", { name: /Grafo curricular/ });
   await region.scrollIntoViewIfNeeded();
-  await region.getByRole("button", { name: /^EMB5001 / }).click();
-  await page.getByRole("button", { name: "Detalhes" }).click();
+  await region.getByRole("button", { name: /Detalhes de EMB5001/ }).click();
 
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();

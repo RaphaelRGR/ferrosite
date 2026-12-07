@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { allSubjects, CURRICULUMS } from "@/content/curriculums";
 import { buildGraph } from "@/lib/curriculum/graph";
 import {
-  completedHours, isSlot, mandatorySubjects, missingFor, recommend, requiredOptativeHours, slotFilled,
-  statusOf, withPrerequisites, type ProgressState,
+  completedHours, doneDependents, isSlot, mandatorySubjects, missingFor, neededFor, recommend, requiredOptativeHours,
+  slotFilled, statusOf, unlockedBy, withPrerequisites, type ProgressState,
 } from "@/lib/curriculum/progress";
 import { parseProgress } from "@/lib/curriculum/progress-store";
 
@@ -58,6 +58,21 @@ describe("progresso do aluno (FLOW-003)", () => {
     const after = state(["EMB5001", ...ids]);
     for (const id of ids) expect(statusOf(g2025, c2025, id, state(["EMB5001", ...ids.filter((x) => x !== id)]))).toBe("available");
     expect(statusOf(g2025, c2025, "EMB5544", after)).toBe("done");
+  });
+
+  it("trancada tocada: o que falta (amarelo) é o caminho inteiro ainda não cursado", () => {
+    const need = neededFor(g2025, "EMB5544", state(["EMB5001"]));
+    expect(need).toEqual(new Set(withPrerequisites(g2025, "EMB5544", state(["EMB5001"])).filter((id) => id !== "EMB5544")));
+    expect(need.has("EMB5001")).toBe(false); // já cursada não fica amarela
+    expect(neededFor(g2025, "EMB5029", state(["EMB5001"])).size).toBe(0);
+  });
+
+  it("marcar mostra o que acabou de liberar (azul); desmarcar avisa quem dependia", () => {
+    expect(unlockedBy(g2025, c2025, state(), ["EMB5001"])).toEqual(expect.arrayContaining(["EMB5029"]));
+    expect(unlockedBy(g2025, c2025, state(), ["EMB5001"])).not.toContain("EMB5022"); // ainda falta EMB5036
+    expect(unlockedBy(g2025, c2025, state(["EMB5036"]), ["EMB5001"])).toContain("EMB5022");
+    expect(doneDependents(g2025, "EMB5001", state(["EMB5001", "EMB5029", "EMB5009"])).sort()).toEqual(["EMB5009", "EMB5029"]);
+    expect(doneDependents(g2025, "EMB5001", state(["EMB5001"]))).toEqual([]);
   });
 
   it("slots de optativa (2016) enchem pelas horas de optativas, não por clique", () => {
