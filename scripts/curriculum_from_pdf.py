@@ -104,11 +104,24 @@ def parse_pdf(year):
             syl_lines = []
             for j in range(i - 1, max(i - 12, -1), -1):
                 if re.fullmatch(r"\d{2,3}", lines[j].strip()) or re.match(r"^(Tipo|Conjunto|\d+ª Fase|Optativas|Disciplinas Optativas|Atividades)", lines[j].strip()): break
-                if not re.match(r"^(eh|ou)\(|^\)$|^" + CODE + r"\)?$", lines[j].strip()): syl_lines.insert(0, lines[j].strip())
+                if not re.match(r"^(eh|ou)\(?" + CODE + r"|^(eh|ou)\(|^\)$|^" + CODE + r"\)?$", lines[j].strip()): syl_lines.insert(0, lines[j].strip())
             name_raw = em.group("name").strip()
+            # "Pré CH" (carga mínima cursada): no fim da linha da disciplina ou numa das
+            # linhas seguintes, antes da carga da próxima (número solto) ou do rodapé.
+            min_hours = min_scope = None
+            for j in range(i, min(i + 14, len(lines))):
+                if j > i and (re.fullmatch(r"\d{2,3}", lines[j].strip()) or lines[j].startswith("SeTIC") or re.match(rf"^.*?(Ob|Op){CODE} \d+", lines[j])): break
+                hm = re.search(r"(\d{3,4}) hs( Ob)?\s*$", lines[j])
+                if hm: min_hours, min_scope = int(hm.group(1)), ("mandatory" if hm.group(2) else "all"); break
+            name_raw = re.sub(r"\s*\d{3,4} hs( Ob)?\s*$", "", name_raw)
             equiv = re.findall(CODE, re.sub(r"^.*?(?=(?:ou\(|" + CODE + "))", "", name_raw)) if re.search(r"ou\(|" + CODE, name_raw) else []
             name = re.split(r"\s+(?:ou\(|" + CODE + r")", name_raw)[0].strip()
-            entry = {"id": em.group("code"), "name": name, "hours": hours, "classesPerWeek": int(em.group("aulas")), "pre": pre, "preAny": pre_any, "equivalents": equiv, "syllabus": " ".join(syl_lines).strip()}
+            # Nome quebrado em duas linhas no PDF ("... Ferroviária e" / "Metroviária (EXT 36h-a)").
+            if re.search(r"(\s(e|de|da|do|em|para)|[:,-])$", name) and i + 1 < len(lines):
+                nxt = re.split(r"\s*(?:ou\(|eh\(|" + CODE + r"|\d{3,4} hs)", lines[i + 1].strip())[0].strip()
+                if nxt and len(nxt) < 60 and not re.fullmatch(r"\d{2,3}", nxt) and not re.match(r"^(Ob|Op)" + CODE, lines[i + 1]):
+                    name = f"{name} {nxt}"
+            entry = {"id": em.group("code"), "name": name, "hours": hours, "classesPerWeek": int(em.group("aulas")), "pre": pre, "preAny": pre_any, "equivalents": equiv, "syllabus": " ".join(syl_lines).strip(), "minHours": min_hours, "minHoursScope": min_scope}
             # Quebra de página repete a última linha da tabela no bloco seguinte: mantém a 1ª ocorrência.
             if entry["id"] in seen: continue
             seen.add(entry["id"])
@@ -121,8 +134,10 @@ def parse_pdf(year):
                 n = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5}[sm.group(1)]
                 if f"OPT-{n}" in seen: continue
                 seen.add(f"OPT-{n}")
-                phases.setdefault(phase, []).append({"id": f"OPT-{n}", "name": f"Optativa Obrigatória {sm.group(1)}", "hours": None, "classesPerWeek": None, "pre": [], "preAny": [], "equivalents": [], "syllabus": ""})
-    return {"title": title.group(1).strip() if title else "", "curriculumCode": title.group(2) if title else "", "phases": phases, "optatives": optatives, "activities": activities}
+                phases.setdefault(phase, []).append({"id": f"OPT-{n}", "name": f"Optativa Obrigatória {sm.group(1)}", "hours": None, "classesPerWeek": None, "pre": [], "preAny": [], "equivalents": [], "syllabus": "", "minHours": None, "minHoursScope": None})
+    # Horas de optativas exigidas para integralizar (observação do PDF; 2012 não traz).
+    om = re.search(r"cumprir (\d+) ?h(?:-a|oras-aula) (?:em|de) disciplinas optativas", raw)
+    return {"optativeHours": int(om.group(1)) if om else None, "title": title.group(1).strip() if title else "", "curriculumCode": title.group(2) if title else "", "phases": phases, "optatives": optatives, "activities": activities}
 
 
 def build(year, parsed, legacy):
@@ -135,6 +150,10 @@ def build(year, parsed, legacy):
             "cat": category_for(e["id"], e["name"], legacy), "hours": e["hours"], "classesPerWeek": e["classesPerWeek"],
             "pre": e["pre"], "preAny": e["preAny"], "equivalents": e["equivalents"], "ext": bool(meta.get("ext")), "syllabus": e["syllabus"],
         }
+        # Pré CH: carga mínima já cursada para matricular ("Ob" = só obrigatórias contam).
+        if e.get("minHours"):
+            out["minHours"] = e["minHours"]
+            out["minHoursScope"] = e["minHoursScope"]
         if year == 2012:  # PDF sem pré-requisitos: preserva arestas legadas
             out["pre"] = meta.get("pre", [])
             out["preAny"] = []
@@ -154,6 +173,7 @@ def build(year, parsed, legacy):
         "source": {"file": f"public/grades/grade{year}.pdf", "sha256": hashlib.sha256(open(f"public/grades/grade{year}.pdf", "rb").read()).hexdigest(), "title": parsed["title"], "curriculumCode": parsed["curriculumCode"], "extractedAt": datetime.date.today().isoformat(), "tool": "scripts/curriculum_from_pdf.py"},
         "prerequisitesSource": "legacy-unverified" if year == 2012 else "pdf",
         "unknownPrerequisites": unknown,
+        "optativeHours": parsed["optativeHours"],
         "phases": phases, "optatives": optatives,
         "activities": [enrich(e) for e in parsed["activities"]],
     }

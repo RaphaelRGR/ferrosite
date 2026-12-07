@@ -315,3 +315,7 @@ Relatório: `docs/baseline/RETRO-003-relatorio.md`.
 Relatório: `docs/baseline/RETRO-004-relatorio.md`.
 - Números da Retrospectiva pensados para a banca (visitas, palestras, empresas, cidades), ritmo do ano por mês e mapa com rotas reais a partir de Joinville.
 - Apresentação em tela cheia com mural de fotos, capítulos e encerramento; trem redesenhado; "2026" da Home sem corte.
+
+## Estado após FLOW-003 (2026-12-05)
+
+Relatório: `docs/baseline/FLOW-003-relatorio.md`. O fluxograma do Curso ganhou "Meu progresso": o aluno marca as disciplinas cursadas (salvas só no navegador), vê o que fica liberado e o que falta nas trancadas (pré-requisitos, alternativas e carga mínima do PDF) e recebe uma sugestão de matrícula para o próximo semestre, com optativas. O gerador do currículo passou a extrair a carga mínima ("Pré CH") e as horas de optativas exigidas, e corrigiu nomes e ementas mal extraídos.

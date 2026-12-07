@@ -10,7 +10,7 @@
     "sha256": "5e5d57104bb6d5841cd3187af4816ee0b65bacd98d7ce96e53113013c36ec8ae",
     "title": "604 - ENGENHARIA FERROVIÁRIA E METROVIÁRIA [Campus Joinville]",
     "curriculumCode": "20161",
-    "extractedAt": "2026-09-15",
+    "extractedAt": "2026-12-05",
     "tool": "scripts/curriculum_from_pdf.py"
   },
   "prerequisitesSource": "pdf",
@@ -18,6 +18,7 @@
     "EMB5109",
     "EMB5628"
   ],
+  "optativeHours": 180,
   "phases": [
     {
       "phase": 1,
@@ -110,7 +111,7 @@
         },
         {
           "id": "EMB5526",
-          "name": "Introdução à Engenharia Ferroviária e",
+          "name": "Introdução à Engenharia Ferroviária e Metroviária",
           "shortName": "Intro. Eng. Ferroviária e Metroviária",
           "cat": "railway",
           "hours": 36,
@@ -287,7 +288,7 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Introdução à matemática computacional, erros e aritmética de ponto flutuante. Solução de equações algébricas e transcendentais. Solução de sistemas de equações lineares, métodos diretos e iterativos. Solução de sistemas de equações não-lineares. Interpolação. Ajuste de curvas. Integração numérica. ehEMB5005"
+          "syllabus": "Introdução à matemática computacional, erros e aritmética de ponto flutuante. Solução de equações algébricas e transcendentais. Solução de sistemas de equações lineares, métodos diretos e iterativos. Solução de sistemas de equações não-lineares. Interpolação. Ajuste de curvas. Integração numérica."
         },
         {
           "id": "EMB5022",
@@ -767,7 +768,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "A pesquisa e o método científico. Formulação do problema de pesquisa. Construção de hipóteses. Tipos e características de pesquisa. Elaboração de projetos de pesquisa. Elaboração de relatórios. Nesta etapa será proposto o projeto para o trabalho de conclusão do curso, tendo o seguinte conteúdo: Título, tema, problematização, hipóteses, objetivos, justificativa, metodologia, resultados esperados, cronograma, relação das principais referências."
+          "syllabus": "A pesquisa e o método científico. Formulação do problema de pesquisa. Construção de hipóteses. Tipos e características de pesquisa. Elaboração de projetos de pesquisa. Elaboração de relatórios. Nesta etapa será proposto o projeto para o trabalho de conclusão do curso, tendo o seguinte conteúdo: Título, tema, problematização, hipóteses, objetivos, justificativa, metodologia, resultados esperados, cronograma, relação das principais referências.",
+          "minHours": 2592,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5047",
@@ -803,7 +806,7 @@
             "EMB5547"
           ],
           "ext": false,
-          "syllabus": "Conceitos básicos de manutenção: Mantenabilidade, confiabilidade. Indicadores de desempenho da manutenção. Introdução ao conceito de falhas em componentes mecânicos. Tópicos da Mecânica da Fratura. Mecânica da Fratura Aplicada à Fadiga e Fluência. Mecanismos de desgaste e corrosão. Fundamentos de tribologia. Tipos de manutenção: manutenção corretiva, manutenção preventiva e manutenção preditiva. Técnicas de análise utilizadas na manutenção. Instalações e equipamentos de oficinas: oficina de locomotivas, oficina de vagões e oficina de carros metroviários. Tipos de manutenção ferroviária: manutenção rápida e pesada de locomotivas, manutenção rápida e pesada de vagões. ehEMB5510"
+          "syllabus": "Conceitos básicos de manutenção: Mantenabilidade, confiabilidade. Indicadores de desempenho da manutenção. Introdução ao conceito de falhas em componentes mecânicos. Tópicos da Mecânica da Fratura. Mecânica da Fratura Aplicada à Fadiga e Fluência. Mecanismos de desgaste e corrosão. Fundamentos de tribologia. Tipos de manutenção: manutenção corretiva, manutenção preventiva e manutenção preditiva. Técnicas de análise utilizadas na manutenção. Instalações e equipamentos de oficinas: oficina de locomotivas, oficina de vagões e oficina de carros metroviários. Tipos de manutenção ferroviária: manutenção rápida e pesada de locomotivas, manutenção rápida e pesada de vagões."
         },
         {
           "id": "EMB5528",
@@ -1008,7 +1011,9 @@
             "EMB5523"
           ],
           "ext": false,
-          "syllabus": "Vivência em indústrias, ou em instituições de pesquisa, ou em empresas, que se utilizam dos conteúdos técnicos que compõe o curso; Treinamento prático a partir da aplicação dos conhecimentos técnicos adquiridos no curso; Desenvolvimento ou aperfeiçoamento do relacionamento profissional e humano."
+          "syllabus": "Vivência em indústrias, ou em instituições de pesquisa, ou em empresas, que se utilizam dos conteúdos técnicos que compõe o curso; Treinamento prático a partir da aplicação dos conhecimentos técnicos adquiridos no curso; Desenvolvimento ou aperfeiçoamento do relacionamento profissional e humano.",
+          "minHours": 3456,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5533",
@@ -1369,8 +1374,8 @@
     },
     {
       "id": "EMB5050",
-      "name": "Língua Inglesa: Prática de Redação e de",
-      "shortName": "Língua Inglesa: Prática de Redação e de",
+      "name": "Língua Inglesa: Prática de Redação e de Tradução",
+      "shortName": "Língua Inglesa: Prática de Redação e de Tradução",
       "cat": "human",
       "hours": 36,
       "classesPerWeek": 2,
@@ -1382,8 +1387,8 @@
     },
     {
       "id": "EMB5051",
-      "name": "Tradução de Textos Literários e",
-      "shortName": "Tradução de Textos Literários e",
+      "name": "Tradução de Textos Literários e Acadêmicos-Inglês-Português-Inglês",
+      "shortName": "Tradução de Textos Literários e Acadêmicos-Inglês-Português-Inglês",
       "cat": "human",
       "hours": 36,
       "classesPerWeek": 2,

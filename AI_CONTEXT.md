@@ -28,7 +28,8 @@ de terceiros além do Supabase.
 
 1. **Fluxograma curricular interativo** (página Curso, seção "A jornada técnica"):
    matrizes **2025, 2016 e 2012**, pré-requisitos, seleção, teclado, modal de
-   disciplina, visão lista. Dados em `content/curriculum/<ano>.json`, **gerados**
+   disciplina, visão lista, "Meu progresso" (marcar cursadas, liberadas, sugestão do
+   próximo semestre; salvo só no navegador). Dados em `content/curriculum/<ano>.json`, **gerados**
    dos PDFs oficiais por `scripts/curriculum_from_pdf.py`; nunca editar à mão.
    `content/curriculum/legacy-prototype.ts` é insumo do gerador (categorias e as
    arestas da grade 2012, que o PDF não traz): não apagar.
@@ -70,6 +71,7 @@ de terceiros além do Supabase.
 | Server Actions do Portal (mutações) | `src/lib/portal/actions/*.ts` |
 | Consultas do Portal (leituras) | `src/lib/portal/queries/*.ts` |
 | Regras de papel e estados | `src/lib/portal/authz.ts` (espelho das migrations) |
+| Progresso do aluno e sugestão de matrícula (fluxograma) | `src/lib/curriculum/progress.ts` (puro) + `progress-store.ts` (só localStorage) |
 | Regras de alerta da Central da coordenação | `src/lib/portal/coordination.ts` (funções puras + limiares) |
 | Ações (regras, Minha mesa, prazos) | `src/lib/portal/work-items.ts` (espelho puro) + `supabase/migrations/20260927000100_work_items.sql` |
 | Leitura do conteúdo publicado no site | `src/lib/content/public.ts` |

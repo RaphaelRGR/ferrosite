@@ -10,11 +10,12 @@
     "sha256": "4dabf58dbd9902e575a5cd7655698739bbb99ab966e6285f2aa851d3af1b918f",
     "title": "604 - ENGENHARIA FERROVIÁRIA E METROVIÁRIA [Campus Joinville]",
     "curriculumCode": "20122",
-    "extractedAt": "2026-09-15",
+    "extractedAt": "2026-12-05",
     "tool": "scripts/curriculum_from_pdf.py"
   },
   "prerequisitesSource": "legacy-unverified",
   "unknownPrerequisites": [],
+  "optativeHours": null,
   "phases": [
     {
       "phase": 1,
@@ -170,7 +171,7 @@
         },
         {
           "id": "EMB5013",
-          "name": "Introdução à Programação de",
+          "name": "Introdução à Programação de Computadores",
           "shortName": "Introdução à Programação",
           "cat": "comp",
           "hours": 72,
@@ -421,7 +422,7 @@
       "subjects": [
         {
           "id": "EMB5102",
-          "name": "Processo de Fabricação 1458 hs",
+          "name": "Processo de Fabricação",
           "shortName": "Processo de Fabricação",
           "cat": "material",
           "hours": 72,
@@ -432,11 +433,13 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Classificação e descrição sumária dos diversos processos de fabricação. Fundamento dos processos de fundição contínua e em moldes: principais parâmetros, ferramentas, máquinas e equipamentos, campo de aplicações. Fundamento dos processos de conformação de materiais metálicos (laminação, forjamento, trefilação, extrusão e estampagem): principais parâmetros, ferramentas, máquinas e equipamentos, campo de aplicações. Fundamentos de metalurgia do pó: sinterização. Fundamentos dos processos de usinagem: torneamento, furação, fresamento, retificação, eletroerosão. Principais parâmetros dos processos de usinagem. Ferramentas de corte: materiais, revestimentos e geometrias, desgaste. Qualidade de superfícies após processo específico de fabricação, erros dimensionais. Máquinas e equipamentos. Introdução ao Comando Numérico Computadorizado (CNC). Introdução a programação e simulação da usinagem CNC e integração entre sistemas CAD\\CAM\\CNC."
+          "syllabus": "Classificação e descrição sumária dos diversos processos de fabricação. Fundamento dos processos de fundição contínua e em moldes: principais parâmetros, ferramentas, máquinas e equipamentos, campo de aplicações. Fundamento dos processos de conformação de materiais metálicos (laminação, forjamento, trefilação, extrusão e estampagem): principais parâmetros, ferramentas, máquinas e equipamentos, campo de aplicações. Fundamentos de metalurgia do pó: sinterização. Fundamentos dos processos de usinagem: torneamento, furação, fresamento, retificação, eletroerosão. Principais parâmetros dos processos de usinagem. Ferramentas de corte: materiais, revestimentos e geometrias, desgaste. Qualidade de superfícies após processo específico de fabricação, erros dimensionais. Máquinas e equipamentos. Introdução ao Comando Numérico Computadorizado (CNC). Introdução a programação e simulação da usinagem CNC e integração entre sistemas CAD\\CAM\\CNC.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5103",
-          "name": "Transmissão de Calor I 1458 hs",
+          "name": "Transmissão de Calor I",
           "shortName": "Transmissão de Calor I",
           "cat": "fluid",
           "hours": 72,
@@ -448,11 +451,13 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Mecanismos básicos de transmissão de calor. Princípios básicos da condução de calor. Condução unidimensional em regime permanente. Condução bidimensional em regime permanente. Condução em regime transiente. Métodos numéricos aplicados. Princípios básicos da radiação térmica. Radiação entre superfícies. Introdução à convecção."
+          "syllabus": "Mecanismos básicos de transmissão de calor. Princípios básicos da condução de calor. Condução unidimensional em regime permanente. Condução bidimensional em regime permanente. Condução em regime transiente. Métodos numéricos aplicados. Princípios básicos da radiação térmica. Radiação entre superfícies. Introdução à convecção.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5104",
-          "name": "Mecânica dos Sólidos II 1458 hs",
+          "name": "Mecânica dos Sólidos II",
           "shortName": "Mecânica dos Sólidos II",
           "cat": "mech",
           "hours": 72,
@@ -463,11 +468,13 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Cisalhamento em Vigas Longas – tensões de cisalhamento em vigas; cisalhamento em estruturas compostas. Cargas Combinadas - Campos de tensão em cascas cilíndricas e esféricas delgadas. Vasos de Pressão. Transformação de Tensão – Estado Plano de Tensão, Tensões Principais, Círculo de Mohr. Deflexão Transversal em Vigas – Linha Elástica, Equações de Equilíbrio, Vigas estaticamente indeterminadas. Flambagem de Colunas – Carga Crítica; Flambagem elástica e inelástica de vigas. Critérios de Falhas Estáticas para Materiais Dúcteis – Teoria da Tensão Cisalhante Máxima; Teoria da Energia de Distorção, Tensão Equivalente de von Mises, Fator de segurança. Critério de Falha Estática para Materiais Frágeis – Teoria da Tensão Normal Máxima. Métodos de Energia."
+          "syllabus": "Cisalhamento em Vigas Longas – tensões de cisalhamento em vigas; cisalhamento em estruturas compostas. Cargas Combinadas - Campos de tensão em cascas cilíndricas e esféricas delgadas. Vasos de Pressão. Transformação de Tensão – Estado Plano de Tensão, Tensões Principais, Círculo de Mohr. Deflexão Transversal em Vigas – Linha Elástica, Equações de Equilíbrio, Vigas estaticamente indeterminadas. Flambagem de Colunas – Carga Crítica; Flambagem elástica e inelástica de vigas. Critérios de Falhas Estáticas para Materiais Dúcteis – Teoria da Tensão Cisalhante Máxima; Teoria da Energia de Distorção, Tensão Equivalente de von Mises, Fator de segurança. Critério de Falha Estática para Materiais Frágeis – Teoria da Tensão Normal Máxima. Métodos de Energia.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5105",
-          "name": "Mecanismos 1458 hs",
+          "name": "Mecanismos",
           "shortName": "Mecanismos",
           "cat": "mech",
           "hours": 36,
@@ -478,7 +485,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Conceitos e notações aplicadas a mecanismos. Estudo de tipos de mecanismos. Conceitos elementares de síntese dimensional de mecanismos articulados. Análise cinemática de cames planos e engrenagens de dentes retos e helicoidais."
+          "syllabus": "Conceitos e notações aplicadas a mecanismos. Estudo de tipos de mecanismos. Conceitos elementares de síntese dimensional de mecanismos articulados. Análise cinemática de cames planos e engrenagens de dentes retos e helicoidais.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5108",
@@ -495,7 +504,9 @@
             "EMB5025"
           ],
           "ext": false,
-          "syllabus": "Conceitos básicos e leis fundamentais. Circuitos de corrente contínua. Circuitos de corrente alternada. Análise de potência em circuitos de corrente alternada. Circuitos trifásicos."
+          "syllabus": "Conceitos básicos e leis fundamentais. Circuitos de corrente contínua. Circuitos de corrente alternada. Análise de potência em circuitos de corrente alternada. Circuitos trifásicos.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5109",
@@ -510,11 +521,13 @@
             "EMB5120"
           ],
           "ext": false,
-          "syllabus": "A empresa como sistema, Evolução do pensamento administrativo, Planejamento Estratégico, Gestão de recursos materiais e humanos. Planejamento e Controle da Produção, Empreendedorismo. Noções de Economia."
+          "syllabus": "A empresa como sistema, Evolução do pensamento administrativo, Planejamento Estratégico, Gestão de recursos materiais e humanos. Planejamento e Controle da Produção, Empreendedorismo. Noções de Economia.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5115",
-          "name": "Vibrações 1458 hs",
+          "name": "Vibrações",
           "shortName": "Vibrações",
           "cat": "mech",
           "hours": 72,
@@ -526,7 +539,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Introdução aos problemas de vibração em engenharia. Terminologia. Princípios Básicos. Sistemas com um grau de liberdade: vibração livre, métodos de energia, amortecimento e vibração forçada. Sistemas com dois graus de liberdade: vibração livre e forçada. Sistemas com múltiplos graus de liberdade. Introdução aos sistemas contínuos. Introdução aos sistemas de medição de vibrações."
+          "syllabus": "Introdução aos problemas de vibração em engenharia. Terminologia. Princípios Básicos. Sistemas com um grau de liberdade: vibração livre, métodos de energia, amortecimento e vibração forçada. Sistemas com dois graus de liberdade: vibração livre e forçada. Sistemas com múltiplos graus de liberdade. Introdução aos sistemas contínuos. Introdução aos sistemas de medição de vibrações.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         }
       ]
     },
@@ -548,11 +563,13 @@
             "EMB5047"
           ],
           "ext": false,
-          "syllabus": "Definição de sistemas hidráulicos e pneumáticos. Campo de aplicação e características. SISTEMAS HIDRÁULICOS: Estrutura típica dos circuitos hidráulicos. Características construtivas e comportamentais dos principais componentes: bombas e atuadores lineares e rotativos, válvulas de controle direcional, de pressão e de vazão. Circuitos hidráulicos básicos. SISTEMAS PNEUMÁTICOS: Estrutura típica dos circuitos pneumáticos. Características construtivas e modelos comportamentais dos principais componentes: atuadores lineares e rotativos e ventosas, válvulas de controle direcional, de pressão e de vazão. Circuitos pneumáticos básicos."
+          "syllabus": "Definição de sistemas hidráulicos e pneumáticos. Campo de aplicação e características. SISTEMAS HIDRÁULICOS: Estrutura típica dos circuitos hidráulicos. Características construtivas e comportamentais dos principais componentes: bombas e atuadores lineares e rotativos, válvulas de controle direcional, de pressão e de vazão. Circuitos hidráulicos básicos. SISTEMAS PNEUMÁTICOS: Estrutura típica dos circuitos pneumáticos. Características construtivas e modelos comportamentais dos principais componentes: atuadores lineares e rotativos e ventosas, válvulas de controle direcional, de pressão e de vazão. Circuitos pneumáticos básicos.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5106",
-          "name": "Máquinas de Fluxo e Propulsão 1458 hs",
+          "name": "Máquinas de Fluxo e Propulsão",
           "shortName": "Máquinas de Fluxo e Propulsão",
           "cat": "fluid",
           "hours": 72,
@@ -563,11 +580,13 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Introdução às máquinas de fluxo; Elementos construtivos, classificação das máquinas e convenções; Leis de conservação aplicadas às máquinas de fluxo; Escoamento compressível em máquinas de fluxo; Triângulos de velocidades e cálculo de torque e potência ; Cavitação, perdas e eficiência em máquinas de fluxo; Análise dimensional, similaridade e velocidade específica; Máquinas movidas e máquinas motoras; Instalações hidráulicas; Anteprojeto"
+          "syllabus": "Introdução às máquinas de fluxo; Elementos construtivos, classificação das máquinas e convenções; Leis de conservação aplicadas às máquinas de fluxo; Escoamento compressível em máquinas de fluxo; Triângulos de velocidades e cálculo de torque e potência ; Cavitação, perdas e eficiência em máquinas de fluxo; Análise dimensional, similaridade e velocidade específica; Máquinas movidas e máquinas motoras; Instalações hidráulicas; Anteprojeto",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5110",
-          "name": "Elementos de Máquinas 1458 hs",
+          "name": "Elementos de Máquinas",
           "shortName": "Elementos de Máquinas",
           "cat": "mech",
           "hours": 72,
@@ -579,7 +598,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Estudo de uniões por parafusos. Molas helicoidais. Eixos e árvores. Ligações entre cubo e eixo. Mancais de rolamento e escorregamento. Engrenagens cilíndricas. Redutores. Acoplamentos. Freios e embreagens."
+          "syllabus": "Estudo de uniões por parafusos. Molas helicoidais. Eixos e árvores. Ligações entre cubo e eixo. Mancais de rolamento e escorregamento. Engrenagens cilíndricas. Redutores. Acoplamentos. Freios e embreagens.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5111",
@@ -596,7 +617,9 @@
             "EMB5047"
           ],
           "ext": false,
-          "syllabus": "Modelagem de sistemas de 1ª e de 2ª ordem. Resposta de sistemas lineares no domínio do tempo. Funções de transferência e diagramas de bloco. Resposta de sistemas de 1ª e de 2ª ordem. Estabilidade. Controladores básicos. Lugar das raízes. Método das frequências. Projeto de compensadores."
+          "syllabus": "Modelagem de sistemas de 1ª e de 2ª ordem. Resposta de sistemas lineares no domínio do tempo. Funções de transferência e diagramas de bloco. Resposta de sistemas de 1ª e de 2ª ordem. Estabilidade. Controladores básicos. Lugar das raízes. Método das frequências. Projeto de compensadores.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5116",
@@ -613,7 +636,9 @@
             "EMB5025"
           ],
           "ext": false,
-          "syllabus": "Introdução à eletrônica. Junção PN. Diodos. Circuitos com diodos: ceifadores, grampeadores retificadores. Transistor de junção bipolar. Polarização e circuitos amplificadores com transistores bipolares. Transistores de efeito de campo (FETs) e suas aplicações. Amplificadores Operacionais. Circuitos com amplificadores operacionais operando em malha aberta e em malha fechada com realimentação positiva e negativa. Filtros analógicos."
+          "syllabus": "Introdução à eletrônica. Junção PN. Diodos. Circuitos com diodos: ceifadores, grampeadores retificadores. Transistor de junção bipolar. Polarização e circuitos amplificadores com transistores bipolares. Transistores de efeito de campo (FETs) e suas aplicações. Amplificadores Operacionais. Circuitos com amplificadores operacionais operando em malha aberta e em malha fechada com realimentação positiva e negativa. Filtros analógicos.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5502",
@@ -630,7 +655,9 @@
             "EMB5307"
           ],
           "ext": false,
-          "syllabus": "Classificação dos processos de união. União por conformação: Tipos de dobras, técnicas operacionais e aplicações. União por processo de rebitagem: Tipos de rebites e aplicações. Processos de soldagem a arco: Técnicas operacionais, terminologia, tipos de juntas, física do arco voltaico e fontes de energia. Fundamentos de metalurgia da soldagem. Processo oxi-acetilênico. Brasagem. Soldagem por resistência. Modernos processos de união: Laser, feixe de elétrons e soldagem por atrito. Processos híbridos e derivativos: Plasma-MIG, TIG com múltiplos catodos, curto-circuito controlado, Laser-MIG e Laser-TIG. Aplicações das técnicas de união no âmbito da engenharia da mobilidade."
+          "syllabus": "Classificação dos processos de união. União por conformação: Tipos de dobras, técnicas operacionais e aplicações. União por processo de rebitagem: Tipos de rebites e aplicações. Processos de soldagem a arco: Técnicas operacionais, terminologia, tipos de juntas, física do arco voltaico e fontes de energia. Fundamentos de metalurgia da soldagem. Processo oxi-acetilênico. Brasagem. Soldagem por resistência. Modernos processos de união: Laser, feixe de elétrons e soldagem por atrito. Processos híbridos e derivativos: Plasma-MIG, TIG com múltiplos catodos, curto-circuito controlado, Laser-MIG e Laser-TIG. Aplicações das técnicas de união no âmbito da engenharia da mobilidade.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5605",
@@ -647,7 +674,9 @@
             "EMB5305"
           ],
           "ext": false,
-          "syllabus": "Dispositivos semicondutores de potência. Conversores CA-CC: Retificadores não controlados e controlados. Modulação PWM. Conversores CC-CC clássicos: não isolados e isolados. Conversores CC-CA: Inversores."
+          "syllabus": "Dispositivos semicondutores de potência. Conversores CA-CC: Retificadores não controlados e controlados. Modulação PWM. Conversores CC-CC clássicos: não isolados e isolados. Conversores CC-CA: Inversores.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5627",
@@ -664,7 +693,9 @@
             "EMB5112"
           ],
           "ext": false,
-          "syllabus": "Circuitos Magnéticos. Transformadores: tipos, ensaios, circuito equivalente, regulação e rendimento. Transformadores trifásicos. Autotransformadores. Introdução e princípios de máquinas elétricas.Fundamentos da conversão eletromecânica da energia. Campos Girantes. Máquina de corrente contínua. Máquina síncrona."
+          "syllabus": "Circuitos Magnéticos. Transformadores: tipos, ensaios, circuito equivalente, regulação e rendimento. Transformadores trifásicos. Autotransformadores. Introdução e princípios de máquinas elétricas.Fundamentos da conversão eletromecânica da energia. Campos Girantes. Máquina de corrente contínua. Máquina síncrona.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         }
       ]
     },
@@ -686,7 +717,9 @@
             "EMB5312"
           ],
           "ext": false,
-          "syllabus": "Princípios de comunicação: transmissão da informação, multiplexação e modulação, comutação, codificação, detecção de erros, meios físicos de transmissão. Interfaces e barramentos (RS 232, IEEE 488 – GPIB, USB, etc.). Redes sem fio: Introdução à comunicação sem fios, tipos e alcance, redes locais sem fios. Fundamentos tecnológicos de comunicação sem fios. Conceitos básicos: Bluetooth, IEEE 802.11x, Telefonia Celular, Comunicação via satélite, Sistemas de localização, GPS. Redes de comunicação aplicadas a sistemas embarcados."
+          "syllabus": "Princípios de comunicação: transmissão da informação, multiplexação e modulação, comutação, codificação, detecção de erros, meios físicos de transmissão. Interfaces e barramentos (RS 232, IEEE 488 – GPIB, USB, etc.). Redes sem fio: Introdução à comunicação sem fios, tipos e alcance, redes locais sem fios. Fundamentos tecnológicos de comunicação sem fios. Conceitos básicos: Bluetooth, IEEE 802.11x, Telefonia Celular, Comunicação via satélite, Sistemas de localização, GPS. Redes de comunicação aplicadas a sistemas embarcados.",
+          "minHours": 1458,
+          "minHoursScope": "all"
         },
         {
           "id": "EMB5506",
@@ -703,7 +736,9 @@
             "EMB5536"
           ],
           "ext": false,
-          "syllabus": "Características do Material Rodante. Elementos da Via Permanente. Noções sobre Veículos Ferroviários e Metroviários. Conceitos Fundamentais de Cinemática e Dinâmica de Partículas e Corpos Rígidos. Teoria da Aderência. Mecânica do Contato Roda-Trilho. Forças de Resistência ao Movimento. Forças de Tração e de Frenagem. Dinâmica Ferroviária Longitudinal – locomotiva diesel-elétrica. Dinâmica Metroviária – Trens de Alta Velocidade (TAV), Veículo Leve sobre Trilhos (VLT) e Veículo de Levitação Magnética (Maglev)."
+          "syllabus": "Características do Material Rodante. Elementos da Via Permanente. Noções sobre Veículos Ferroviários e Metroviários. Conceitos Fundamentais de Cinemática e Dinâmica de Partículas e Corpos Rígidos. Teoria da Aderência. Mecânica do Contato Roda-Trilho. Forças de Resistência ao Movimento. Forças de Tração e de Frenagem. Dinâmica Ferroviária Longitudinal – locomotiva diesel-elétrica. Dinâmica Metroviária – Trens de Alta Velocidade (TAV), Veículo Leve sobre Trilhos (VLT) e Veículo de Levitação Magnética (Maglev).",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5507",
@@ -720,11 +755,13 @@
             "EMB5529"
           ],
           "ext": false,
-          "syllabus": "Locomotiva a vapor e a diesel: princípios de funcionamento. Motor Diesel: características e componentes. Ciclos de Trabalho: Motor de Quatro Tempos, Motor de Dois Tempos, rendimento, potência, consumo de combustível, conjugado. Sistemas do Motor Diesel:. Injetores de combustível, características do Óleo Diesel, governador e Controle da Rotação e equipamentos de proteção do Motor Diesel. Sistema de Injeção Eletrônica."
+          "syllabus": "Locomotiva a vapor e a diesel: princípios de funcionamento. Motor Diesel: características e componentes. Ciclos de Trabalho: Motor de Quatro Tempos, Motor de Dois Tempos, rendimento, potência, consumo de combustível, conjugado. Sistemas do Motor Diesel:. Injetores de combustível, características do Óleo Diesel, governador e Controle da Rotação e equipamentos de proteção do Motor Diesel. Sistema de Injeção Eletrônica.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5508",
-          "name": "Sistemas Veiculares: Suspensão, Direção e",
+          "name": "Sistemas Veiculares: Suspensão, Direção e Rodas",
           "shortName": "Sistemas Veiculares: Suspensão",
           "cat": "railway",
           "hours": 72,
@@ -735,11 +772,13 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Conceito de suspensão. Análise dinâmica. Análise em operação. Exigências sobre os sistemas de suspensão. Tipos de suspensões. Considerações cinemáticas da suspensão. Exigências sobre os sistemas de direção. Tipos de direções. Considerações cinemáticas da direção. Constituição e características de rodado e trilhos de rolamento. Nomenclatura. Capacidade e efeitos de carga. Projeto de rodado. Forças desenvolvidas na suspensão durante a frenagem e partida."
+          "syllabus": "Conceito de suspensão. Análise dinâmica. Análise em operação. Exigências sobre os sistemas de suspensão. Tipos de suspensões. Considerações cinemáticas da suspensão. Exigências sobre os sistemas de direção. Tipos de direções. Considerações cinemáticas da direção. Constituição e características de rodado e trilhos de rolamento. Nomenclatura. Capacidade e efeitos de carga. Projeto de rodado. Forças desenvolvidas na suspensão durante a frenagem e partida.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5525",
-          "name": "Engenharia Ferroviária e Metroviária:",
+          "name": "Engenharia Ferroviária e Metroviária: Fundamentos e Legislação",
           "shortName": "Eng. Ferroviária: Fundamentos",
           "cat": "railway",
           "hours": 54,
@@ -748,7 +787,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "História das ferrovias. Locomotivas a vapor, diesel, diesel-elétrica, elétrica. Vagões de carga. Trens de passageiro. Sinalização ferroviária e metroviária. Terminais de carga. Indicadores de desempenho de ferrovias/metrovias. Mercado ferroviário/ metroviário. Pátios e terminais ferroviários. Tecnologias de transporte ferroviário e metroviário. Modelo púbico/privado de ferrovias e metrovias. Introdução ao projeto de veículo ferroviário e metroviário.A Regulamentação das Ferrovias. Regulamento Geral para Operação Ferroviária e Metroviária. Regulamentação referente ao Pessoal (principais leis trabalhistas e de segurança do trabalho). Regulamento referente ao Meio Ambiente (licenciamento ambiental e principais atribuições dos órgãos legisladores). Regulamento dos Tributos em Ferrovia e Metrovia. Regulamentação de Transporte de Produtos Perigosos."
+          "syllabus": "História das ferrovias. Locomotivas a vapor, diesel, diesel-elétrica, elétrica. Vagões de carga. Trens de passageiro. Sinalização ferroviária e metroviária. Terminais de carga. Indicadores de desempenho de ferrovias/metrovias. Mercado ferroviário/ metroviário. Pátios e terminais ferroviários. Tecnologias de transporte ferroviário e metroviário. Modelo púbico/privado de ferrovias e metrovias. Introdução ao projeto de veículo ferroviário e metroviário.A Regulamentação das Ferrovias. Regulamento Geral para Operação Ferroviária e Metroviária. Regulamentação referente ao Pessoal (principais leis trabalhistas e de segurança do trabalho). Regulamento referente ao Meio Ambiente (licenciamento ambiental e principais atribuições dos órgãos legisladores). Regulamento dos Tributos em Ferrovia e Metrovia. Regulamentação de Transporte de Produtos Perigosos.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5628",
@@ -765,7 +806,9 @@
             "EMB5112"
           ],
           "ext": false,
-          "syllabus": "Máquina Elementar. Máquina Síncrona. Máquina de indução trifásica. Máquina de corrente contínua. Circuito equivalente, torque e potência. Máquinas Especiais: motor de indução monofásico, bifásico, motor universal, outros tipos de motores especiais."
+          "syllabus": "Máquina Elementar. Máquina Síncrona. Máquina de indução trifásica. Máquina de corrente contínua. Circuito equivalente, torque e potência. Máquinas Especiais: motor de indução monofásico, bifásico, motor universal, outros tipos de motores especiais.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         }
       ]
     },
@@ -788,11 +831,13 @@
             "EMB5528"
           ],
           "ext": false,
-          "syllabus": "Motores elétricos aplicados a sistemas ferroviários e metroviários. Tração Elétrica em corrente contínua. Tração Elétrica em corrente alternada. Freios. Proteção e manutenção do sistema de tração. Locomotivas diesel- elétrica e locomotivas elétricas. Veículos Leves sobre Trilhos. Trens de alta velocidade. Trem por levitação magnética. Veículos de Transporte Metropolitano."
+          "syllabus": "Motores elétricos aplicados a sistemas ferroviários e metroviários. Tração Elétrica em corrente contínua. Tração Elétrica em corrente alternada. Freios. Proteção e manutenção do sistema de tração. Locomotivas diesel- elétrica e locomotivas elétricas. Veículos Leves sobre Trilhos. Trens de alta velocidade. Trem por levitação magnética. Veículos de Transporte Metropolitano.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5510",
-          "name": "Vagões Ferroviários e Carros Metroviários 1746 hs Ob",
+          "name": "Vagões Ferroviários e Carros Metroviários",
           "shortName": "Vagões e Carros Metroviários",
           "cat": "railway",
           "hours": 72,
@@ -804,7 +849,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Vagões ferroviários (tipos e aplicações). Sistemas constituintes de vagões de carga (estrutura, truque, aparelho de choque e tração, freio). Considerações de projeto de vagões. Carros de passageiros emetroviários. Considerações de projeto em carros de passageiros e metroviários."
+          "syllabus": "Vagões ferroviários (tipos e aplicações). Sistemas constituintes de vagões de carga (estrutura, truque, aparelho de choque e tração, freio). Considerações de projeto de vagões. Carros de passageiros emetroviários. Considerações de projeto em carros de passageiros e metroviários.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5511",
@@ -821,11 +868,13 @@
             "EMB5532"
           ],
           "ext": false,
-          "syllabus": "Estudo dos dispositivos detectores de estado da via, do estado dos elementos da via e de integridade do trem. Estudos dos elementos que atuam sobre os elementos da via ou sobre o licenciamento de trens. Sistemas de Sinalização: Classificação dos Sistemas baseados em Critérios; Principio da Falha Segura. Níveis de Segurança. Estado da Arte: no Brasil e no mundo. Centro de Controle Operacional: Arquitetura Sistêmica."
+          "syllabus": "Estudo dos dispositivos detectores de estado da via, do estado dos elementos da via e de integridade do trem. Estudos dos elementos que atuam sobre os elementos da via ou sobre o licenciamento de trens. Sistemas de Sinalização: Classificação dos Sistemas baseados em Critérios; Principio da Falha Segura. Níveis de Segurança. Estado da Arte: no Brasil e no mundo. Centro de Controle Operacional: Arquitetura Sistêmica.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5512",
-          "name": "Manutenção Ferroviária e Metroviária I 1746 hs Ob",
+          "name": "Manutenção Ferroviária e Metroviária I",
           "shortName": "Manutenção Ferroviária I",
           "cat": "railway",
           "hours": 72,
@@ -837,7 +886,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Conceitos básicos de manutenção: Mantenabilidade, confiabilidade. Indicadores de desempenho da manutenção. Introdução ao conceito de falhas em componentes mecânicos. Tópicos da Mecânica da Fratura. Mecânica da Fratura Aplicada à Fadiga e Fluência. Mecanismos de desgaste e corrosão. Fundamentos de tribologia. Tipos de manutenção: manutenção corretiva, manutenção preventiva e manutenção preditiva. Técnicas de análise utilizadas na manutenção. Instalações e equipamentos de oficinas: oficina de locomotivas, oficina de vagões e oficina de carros metroviários. Tipos de manutenção ferroviária: manutenção rápida e pesada de locomotivas, manutenção rápida e pesada de vagões."
+          "syllabus": "Conceitos básicos de manutenção: Mantenabilidade, confiabilidade. Indicadores de desempenho da manutenção. Introdução ao conceito de falhas em componentes mecânicos. Tópicos da Mecânica da Fratura. Mecânica da Fratura Aplicada à Fadiga e Fluência. Mecanismos de desgaste e corrosão. Fundamentos de tribologia. Tipos de manutenção: manutenção corretiva, manutenção preventiva e manutenção preditiva. Técnicas de análise utilizadas na manutenção. Instalações e equipamentos de oficinas: oficina de locomotivas, oficina de vagões e oficina de carros metroviários. Tipos de manutenção ferroviária: manutenção rápida e pesada de locomotivas, manutenção rápida e pesada de vagões.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5513",
@@ -854,7 +905,9 @@
             "EMB5537"
           ],
           "ext": false,
-          "syllabus": "Planejamento operacional de ferrovias e metrovias. DBO - Diretrizes Básicas Operacionais de ferrovias e metrovias. Capacidades de Transporte. Estações, Pátios e Terminais. Transporte intermodal.Transporte por contêineres."
+          "syllabus": "Planejamento operacional de ferrovias e metrovias. DBO - Diretrizes Básicas Operacionais de ferrovias e metrovias. Capacidades de Transporte. Estações, Pátios e Terminais. Transporte intermodal.Transporte por contêineres.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5515",
@@ -871,7 +924,9 @@
             "EMB5302"
           ],
           "ext": false,
-          "syllabus": "Introdução aos métodos de diferenças finitas e elementos finitos. Aspectos matemáticos das equações governantes. Método das diferenças finitas. Método dos elementos finitos. Método dos resíduos ponderados. Problemas unidimensionais. Problemas bidimensionais. Principais tipos de elementos utilizados em análise estrutural e suas aplicações."
+          "syllabus": "Introdução aos métodos de diferenças finitas e elementos finitos. Aspectos matemáticos das equações governantes. Método das diferenças finitas. Método dos elementos finitos. Método dos resíduos ponderados. Problemas unidimensionais. Problemas bidimensionais. Principais tipos de elementos utilizados em análise estrutural e suas aplicações.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5521",
@@ -886,7 +941,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "A pesquisa e o método científico. Formulação do problema de pesquisa. Construção de hipóteses. Tipos e características da pesquisa. Elaboração de projetos de pesquisa. Elaboração de relatórios. Nesta etapa será proposto o projeto para o trabalho de conclusão do curso, tendo o seguinte conteúdo: título, tema, problematização, hipóteses, objetivos, justificativa, metodologia, resultados esperados, cronograma, relação das principais referência bibliográficas, aprovação do professor orientador."
+          "syllabus": "A pesquisa e o método científico. Formulação do problema de pesquisa. Construção de hipóteses. Tipos e características da pesquisa. Elaboração de projetos de pesquisa. Elaboração de relatórios. Nesta etapa será proposto o projeto para o trabalho de conclusão do curso, tendo o seguinte conteúdo: título, tema, problematização, hipóteses, objetivos, justificativa, metodologia, resultados esperados, cronograma, relação das principais referência bibliográficas, aprovação do professor orientador.",
+          "minHours": 2988,
+          "minHoursScope": "mandatory"
         }
       ]
     },
@@ -909,11 +966,13 @@
             "EMB5535"
           ],
           "ext": false,
-          "syllabus": "Noções de ferrovias e metrovias: Infra-estrutura e super-estrutura (trilho, dormente, fixação, lastro juntas, aparelhos de mudança de vias e lubridificadores). Dimensionamento da superestrutura. Interação veículo x via (trem x linha). Projeto geométrico da via, geometria da linha / tolerâncias. Estabilidade da linha e esforços atuantes. Manutenção da via permanente. Deterioração das características da linha. Equipamentos de manutenção da via. Acidentes referentes à via permanente"
+          "syllabus": "Noções de ferrovias e metrovias: Infra-estrutura e super-estrutura (trilho, dormente, fixação, lastro juntas, aparelhos de mudança de vias e lubridificadores). Dimensionamento da superestrutura. Interação veículo x via (trem x linha). Projeto geométrico da via, geometria da linha / tolerâncias. Estabilidade da linha e esforços atuantes. Manutenção da via permanente. Deterioração das características da linha. Equipamentos de manutenção da via. Acidentes referentes à via permanente",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5516",
-          "name": "Planejamento de Transporte Público 1746 hs Ob",
+          "name": "Planejamento de Transporte Público",
           "shortName": "Planejamento Transp. Público",
           "cat": "railway",
           "hours": 72,
@@ -924,11 +983,13 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Métodos de planejamento de transportes públicos nas áreas urbanas. Tecnologias e operações características dos veículos, instalações e sistemas. Técnicas de planejamento de curto prazo: Coleta e análise de dados; o modelo de escolha, estratégias operacionais, análise financeira. Concepção de sistemas para melhoraria do desempenho."
+          "syllabus": "Métodos de planejamento de transportes públicos nas áreas urbanas. Tecnologias e operações características dos veículos, instalações e sistemas. Técnicas de planejamento de curto prazo: Coleta e análise de dados; o modelo de escolha, estratégias operacionais, análise financeira. Concepção de sistemas para melhoraria do desempenho.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5517",
-          "name": "Manutenção Ferroviária e Metroviária II 1746 hs Ob",
+          "name": "Manutenção Ferroviária e Metroviária II",
           "shortName": "Manutenção Ferroviária II",
           "cat": "railway",
           "hours": 72,
@@ -939,7 +1000,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Manutenção de componentes e sistemas ferroviários (caldeiraria, freio, fundidos, eletromecânica, material rodante). Tipos de manutenção metroviária (carros de passageiros, trem metroviário). Manutenção centrada em confiabilidade (MCC). Árvore de análise de falha (AAF). Análise dos modos de falha e dos efeitos (FMEA). Gestão da Manutenção. Manutenção para produtividade total (TPM). Custos da manutenção."
+          "syllabus": "Manutenção de componentes e sistemas ferroviários (caldeiraria, freio, fundidos, eletromecânica, material rodante). Tipos de manutenção metroviária (carros de passageiros, trem metroviário). Manutenção centrada em confiabilidade (MCC). Árvore de análise de falha (AAF). Análise dos modos de falha e dos efeitos (FMEA). Gestão da Manutenção. Manutenção para produtividade total (TPM). Custos da manutenção.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5518",
@@ -954,7 +1017,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Perícia dos acidentes ferroviários e metroviários. Conceitos e definições de acidentes ferroviários e metroviários. Dinâmica trem-via dos acidentes ferroviários e metroviários. Análise, reconstrução e prevenção dos acidentes ferroviários e metroviários."
+          "syllabus": "Perícia dos acidentes ferroviários e metroviários. Conceitos e definições de acidentes ferroviários e metroviários. Dinâmica trem-via dos acidentes ferroviários e metroviários. Análise, reconstrução e prevenção dos acidentes ferroviários e metroviários.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5519",
@@ -969,11 +1034,13 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Processo empreendedor. Oportunidade de negócios. O processo de inovação. Estudo de viabilidade. Plano de Negócios. Fundador e equipe do novo negócio. Financiamento para novos negócios. O negócio ferrovia e metrovia."
+          "syllabus": "Processo empreendedor. Oportunidade de negócios. O processo de inovação. Estudo de viabilidade. Plano de Negócios. Fundador e equipe do novo negócio. Financiamento para novos negócios. O negócio ferrovia e metrovia.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5520",
-          "name": "Sistema de Transmissão e Distribuição de",
+          "name": "Sistema de Transmissão e Distribuição de Energia Elétrica para Sistemas Ferroviários",
           "shortName": "Transmissão e Distr. Energia",
           "cat": "elec",
           "hours": 54,
@@ -984,7 +1051,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Introdução, subestações de energia elétrica: equipamentos elétricos, proteção, aterramento, supervisão e controle. Transmissão de energia: Transformadores de potência, Catenárias CA e CC, third rail. Qualidade de energia."
+          "syllabus": "Introdução, subestações de energia elétrica: equipamentos elétricos, proteção, aterramento, supervisão e controle. Transmissão de energia: Transformadores de potência, Catenárias CA e CC, third rail. Qualidade de energia.",
+          "minHours": 1746,
+          "minHoursScope": "mandatory"
         },
         {
           "id": "EMB5522",
@@ -1010,7 +1079,7 @@
       "subjects": [
         {
           "id": "EMB5523",
-          "name": "Estágio Curricular Obrigatório 3420 hs Ob",
+          "name": "Estágio Curricular Obrigatório",
           "shortName": "Estágio Curricular Obrigatório",
           "cat": "project",
           "hours": 396,
@@ -1019,7 +1088,9 @@
           "preAny": [],
           "equivalents": [],
           "ext": false,
-          "syllabus": "Vivência em indústrias, ou em instituições de pesquisa, ou em empresas, que se utilizam dos conteúdos técnicos que compõe o curso; Treinamento prático a partir da aplicação dos conhecimentos técnicos adquiridos no curso; Desenvolvimento ou aperfeiçoamento do relacionamento profissional e humano."
+          "syllabus": "Vivência em indústrias, ou em instituições de pesquisa, ou em empresas, que se utilizam dos conteúdos técnicos que compõe o curso; Treinamento prático a partir da aplicação dos conhecimentos técnicos adquiridos no curso; Desenvolvimento ou aperfeiçoamento do relacionamento profissional e humano.",
+          "minHours": 3420,
+          "minHoursScope": "mandatory"
         }
       ]
     }
@@ -1055,7 +1126,7 @@
     },
     {
       "id": "EMB5023",
-      "name": "Fundamentos em Engenharia da",
+      "name": "Fundamentos em Engenharia da Mobilidade",
       "shortName": "Fundamentos Eng. Mobilidade",
       "cat": "human",
       "hours": 36,
@@ -1081,7 +1152,7 @@
     },
     {
       "id": "EMB5107",
-      "name": "Manutenção e Confiabilidade 1458 hs",
+      "name": "Manutenção e Confiabilidade",
       "shortName": "Manutenção e Confiabilidade",
       "cat": "mgmt",
       "hours": 36,
@@ -1092,11 +1163,13 @@
       "preAny": [],
       "equivalents": [],
       "ext": false,
-      "syllabus": "Atribuição da engenharia de manutenção e conceitos de mantenabilidade. Gestão da manutenção: manutenção para produtividade total (TPM), manutenção centrada em confiabilidade (MCC), manutenção classe mundial, outros modelos. Ferramentas para análise de falha: Árvore de falha (FTA), análise dos modos de falha e dos efeitos (FMEA), análise dos modos de falha, dos efeitos e da criticidade (FMECA), árvore de eventos (ET). Técnicas de análise na manutenção, monitoração visual, da integridade estrutural, de ruído, de vibrações, de óleos, de lubrificantes, de partículas de desgaste e monitoração dos instrumentos e de suas medidas. Função de variável aleatória. Confiabilidade Funcional. Confiabilidade em Sistemas."
+      "syllabus": "Atribuição da engenharia de manutenção e conceitos de mantenabilidade. Gestão da manutenção: manutenção para produtividade total (TPM), manutenção centrada em confiabilidade (MCC), manutenção classe mundial, outros modelos. Ferramentas para análise de falha: Árvore de falha (FTA), análise dos modos de falha e dos efeitos (FMEA), análise dos modos de falha, dos efeitos e da criticidade (FMECA), árvore de eventos (ET). Técnicas de análise na manutenção, monitoração visual, da integridade estrutural, de ruído, de vibrações, de óleos, de lubrificantes, de partículas de desgaste e monitoração dos instrumentos e de suas medidas. Função de variável aleatória. Confiabilidade Funcional. Confiabilidade em Sistemas.",
+      "minHours": 1458,
+      "minHoursScope": "all"
     },
     {
       "id": "EMB5113",
-      "name": "Modelagem de Sistemas 1458 hs",
+      "name": "Modelagem de Sistemas",
       "shortName": "Modelagem de Sistemas",
       "cat": "comp",
       "hours": 72,
@@ -1105,11 +1178,13 @@
       "preAny": [],
       "equivalents": [],
       "ext": false,
-      "syllabus": "Introdução à engenharia de sistemas. Formalismos de modelagem de sistemas discretos. Formalismos de modelagem de software (UML)."
+      "syllabus": "Introdução à engenharia de sistemas. Formalismos de modelagem de sistemas discretos. Formalismos de modelagem de software (UML).",
+      "minHours": 1458,
+      "minHoursScope": "all"
     },
     {
       "id": "LSB7904",
-      "name": "Língua Brasileira de Sinais I (PCC 18horas-",
+      "name": "Língua Brasileira de Sinais I (PCC 18horas- aula)",
       "shortName": "Libras I",
       "cat": "human",
       "hours": 72,
