@@ -42,3 +42,9 @@ em 1280×800, 1024×768 e 375×812.
 - Mapa com recorte automático: amplia quando há parada fora do Sul; litoral até a Bahia, textos e traços escalados.
 - Projetos com ícone próprio (`projects/ProjectIcon.tsx`, por slug; categoria como reserva), categoria e descrição, sem cartaz em degradê.
 - Visual mais sóbrio: sem selo amarelo com estrela na capa, ícones dos marcos sem degradê (cor só no traço), capítulos com "Palestra · 1 de 8" no lugar de "Estação N".
+
+## Adendo (06/12/2026): Feira de Cursos e Cavalos de Ferro 26.1
+
+- Marcos publicados (tipo `evento`, com foto): "Cavalos de Ferro da turma 26.1" (junho; data exata não informada, `happened_on` vazio) e "O curso na 4ª Feira de Cursos da UFSC Joinville" (16/09/2026, CTJ; números da Notícias da UFSC).
+- O marco de 02/12 passou a se chamar "Cavalos de Ferro da turma 26.2".
+- Fotos enviadas por Raphael subiram para `conteudos/retrospectiva-2026` no Drive institucional e foram cadastradas como `file_asset` públicas e verificadas (alt sem nomes).
