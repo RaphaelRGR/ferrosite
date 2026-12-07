@@ -228,11 +228,13 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
               <dd className="f-display text-5xl font-black retro-accent">{stats.cities}</dd>
               <dd className="font-bold">{statLabel("cities")}</dd>
             </div>
-            <div className="retro-mapstat">
-              <dt className="sr-only">{statLabel("companies")}</dt>
-              <dd className="f-display text-5xl font-black retro-accent">{stats.companies}</dd>
-              <dd className="font-bold">{statLabel("companies")}</dd>
-            </div>
+            {stats.companies > 0 && (
+              <div className="retro-mapstat">
+                <dt className="sr-only">{statLabel("companies")}</dt>
+                <dd className="f-display text-5xl font-black retro-accent">{stats.companies}</dd>
+                <dd className="font-bold">{statLabel("companies")}</dd>
+              </div>
+            )}
             {km > 0 && (
               <div className="retro-mapstat col-span-2">
                 <dt className="sr-only">{t.mapKm}</dt>
