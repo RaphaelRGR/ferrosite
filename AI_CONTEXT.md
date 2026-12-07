@@ -28,8 +28,9 @@ de terceiros além do Supabase.
 
 1. **Fluxograma curricular interativo** (página Curso, seção "A jornada técnica"):
    matrizes **2025, 2016 e 2012**, pré-requisitos, seleção, teclado, modal de
-   disciplina, visão lista, "Meu progresso" (marcar cursadas, liberadas, sugestão do
-   próximo semestre; salvo só no navegador). Dados em `content/curriculum/<ano>.json`, **gerados**
+   disciplina, visão lista, "Meu progresso" (tocar marca como cursada: verde cursada,
+   azul pode cursar, vermelho/amarelo trancada e o que falta; sugestão do próximo
+   semestre; salvo só no navegador; no celular, fases empilhadas em duas colunas). Dados em `content/curriculum/<ano>.json`, **gerados**
    dos PDFs oficiais por `scripts/curriculum_from_pdf.py`; nunca editar à mão.
    `content/curriculum/legacy-prototype.ts` é insumo do gerador (categorias e as
    arestas da grade 2012, que o PDF não traz): não apagar.

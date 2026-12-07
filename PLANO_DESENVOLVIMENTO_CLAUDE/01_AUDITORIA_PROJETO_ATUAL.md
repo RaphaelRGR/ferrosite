@@ -319,3 +319,7 @@ Relatório: `docs/baseline/RETRO-004-relatorio.md`.
 ## Estado após FLOW-003 (2026-12-05)
 
 Relatório: `docs/baseline/FLOW-003-relatorio.md`. O fluxograma do Curso ganhou "Meu progresso": o aluno marca as disciplinas cursadas (salvas só no navegador), vê o que fica liberado e o que falta nas trancadas (pré-requisitos, alternativas e carga mínima do PDF) e recebe uma sugestão de matrícula para o próximo semestre, com optativas. O gerador do currículo passou a extrair a carga mínima ("Pré CH") e as horas de optativas exigidas, e corrigiu nomes e ementas mal extraídos.
+
+## Estado após FLOW-004 (2026-12-07)
+
+Relatório: `docs/baseline/FLOW-004-relatorio.md`. Tocar na disciplina marca como cursada (verde); as liberadas ficam azuis; uma trancada tocada fica vermelha e o que falta, amarelo. Desfazer em toda ação. No celular as fases ficam empilhadas em duas colunas, sem rolagem lateral.

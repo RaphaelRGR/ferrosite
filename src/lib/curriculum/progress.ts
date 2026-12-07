@@ -123,6 +123,52 @@ export function withPrerequisites(graph: CurriculumGraph, id: string, state: Pro
   return [...out];
 }
 
+/**
+ * Tudo o que falta antes de poder cursar `id` (transitivo): pré-requisitos não cursados
+ * e, nos grupos de alternativas ainda não cumpridos, todas as opções. Para pintar
+ * de amarelo o caminho quando o aluno toca numa disciplina trancada.
+ */
+export function neededFor(graph: CurriculumGraph, id: string, state: ProgressState): Set<string> {
+  const out = new Set<string>();
+  const visit = (code: string) => {
+    const s = graph.byId.get(code);
+    if (!s) return;
+    const next = s.pre.filter((p) => graph.byId.has(p) && !state.done.has(p));
+    for (const group of s.preAny) {
+      const known = group.filter((g) => graph.byId.has(g));
+      if (known.length && !known.some((g) => state.done.has(g))) next.push(...known);
+    }
+    for (const n of next) {
+      if (out.has(n) || n === id) continue;
+      out.add(n);
+      visit(n);
+    }
+  };
+  visit(id);
+  return out;
+}
+
+/** Disciplinas que passam de trancadas a liberadas quando `ids` são marcadas. */
+export function unlockedBy(graph: CurriculumGraph, c: CurriculumData, state: ProgressState, ids: string[]): string[] {
+  const after: ProgressState = { ...state, done: new Set([...state.done, ...ids]) };
+  return [...graph.byId.keys()].filter(
+    (code) => !isSlot({ id: code }) && !after.done.has(code) && statusOf(graph, c, code, state) === "locked" && statusOf(graph, c, code, after) === "available",
+  );
+}
+
+/** Disciplinas marcadas que dependem (direta ou indiretamente) de `id`. */
+export function doneDependents(graph: CurriculumGraph, id: string, state: ProgressState): string[] {
+  const seen = new Set<string>();
+  const stack = [...(graph.dependents.get(id) ?? [])];
+  while (stack.length) {
+    const d = stack.pop()!;
+    if (seen.has(d)) continue;
+    seen.add(d);
+    stack.push(...(graph.dependents.get(d) ?? []));
+  }
+  return [...seen].filter((d) => state.done.has(d));
+}
+
 // ─── Sugestão de matrícula ─────────────────────────────────────────────────
 
 export type SuggestionReason =
@@ -243,10 +289,7 @@ export function recommend(graph: CurriculumGraph, c: CurriculumData, state: Prog
   }
 
   // O que destrava se for aprovado em tudo que foi sugerido.
-  const after: ProgressState = { ...state, done: new Set([...state.done, ...picked.map((p) => p.id)]) };
-  const unlocksNext = [...mandatorySubjects(c), ...c.optatives]
-    .filter((s) => !after.done.has(s.id) && statusOf(graph, c, s.id, state) === "locked" && statusOf(graph, c, s.id, after) === "available")
-    .map((s) => s.id);
+  const unlocksNext = unlockedBy(graph, c, state, picked.map((p) => p.id));
 
   const waitingHours = pendingMandatory
     .map((s) => ({ s, m: missingFor(graph, c, s.id, state) }))

@@ -60,7 +60,7 @@ export function ProgressPanel({
         >
           <div className="h-full rounded-full bg-success transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${pct}%` }} />
         </div>
-        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-live="polite">
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
           <li className="font-bold">{fill(labels.mandatoryDone, { done: summary.mandatoryDone, total: summary.mandatoryTotal })} ({pct}%)</li>
           <li>{fill(labels.hoursDone, { hours: summary.hoursDone })}</li>
           <li>
@@ -96,37 +96,43 @@ export function ProgressPanel({
           </label>
           <button type="submit" className={btn}>{labels.markUpToAction}</button>
         </form>
-
-        <label className="flex flex-col gap-1 text-sm font-bold">
-          {labels.extraOptatives}
-          <input
-            type="number"
-            inputMode="numeric"
-            min={0}
-            max={1000}
-            step={18}
-            value={extraOptativeHours}
-            onChange={(e) => onExtraHours(Number(e.target.value) || 0)}
-            aria-describedby={`${titleId}-extra`}
-            className="min-h-11 w-32 rounded-full border border-line-strong bg-surface px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
-          />
-        </label>
-        <p id={`${titleId}-extra`} className="text-xs text-fg-muted sm:max-w-56 sm:self-center">{labels.extraOptativesHelp}</p>
-
-        <div className="flex gap-2 sm:ml-auto">
-          {confirming ? (
-            <>
-              <span className="self-center text-sm font-bold">{labels.resetConfirm}</span>
-              <button type="button" className={btn} onClick={() => { onReset(); setConfirming(false); }}>{labels.resetYes}</button>
-              <button type="button" className={btn} onClick={() => setConfirming(false)}>{labels.resetNo}</button>
-            </>
-          ) : (
-            <button type="button" className={btn} disabled={summary.mandatoryDone === 0 && summary.optativeDone === 0} onClick={() => setConfirming(true)}>
-              {labels.reset}
-            </button>
-          )}
-        </div>
       </div>
+
+      <details className="group text-sm">
+        <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full font-bold text-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          {labels.moreOptions}
+        </summary>
+        <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
+          <label className="flex flex-col gap-1 text-sm font-bold">
+            {labels.extraOptatives}
+            <input
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={1000}
+              step={18}
+              value={extraOptativeHours}
+              onChange={(e) => onExtraHours(Number(e.target.value) || 0)}
+              aria-describedby={`${titleId}-extra`}
+              className="min-h-11 w-32 rounded-full border border-line-strong bg-surface px-4 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            />
+          </label>
+          <p id={`${titleId}-extra`} className="text-xs text-fg-muted sm:max-w-56 sm:self-center">{labels.extraOptativesHelp}</p>
+          <div className="flex gap-2 sm:ml-auto">
+            {confirming ? (
+              <>
+                <span className="self-center text-sm font-bold">{labels.resetConfirm}</span>
+                <button type="button" className={btn} onClick={() => { onReset(); setConfirming(false); }}>{labels.resetYes}</button>
+                <button type="button" className={btn} onClick={() => setConfirming(false)}>{labels.resetNo}</button>
+              </>
+            ) : (
+              <button type="button" className={btn} disabled={summary.mandatoryDone === 0 && summary.optativeDone === 0} onClick={() => setConfirming(true)}>
+                {labels.reset}
+              </button>
+            )}
+          </div>
+        </div>
+      </details>
     </section>
   );
 }

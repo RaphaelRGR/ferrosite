@@ -248,3 +248,9 @@ Não bloqueiam BASE-001, shells, tokens, testes ou protótipo com fixtures isola
 - **Trancada não se marca direto:** o cadeado mostra o que falta; "Marcar com os pré-requisitos" marca a cadeia inteira (cobre quem tem quebra de pré-requisito ou equivalência). Desmarcar não desmarca as dependentes.
 - **Sugestão:** teto de aulas semanais escolhido pelo aluno (16 a 28, faixa do PDF); prioridade para pendências de fases anteriores e caminho crítico; optativas a partir do 1º slot (2016) ou da 6ª fase (demais). Não conhece oferta de turmas nem horários: o texto manda conferir no CAGR e com a coordenação.
 - **Pendente da coordenação:** 2012 não informa horas de optativas no PDF (a barra mostra só o que foi cursado); confirmar a regra dos blocos I a IV de 2016 e se as 450 h/a de extensão de 2025 devem entrar no acompanhamento.
+
+## FLOW-004 (2026-12-07)
+
+- **Toque direto (decisão do usuário):** tocar no card marca/desmarca; detalhes pelo botão (i). Cores: verde cursada, azul pode cursar, vermelho trancada tocada, amarelo o que falta.
+- **Sem esmaecer o resto** quando uma trancada é tocada: reduziria o contraste abaixo do AA.
+- **Desmarcar não desmarca dependentes sozinho:** a barra avisa e oferece "Desmarcar também".
