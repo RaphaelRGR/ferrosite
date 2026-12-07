@@ -48,3 +48,11 @@ em 1280×800, 1024×768 e 375×812.
 - Marcos publicados (tipo `evento`, com foto): "Cavalos de Ferro da turma 26.1" (junho; data exata não informada, `happened_on` vazio) e "O curso na 4ª Feira de Cursos da UFSC Joinville" (16/09/2026, CTJ; números da Notícias da UFSC).
 - O marco de 02/12 passou a se chamar "Cavalos de Ferro da turma 26.2".
 - Fotos enviadas por Raphael subiram para `conteudos/retrospectiva-2026` no Drive institucional e foram cadastradas como `file_asset` públicas e verificadas (alt sem nomes).
+
+## Adendo (07/12/2026): revisão final, vídeo e Instagram
+
+- Slide 2 da apresentação: vídeo "Retrospectiva 2026" do canal do curso (`RETRO_VIDEOS` em `src/content/videos.ts`), player só no clique (youtube-nocookie); nenhum slide foi retirado. O "Começar" da capa leva a ele.
+- "O curso no Instagram" (slide e seção da página): números dos resumos mensais do Instagram em `src/content/social.ts` (capturas enviadas por Raphael). Abril, junho e julho sem resumo aparecem como "sem dado"; nada estimado. Teste em `tests/unit/social.test.ts`.
+- Revisão: mural e capa só com fotos de acontecimento (marcos de ensino/projeto têm cartaz ou arte); cartões de projetos cabem acima da barra em telas de notebook; plural de "atividade/marco" no ritmo do ano.
+- Banco: "Cavalos de Ferro da turma 26.2" voltou a rascunho (repetia a experiência do mesmo dia); local das palestras normalizado para "Sala de Cinema (U116), Bloco U".
+- Pendente: imagens dos FerroCards e dos posts do Instagram (chegaram só como visualização no chat, não como arquivo); data exata do Cavalos de Ferro 26.1; erro "Ferroriária" na carta FC-000.

@@ -1,0 +1,47 @@
+/* O curso no Instagram (RetroInstagram.tsx): sempre sobre fundo escuro (faixa da página ou slide).
+   Barras = visualizações do mês; mês sem resumo do Instagram fica tracejado, com "sem dado". */
+.ig { display: grid; gap: 1.5rem 3rem; }
+@media (min-width: 1024px) { .ig { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr); align-items: end; } }
+.ig-stats { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1024px) { .ig-stats { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; } }
+.ig-stats li { display: flex; flex-direction: column; border-top: 2px solid #2b3036; padding-top: 0.6rem; }
+.ig-value { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.6rem); line-height: 0.95; font-weight: 900; color: #ffa37a; font-variant-numeric: tabular-nums; font-variation-settings: "wdth" 80; }
+.ig-label { margin-top: 0.3rem; font-weight: 800; line-height: 1.25; }
+.ig-note { margin-top: 0.15rem; font-size: 0.875rem; font-weight: 700; color: #7fd8a6; }
+
+.ig-chart-title { font-weight: 800; color: #b4bac3; margin-bottom: 0.75rem; }
+.ig-bars { display: grid; grid-template-columns: repeat(var(--cols, 11), minmax(0, 1fr)); gap: clamp(0.25rem, 0.8vw, 0.7rem); align-items: end; height: clamp(11rem, 30vh, 17rem); }
+.ig-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 0.35rem; }
+.ig-col-value { font-size: clamp(0.7rem, 0.55rem + 0.5vw, 0.95rem); font-weight: 900; color: #f3f4f6; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ig-col[data-empty] .ig-col-value { font-weight: 700; color: #7c838d; font-size: 0.7rem; }
+.ig-bar { width: 100%; max-width: 3rem; height: max(var(--h), 4px); border-radius: 0.45rem 0.45rem 0.2rem 0.2rem; background: linear-gradient(180deg, #ff8a5c, #e84e1b); transform-origin: bottom; }
+.ig-col[data-empty] .ig-bar { height: 22%; background: none; border: 2px dashed rgb(255 255 255 / 0.16); }
+.ig-col[data-peak] .ig-bar { background: #ffd43b; box-shadow: 0 16px 40px -14px rgb(255 212 59 / 0.7); }
+.ig-col[data-peak] .ig-col-value, .ig-col[data-peak] .ig-col-month { color: #ffd43b; }
+.ig-col-month { font-size: clamp(0.65rem, 0.55rem + 0.4vw, 0.9rem); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: #b4bac3; }
+.ig-col-followers { font-size: clamp(0.6rem, 0.5rem + 0.3vw, 0.8rem); font-weight: 700; color: #7c838d; font-variant-numeric: tabular-nums; min-height: 1.2em; }
+.ig-chart-note { margin-top: 0.6rem; font-size: 0.8125rem; color: #7c838d; }
+
+.ig-talk { grid-column: 1 / -1; max-width: 62rem; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem); line-height: 1.55; color: #d7dbe0; border-left: 3px solid #e84e1b; padding-left: 1rem; }
+.ig-link { font-weight: 800; color: #ffa37a; white-space: nowrap; }
+.ig-link:hover { text-decoration: underline; }
+
+.ig-compact .ig-bars { height: clamp(9rem, 26vh, 15rem); }
+
+/* celular: 11 colunas estreitas; só o pico mostra o número (o resto fica no leitor de tela e no desktop) */
+@media (max-width: 639px) {
+  .ig-stats { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .ig-stats li { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 0.6rem; }
+  .ig-value { font-size: 2rem; }
+  .ig-col:not([data-peak]) .ig-col-value { visibility: hidden; }
+  .ig-col-month { font-size: 0.6rem; letter-spacing: 0; }
+  .ig-col-followers { font-size: 0.55rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ig-bar, .ig-col-value { opacity: 0; }
+  :is([data-pos="active"], .is-in, [data-deck="off"]) .ig-bar { animation: ig-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(0.3s + var(--i) * 0.07s); }
+  :is([data-pos="active"], .is-in, [data-deck="off"]) .ig-col-value { animation: ig-fade 0.4s ease both; animation-delay: calc(0.9s + var(--i) * 0.07s); }
+  @keyframes ig-grow { from { opacity: 1; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+  @keyframes ig-fade { from { opacity: 0; } to { opacity: 1; } }
+}
