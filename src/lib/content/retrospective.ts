@@ -15,6 +15,9 @@ import { retroOrgs, retroPlaces, withTrips, type RetroPlace } from "./places";
  */
 
 /** Título sem o tipo na frente ("Visita técnica: Rumo" → "Rumo"), para rótulos curtos. */
+/** Tipos de marco cuja capa é foto do acontecimento (entram no mosaico da capa e no mural). */
+const PHOTO_KINDS: ReadonlySet<HighlightKind> = new Set<HighlightKind>(["conquista", "parceria", "evento", "viagem"]);
+
 export function shortTitle(title: string): string {
   const rest = title.replace(/^(visita t[ée]cnica|palestra|technical visit|talk)(\s*[:·]\s*|\s+)/i, "").trim();
   return rest.length > 0 ? rest : title;
@@ -215,7 +218,8 @@ export async function loadRetrospective(locale: Locale, year: number): Promise<R
   const projects = allProjects.filter((p) => projectText(p, locale) !== null);
   const projectCovers = Object.fromEntries(await publicCoverIds(projects.map((p) => ({ id: p.id, cover_file_id: p.cover_file_id }))));
   const mosaic: Retrospective["mosaic"] = [];
-  for (const h of highlights) if (h.coverId) mosaic.push({ fileId: h.coverId, alt: h.title });
+  // só capas que são foto de registro: marcos de ensino e de projeto costumam ter cartaz ou arte (TCC, cartas), não foto do dia
+  for (const h of highlights) if (h.coverId && PHOTO_KINDS.has(h.kind)) mosaic.push({ fileId: h.coverId, alt: h.title });
   for (const c of chapters) if (c.coverId) mosaic.push({ fileId: c.coverId, alt: c.item.cover_alt });
   for (const c of chapters) for (const p of c.photos.slice(0, 2)) mosaic.push({ fileId: p.fileId, alt: p.alt });
   const unique = [...new Map(mosaic.map((m) => [m.fileId, m])).values()];

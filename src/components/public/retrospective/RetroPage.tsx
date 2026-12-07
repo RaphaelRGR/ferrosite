@@ -13,8 +13,10 @@ import { monthActivity, shortTitle, yearTimeline, type RetroHighlight, type Retr
 import type { ShortVideo } from "@/lib/content/videos";
 import { highlightDateLabel, type HighlightKind } from "@/lib/portal/highlights";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { INSTAGRAM } from "@/content/social";
 import { CountUp } from "./CountUp";
 import { KindIcon } from "./KindIcon";
+import { RetroInstagram, socialLabels } from "./RetroInstagram";
 import { RetroRhythm } from "./RetroRhythm";
 import { RetroRoute } from "./RetroRoute";
 import { retroPaths } from "./paths";
@@ -195,7 +197,7 @@ export function RetroPage({ retro, locale, dict, shorts, years }: {
               <h3 className="t-section font-black">{t.rhythmTitle}</h3>
               <p className="rp-board-muted mt-2 max-w-2xl">{fill(t.rhythmLead, { year })}</p>
               <div className="mt-8">
-                <RetroRhythm months={months} year={year} locale={locale} labels={{ experiences: t.rhythmExperiences, highlights: t.rhythmHighlights, peak: t.rhythmPeak, peaks: t.rhythmPeaks }} />
+                <RetroRhythm months={months} year={year} locale={locale} labels={{ experiences: t.rhythmExperiences, highlights: t.rhythmHighlights, experience: t.rhythmExperience, highlight: t.rhythmHighlight, peak: t.rhythmPeak, peaks: t.rhythmPeaks }} />
               </div>
             </div>
           )}
@@ -336,6 +338,23 @@ export function RetroPage({ retro, locale, dict, shorts, years }: {
             </div>
             <div className="mt-10">
               <ProjectShowcase projects={retro.projects} covers={new Map(Object.entries(retro.projectCovers))} locale={locale} dict={dict} detailLabel={t.learnMore} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Instagram (Comunica Ferro) ─────────────────────── */}
+      {INSTAGRAM[year] && (
+        <section aria-labelledby="instagram" className="rp-board section-regular">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <h2 id="instagram" data-reveal className="t-section font-black">
+              {t.socialTitle}
+            </h2>
+            <p data-reveal className="rp-board-muted mt-2 max-w-3xl">
+              {fill(t.socialLead, { year })}
+            </p>
+            <div data-reveal className="mt-10">
+              <RetroInstagram data={INSTAGRAM[year]} year={year} locale={locale} labels={socialLabels(t)} />
             </div>
           </div>
         </section>

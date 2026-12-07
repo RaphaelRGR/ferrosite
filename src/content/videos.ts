@@ -18,3 +18,11 @@ export const COURSE_SHORTS: readonly string[] = [
   // visita à RUMO em Araucária (23/09/2026), link do relatório oficial da visita; canal do curso (oEmbed)
   "gkah4waIi-Q",
 ];
+
+/**
+ * Vídeo da retrospectiva de cada ano (canal do curso no YouTube), aberto logo depois da capa da apresentação.
+ * 2026: enviado por Raphael em 2026-12-07 ("Retrospectiva 2026 - Engenharia Ferroviaria e Metroviaria UFSC").
+ */
+export const RETRO_VIDEOS: Readonly<Record<number, string>> = {
+  2026: "jaREWsJQrLQ",
+};

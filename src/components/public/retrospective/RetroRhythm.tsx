@@ -13,7 +13,7 @@ export function RetroRhythm({ months, year, locale, labels }: {
   months: Array<{ month: number; experiences: number; highlights: number }>;
   year: number;
   locale: Locale;
-  labels: { experiences: string; highlights: string; peak: string; peaks: string };
+  labels: { experiences: string; highlights: string; experience: string; highlight: string; peak: string; peaks: string };
 }) {
   const tag = LOCALE_TAGS[locale];
   const total = (m: (typeof months)[number]) => m.experiences + m.highlights;
@@ -40,8 +40,8 @@ export function RetroRhythm({ months, year, locale, labels }: {
               <span className="rr-month">
                 <span aria-hidden="true">{name(m.month, "short")}</span>
                 <span className="sr-only">
-                  {name(m.month, "long")}: {m.experiences} {labels.experiences}
-                  {m.highlights > 0 ? `, ${m.highlights} ${labels.highlights}` : ""}
+                  {name(m.month, "long")}: {m.experiences} {m.experiences === 1 ? labels.experience : labels.experiences}
+                  {m.highlights > 0 ? `, ${m.highlights} ${m.highlights === 1 ? labels.highlight : labels.highlights}` : ""}
                 </span>
               </span>
             </li>

@@ -8,6 +8,8 @@ import { ProjectIcon } from "@/components/public/projects/ProjectIcon";
 import { projectText } from "@/components/public/projects/ProjectCards";
 import { ShortsStrip } from "@/components/public/ShortsStrip";
 import { LOGO_RATIO } from "@/components/ui/BrandLogo";
+import { INSTAGRAM } from "@/content/social";
+import { RETRO_VIDEOS } from "@/content/videos";
 import { LOCALE_TAGS, localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { formatDate } from "@/i18n/format";
@@ -18,7 +20,9 @@ import type { ShortVideo } from "@/lib/content/videos";
 import { CountUp } from "./CountUp";
 import { KindIcon } from "./KindIcon";
 import { RetroMap } from "./RetroMap";
+import { RetroInstagram, socialLabels } from "./RetroInstagram";
 import { RetroRhythm } from "./RetroRhythm";
+import { RetroVideo } from "./RetroVideo";
 import { retroPaths } from "./paths";
 import "./retro-show.css";
 
@@ -120,6 +124,22 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
     </div>,
   );
 
+  // 1b. Vídeo da retrospectiva logo depois da capa: o primeiro impacto; a apresentação segue depois dele
+  const retroVideo = RETRO_VIDEOS[year];
+  if (retroVideo) {
+    add(
+      fill(t.retroVideoTitle, { year }),
+      <div className="retro-video mx-auto flex w-full max-w-5xl flex-col gap-5">
+        <h2 className="t-section font-black" data-enter>
+          {fill(t.retroVideoTitle, { year })}
+        </h2>
+        <div data-enter style={d(1)}>
+          <RetroVideo id={retroVideo} title={fill(t.retroVideoTitle, { year })} labels={{ play: dict.videos.play, watch: dict.videos.watch, privacy: dict.videos.privacy }} />
+        </div>
+      </div>,
+    );
+  }
+
   // 2. O ano em números: quatro em destaque (com foto atrás) e o resto em linha
   const statItems = STAT_ORDER.filter((k) => stats[k] > 0);
   const big = statItems.slice(0, 4);
@@ -178,7 +198,7 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
           {fill(t.rhythmLead, { year })}
         </p>
         <div className="mt-10">
-          <RetroRhythm months={months} year={year} locale={locale} labels={{ experiences: t.rhythmExperiences, highlights: t.rhythmHighlights, peak: t.rhythmPeak, peaks: t.rhythmPeaks }} />
+          <RetroRhythm months={months} year={year} locale={locale} labels={{ experiences: t.rhythmExperiences, highlights: t.rhythmHighlights, experience: t.rhythmExperience, highlight: t.rhythmHighlight, peak: t.rhythmPeak, peaks: t.rhythmPeaks }} />
         </div>
       </div>,
     );
@@ -474,6 +494,25 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
             );
           })}
         </ul>
+      </div>,
+    );
+  }
+
+  // 9b. Instagram do curso (Comunica Ferro): números dos resumos mensais, sem estimar mês faltante
+  const social = INSTAGRAM[year];
+  if (social) {
+    add(
+      t.socialTitle,
+      <div className="mx-auto w-full max-w-7xl">
+        <h2 className="t-title font-black" data-enter>
+          {t.socialTitle}
+        </h2>
+        <p className="mt-3 max-w-3xl text-lg retro-muted" data-enter style={d(1)}>
+          {fill(t.socialLead, { year })}
+        </p>
+        <div className="mt-6" data-enter style={d(2)}>
+          <RetroInstagram data={social} year={year} locale={locale} compact labels={socialLabels(t)} />
+        </div>
       </div>,
     );
   }
