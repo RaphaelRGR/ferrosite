@@ -56,3 +56,10 @@ em 1280×800, 1024×768 e 375×812.
 - Revisão: mural e capa só com fotos de acontecimento (marcos de ensino/projeto têm cartaz ou arte); cartões de projetos cabem acima da barra em telas de notebook; plural de "atividade/marco" no ritmo do ano.
 - Banco: "Cavalos de Ferro da turma 26.2" voltou a rascunho (repetia a experiência do mesmo dia); local das palestras normalizado para "Sala de Cinema (U116), Bloco U".
 - Pendente: imagens dos FerroCards e dos posts do Instagram (chegaram só como visualização no chat, não como arquivo); data exata do Cavalos de Ferro 26.1; erro "Ferroriária" na carta FC-000.
+
+## Adendo 07/12: FerroCards
+
+- Slide "FerroCards: o curso em cartas" (depois dos projetos, antes do Instagram) e seção equivalente na página da retrospectiva 2026: leque com as 5 cartas do primeiro lote (FC-000, FC-001, FC-002, FC-003, FC-2026) sobre o verso; no celular, fileira com rolagem lateral.
+- Imagens estáticas em `public/ferrocards/` (600×1050, WebP, até 200 KB), tipadas em `src/content/ferrocards.ts`. A FC-000 entra como foi impressa ("Ferroriária"), por decisão da coordenação.
+- Originais no Drive institucional em `projetos/ferrocards/cartas-lote-2026`, registrados como `file_asset` públicos e ligados ao projeto FerroCards como galeria (posições 1 a 6).
+- Texto PT/EN: projeto de integração entre estudantes e empresas, dados técnicos reais em cada carta, jogos como próximo passo.

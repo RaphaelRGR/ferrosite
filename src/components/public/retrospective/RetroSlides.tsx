@@ -21,6 +21,8 @@ import { CountUp } from "./CountUp";
 import { KindIcon } from "./KindIcon";
 import { RetroMap } from "./RetroMap";
 import { RetroInstagram, socialLabels } from "./RetroInstagram";
+import { RetroFerroCards } from "./RetroFerroCards";
+import { FERROCARDS_YEAR } from "@/content/ferrocards";
 import { RetroRhythm } from "./RetroRhythm";
 import { RetroVideo } from "./RetroVideo";
 import { retroPaths } from "./paths";
@@ -494,6 +496,24 @@ export function buildRetroSlides({ retro, locale, dict, shorts, years }: {
             );
           })}
         </ul>
+      </div>,
+    );
+  }
+
+  // 9a. FerroCards: as cartas do primeiro lote, como projeto de integração entre alunos e empresas
+  if (year === FERROCARDS_YEAR) {
+    add(
+      t.ferroTitle,
+      <div className="mx-auto w-full max-w-7xl">
+        <h2 className="t-title font-black" data-enter>
+          {t.ferroTitle}
+        </h2>
+        <p className="mt-3 max-w-3xl text-lg retro-muted" data-enter style={d(1)}>
+          {t.ferroLead}
+        </p>
+        <div className="mt-6" data-enter style={d(2)}>
+          <RetroFerroCards locale={locale} points={[t.ferroPoint1, t.ferroPoint2, t.ferroPoint3]} />
+        </div>
       </div>,
     );
   }

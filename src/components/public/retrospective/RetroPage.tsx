@@ -17,6 +17,8 @@ import { INSTAGRAM } from "@/content/social";
 import { CountUp } from "./CountUp";
 import { KindIcon } from "./KindIcon";
 import { RetroInstagram, socialLabels } from "./RetroInstagram";
+import { RetroFerroCards } from "./RetroFerroCards";
+import { FERROCARDS_YEAR } from "@/content/ferrocards";
 import { RetroRhythm } from "./RetroRhythm";
 import { RetroRoute } from "./RetroRoute";
 import { retroPaths } from "./paths";
@@ -338,6 +340,23 @@ export function RetroPage({ retro, locale, dict, shorts, years }: {
             </div>
             <div className="mt-10">
               <ProjectShowcase projects={retro.projects} covers={new Map(Object.entries(retro.projectCovers))} locale={locale} dict={dict} detailLabel={t.learnMore} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── FerroCards (projeto de integração) ─────────────── */}
+      {year === FERROCARDS_YEAR && (
+        <section aria-labelledby="ferrocards" className="rp-board section-regular">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <h2 id="ferrocards" data-reveal className="t-section font-black">
+              {t.ferroTitle}
+            </h2>
+            <p data-reveal className="rp-board-muted mt-2 max-w-3xl">
+              {t.ferroLead}
+            </p>
+            <div data-reveal className="mt-10">
+              <RetroFerroCards locale={locale} points={[t.ferroPoint1, t.ferroPoint2, t.ferroPoint3]} />
             </div>
           </div>
         </section>
