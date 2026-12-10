@@ -88,9 +88,19 @@ export function cleanSubjectName(raw: string): string {
 
 const GRADES = [2025, 2016];
 
+/** Ordem de exibição: fase na grade 2025 (a vigente); sem par na 2025, a fase da 2016 depois das demais. */
+function phaseOrder(e: ResolvedCatalogEntry): number {
+  const p2025 = e.placements.find((p) => p.year === 2025);
+  return p2025 ? p2025.phase : 100 + (e.placements[0]?.phase ?? 0);
+}
+
+/**
+ * Catálogo com nomes e fases das grades. O ciclo básico fica na ordem do catálogo (Cálculo I e II, Física
+ * I a III); as disciplinas do curso seguem a fase da grade 2025, da 1ª em diante (empate: ordem do catálogo).
+ */
 export function resolveCatalog(curriculums: CurriculumData[] = CURRICULUMS): ResolvedCatalogEntry[] {
   const grades = GRADES.map((y) => curriculums.find((c) => c.year === y)).filter((c): c is CurriculumData => Boolean(c));
-  return LESSON_CATALOG.flatMap((entry) => {
+  const resolved = LESSON_CATALOG.flatMap((entry): ResolvedCatalogEntry[] => {
     const placements: CatalogPlacement[] = [];
     const names: string[] = [];
     for (const c of grades) {
@@ -106,6 +116,9 @@ export function resolveCatalog(curriculums: CurriculumData[] = CURRICULUMS): Res
     if (names.length === 0) return [];
     return [{ ...entry, name: names[0], names: [...new Set(names)], placements }];
   });
+  const basic = resolved.filter((e) => e.group === "basico");
+  const course = resolved.filter((e) => e.group === "curso").sort((a, b) => phaseOrder(a) - phaseOrder(b));
+  return [...basic, ...course];
 }
 
 /** Nome comparável: sem acento, caixa ou espaço extra ("VIA PERMANENTE" = "Via Permanente"). */

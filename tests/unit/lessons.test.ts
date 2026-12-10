@@ -112,6 +112,9 @@ describe("aulas: catálogo das disciplinas (AULAS-003)", () => {
       { year: 2016, code: "EMB5510", phase: 7 },
     ]);
     expect(catalog.filter((e) => e.group === "curso")).toHaveLength(12);
+    // disciplinas do curso na ordem das fases da grade 2025, sem pôr na frente quem já tem aula
+    const phases = catalog.filter((e) => e.group === "curso").map((e) => e.placements.find((p) => p.year === 2025)?.phase ?? 99);
+    expect(phases).toEqual([...phases].sort((a, b) => a - b));
     for (const e of catalog) expect(e.name, e.key).not.toMatch(/[—–]|\(EXT|eh\(/);
   });
 

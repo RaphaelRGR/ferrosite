@@ -79,16 +79,15 @@ export default async function AulasPage({ params }: PageProps<"/[locale]/aulas">
       })),
     };
   };
-  // com aula primeiro; depois a ordem do catálogo (a ordem do curso)
-  const firstAvailable = (cards: ExplorerDiscipline[]) => [...cards.filter((c) => c.available), ...cards.filter((c) => !c.available)];
+  // o catálogo já vem na ordem das fases da grade 2025; disciplina fora dele vai para o fim
   const cardsOf = (group: "basico" | "curso") => catalog.filter((e) => e.group === group).map((e) => toCard(byEntry.get(e.key), e));
   const groups: ExplorerGroup[] = [
-    { id: "basico", title: t.groupBasicTitle, description: t.groupBasicDescription, disciplines: firstAvailable(cardsOf("basico")) },
+    { id: "basico", title: t.groupBasicTitle, description: t.groupBasicDescription, disciplines: cardsOf("basico") },
     {
       id: "curso",
       title: t.groupCourseTitle,
       description: t.groupCourseDescription,
-      disciplines: firstAvailable([...cardsOf("curso"), ...extra.map((d) => toCard(d))]),
+      disciplines: [...cardsOf("curso"), ...extra.map((d) => toCard(d))],
     },
   ];
   const available = groups.flatMap((g) => g.disciplines.filter((d) => d.available));

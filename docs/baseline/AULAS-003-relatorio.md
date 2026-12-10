@@ -51,3 +51,8 @@ Disciplina fora do catálogo: aparece com a placa genérica; para dar desenho e 
   parado no meio da tela (as duas locomotivas, vagões e rodas sobre o trilho).
 - e2e só leitura contra o build local (`next start`): smoke, axe e i18n de `/pt/aulas` e `/en/aulas`, 9/9;
   cabeçalho de `/aulas/aulas.json` com a CSP sem Google Fonts.
+
+## Ajuste: disciplinas do curso pela fase da grade 2025
+Pedido do usuário depois da entrega: as disciplinas do curso seguem a fase da grade 2025, da 1ª em diante
+(Introdução, Via Permanente, Locomotivas, Vagões... até Investigação de Acidentes), sem pôr na frente as que
+já têm aula. O ciclo básico ficou como estava. Ordem feita em `resolveCatalog` e coberta por teste.
