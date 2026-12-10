@@ -63,4 +63,7 @@ atualizada no GitHub aparece sozinha (deploy hook da Vercel).
   - cabeçalho com 7 itens sem quebrar em 1024 e 1280 px (PT e EN); celular em uma coluna.
 - e2e (só leitura, contra o build local, `.env.test.local` incompleto): smoke, axe e i18n de
   `/pt/aulas` e `/en/aulas`, 9/9.
-- Produção: conferida depois do push (ver abaixo).
+- Produção (deploy de `aca78a6`, 2026-12-10): o prebuild baixou as aulas com o `AULAS_TOKEN`;
+  `/aulas/aulas.json` e `/aulas/VIA%20PERMANENTE/aulas/aula-01.html` (e aula-02) respondem 200 com o
+  cache de 5 min e a CSP das aulas; aula-01 idêntica byte a byte (md5) à do repositório das aulas;
+  `/pt/aulas` lista as 2 aulas e a Aula 1 abre pelo cartão com a cena 3D, sem erro no console.
