@@ -32,16 +32,16 @@ const CSP = [
 /**
  * Aulas (AULAS-001): HTMLs prontos de outro repositório, servidos como arquivo estático em /aulas/.
  * Cada aula traz o Three.js como módulos em data: (import map), decodificadores em WebAssembly,
- * workers em blob:, fotos/áudio embutidos e a fonte do Google Fonts: a CSP do site bloquearia tudo
+ * workers em blob:, fotos, áudio e fontes embutidos: a CSP do site bloquearia tudo
  * isso, então /aulas/ tem a sua. Sandbox (origem opaca) isolaria melhor os cookies do Portal, mas
  * quebra o localStorage onde a aula guarda o progresso; fica como melhoria se as aulas mudarem.
  */
 const LESSON_CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' data: blob: 'wasm-unsafe-eval'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
-  "font-src 'self' data: https://fonts.gstatic.com",
+  "font-src 'self' data:",
   "media-src 'self' data: blob:",
   "connect-src 'self' data: blob:",
   "worker-src 'self' blob: data:",

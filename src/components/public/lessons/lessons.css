@@ -3,18 +3,24 @@
    Todo movimento fica dentro de prefers-reduced-motion: no-preference. */
 
 :root {
-  --lesson-tile-via: #f4ece4;
-  --lesson-tile-via-line: #e6d6c6;
-  --lesson-tile-locomotiva: #fdebe3;
-  --lesson-tile-locomotiva-line: #f6d3c3;
-  --lesson-tile-generico: #eceef2;
-  --lesson-tile-generico-line: #dfe3e8;
+  --lesson-tone-math: #e6edfa;
+  --lesson-tone-math-line: #d3def3;
+  --lesson-tone-physics: #efe8f8;
+  --lesson-tone-physics-line: #e0d3f1;
+  --lesson-tone-track: #f4ece4;
+  --lesson-tone-track-line: #e6d6c6;
+  --lesson-tone-rolling: #fdebe3;
+  --lesson-tone-rolling-line: #f6d3c3;
+  --lesson-tone-systems: #e5f4ec;
+  --lesson-tone-systems-line: #cde8d8;
+  --lesson-tone-ops: #fbf1d6;
+  --lesson-tone-ops-line: #f1e0b3;
 }
 
-/* Fundo do emblema: tom da disciplina com uma malha leve de "papel de projeto". */
+/* Fundo do emblema: tom da família com uma malha leve de "papel de projeto". */
 .em-tile {
-  --tile: var(--lesson-tile-generico);
-  --tile-line: var(--lesson-tile-generico-line);
+  --tile: var(--lesson-tone-ops);
+  --tile-line: var(--lesson-tone-ops-line);
   background-color: var(--tile);
   background-image:
     linear-gradient(var(--tile-line) 1px, transparent 1px),
@@ -22,8 +28,11 @@
   background-size: 22px 22px;
   background-position: center;
 }
-.em-tile[data-kind="via"] { --tile: var(--lesson-tile-via); --tile-line: var(--lesson-tile-via-line); }
-.em-tile[data-kind="locomotiva"] { --tile: var(--lesson-tile-locomotiva); --tile-line: var(--lesson-tile-locomotiva-line); }
+.em-tile[data-tone="math"] { --tile: var(--lesson-tone-math); --tile-line: var(--lesson-tone-math-line); }
+.em-tile[data-tone="physics"] { --tile: var(--lesson-tone-physics); --tile-line: var(--lesson-tone-physics-line); }
+.em-tile[data-tone="track"] { --tile: var(--lesson-tone-track); --tile-line: var(--lesson-tone-track-line); }
+.em-tile[data-tone="rolling"] { --tile: var(--lesson-tone-rolling); --tile-line: var(--lesson-tone-rolling-line); }
+.em-tile[data-tone="systems"] { --tile: var(--lesson-tone-systems); --tile-line: var(--lesson-tone-systems-line); }
 
 .em-svg .em-burst,
 .em-svg .em-layer { transform-box: view-box; }
@@ -76,17 +85,17 @@
   .discipline-card:hover .em-svg,
   .discipline-card:focus-within .em-svg,
   .em-play .em-svg {
-    animation: em-pop 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) 0.68s both;
+    animation: em-pop 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) var(--burst-at, 0.68s) both;
   }
   .discipline-card:hover .em-layer,
   .discipline-card:focus-within .em-layer,
   .em-play .em-layer {
-    animation: em-drop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--i, 0) * 75ms) both;
+    animation: em-drop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--i, 0) * var(--step, 0.075s)) both;
   }
   .discipline-card:hover .em-burst,
   .discipline-card:focus-within .em-burst,
   .em-play .em-burst {
-    animation: em-burst 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) 0.68s both;
+    animation: em-burst 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) var(--burst-at, 0.68s) both;
   }
 
   .discipline-card:hover,
@@ -108,13 +117,6 @@
   }
   .lesson-panel { animation: lesson-panel-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .lesson-panel .lesson-stop { animation: lesson-stop-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--n, 0) * 60ms + 120ms); }
-
-  /* Trem do topo atravessando a faixa de trilho. */
-  @keyframes lessons-train {
-    from { transform: translateX(-30vw); }
-    to { transform: translateX(110vw); }
-  }
-  .lessons-train { animation: lessons-train 16s linear infinite; }
 
   .lesson-link .go { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
   .lesson-link:hover .go,

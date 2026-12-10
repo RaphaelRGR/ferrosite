@@ -97,13 +97,45 @@ describe("aulas: o que o prebuild baixa", () => {
   });
 });
 
-describe("aulas: emblema por disciplina (AULAS-002)", () => {
-  it("via permanente e locomotivas têm desenho próprio; o resto usa a placa com a sigla", async () => {
-    const { emblemKind } = await import("@/components/public/lessons/DisciplineEmblem");
-    expect(emblemKind("VP", "Via Permanente")).toBe("via");
-    expect(emblemKind("", "Via permanente II")).toBe("via");
-    expect(emblemKind("LOC", "Locomotivas")).toBe("locomotiva");
-    expect(emblemKind("MR", "Material Rodante")).toBe("locomotiva");
-    expect(emblemKind("CAL", "Cálculo I")).toBe("generico");
+describe("aulas: catálogo das disciplinas (AULAS-003)", () => {
+  it("nomes vêm das grades oficiais; ciclo básico com Cálculo I e II e Física I, II e III", async () => {
+    const { resolveCatalog } = await import("@/content/lesson-catalog");
+    const catalog = resolveCatalog();
+    const basic = catalog.filter((e) => e.group === "basico").map((e) => e.name);
+    expect(basic).toEqual(["Cálculo Diferencial e Integral I", "Cálculo Diferencial e Integral II", "Física I", "Física II", "Física III"]);
+    const vp = catalog.find((e) => e.key === "vp");
+    expect(vp?.name).toBe("Via Permanente");
+    expect(vp?.placements.map((p) => p.phase)).toEqual([5, 5]);
+    // Vagões mudou de código e de fase entre as grades
+    expect(catalog.find((e) => e.key === "vagoes")?.placements).toEqual([
+      { year: 2025, code: "EMB5543", phase: 6 },
+      { year: 2016, code: "EMB5510", phase: 7 },
+    ]);
+    expect(catalog.filter((e) => e.group === "curso")).toHaveLength(12);
+    for (const e of catalog) expect(e.name, e.key).not.toMatch(/[—–]|\(EXT|eh\(/);
+  });
+
+  it("limpa marcas do PDF e nunca inventa: disciplina fora das grades some", async () => {
+    const { cleanSubjectName, resolveCatalog } = await import("@/content/lesson-catalog");
+    expect(cleanSubjectName("Física II eh(EMB5009 ou EMB5048)")).toBe("Física II");
+    expect(cleanSubjectName("Projeto Integrador (EXT 36h-a)")).toBe("Projeto Integrador");
+    expect(cleanSubjectName("Via — Permanente")).toBe("Via: Permanente");
+    expect(resolveCatalog([])).toEqual([]);
+  });
+
+  it("casa a disciplina do aulas.json pelo nome (sem acento ou caixa) ou pela sigla", async () => {
+    const { findCatalogEntry, resolveCatalog } = await import("@/content/lesson-catalog");
+    const catalog = resolveCatalog();
+    expect(findCatalogEntry(catalog, { name: "VIA PERMANENTE", code: "" })?.key).toBe("vp");
+    expect(findCatalogEntry(catalog, { name: "Outro nome", code: "VP" })?.key).toBe("vp");
+    expect(findCatalogEntry(catalog, { name: "Calculo Diferencial e Integral I", code: "" })?.emblem).toBe("calculo1");
+    expect(findCatalogEntry(catalog, { name: "Vagões Ferroviários e Carros Metroviários", code: "" })?.key).toBe("vagoes");
+    expect(findCatalogEntry(catalog, { name: "Disciplina nova", code: "XYZ" })).toBeUndefined();
+  });
+
+  it("todo emblema do catálogo tem desenho e tom de fundo", async () => {
+    const { LESSON_CATALOG } = await import("@/content/lesson-catalog");
+    const { EMBLEM_TONE } = await import("@/components/public/lessons/DisciplineEmblem");
+    for (const e of LESSON_CATALOG) expect(EMBLEM_TONE[e.emblem], e.key).toBeTruthy();
   });
 });

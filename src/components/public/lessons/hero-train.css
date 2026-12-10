@@ -1,0 +1,82 @@
+/* Trem do topo da página Aulas (AULAS-003). Uma volta completa: atravessa para a direita (0–45%),
+   espera fora da tela, volta para a esquerda (50–95%) e espera de novo. Rodas, farol e balanço seguem
+   o mesmo relógio. Sem prefers-reduced-motion: no-preference, nada anda (o trem fica parado à esquerda). */
+
+.ht-scene {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 7rem;
+  overflow: hidden;
+}
+
+/* Via: trilho, dormentes e lastro */
+.ht-track {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 18px;
+  background:
+    linear-gradient(#59616c, #59616c) top / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #8a5a3b 0 7px, transparent 7px 17px) 0 3px / 100% 5px no-repeat,
+    linear-gradient(#c3c8ce, #e3e6ea);
+}
+
+.ht-train {
+  position: absolute;
+  left: 0;
+  bottom: 17px;
+  width: clamp(380px, 56vw, 780px);
+}
+
+.ht-train .ht-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ht-beam-rear,
+.ht-glow-rear { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ht-run {
+    0% { transform: translateX(-105%); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    45% { transform: translateX(100vw); }
+    50% { transform: translateX(100vw); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    95% { transform: translateX(-105%); }
+    100% { transform: translateX(-105%); }
+  }
+  @keyframes ht-spin {
+    0% { rotate: 0deg; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    45% { rotate: 6480deg; }
+    50% { rotate: 6480deg; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    95% { rotate: 0deg; }
+    100% { rotate: 0deg; }
+  }
+  /* farol da frente aceso na ida; o de trás, na volta */
+  @keyframes ht-lamp-front {
+    0%, 44% { opacity: 1; }
+    47%, 97% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes ht-lamp-rear {
+    0%, 47% { opacity: 0; }
+    50%, 94% { opacity: 1; }
+    97%, 100% { opacity: 0; }
+  }
+  @keyframes ht-sway {
+    from { translate: 0 0; }
+    to { translate: 0 -0.7px; }
+  }
+  @keyframes ht-glow {
+    from { opacity: 0.25; }
+    to { opacity: 0.6; }
+  }
+
+  .ht-train { animation: ht-run 30s linear -1.5s infinite; }
+  .ht-train .ht-wheel { animation: ht-spin 30s linear -1.5s infinite; }
+  .ht-train .ht-beam-front { animation: ht-lamp-front 30s linear -1.5s infinite; }
+  .ht-train .ht-beam-rear { animation: ht-lamp-rear 30s linear -1.5s infinite; }
+  .ht-train .ht-glow-front { animation: ht-lamp-front 30s linear -1.5s infinite; }
+  .ht-train .ht-glow-rear { animation: ht-lamp-rear 30s linear -1.5s infinite; }
+  .ht-train .ht-body { animation: ht-sway 0.42s ease-in-out infinite alternate; }
+}

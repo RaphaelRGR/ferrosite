@@ -268,3 +268,10 @@ Não bloqueiam BASE-001, shells, tokens, testes ou protótipo com fixtures isola
 - **Emblema por disciplina (pedido do usuário):** desenho próprio para Via Permanente e Locomotivas; as demais usam a placa com a sigla até ganharem o seu.
 - **Aulas abrem embaixo do cartão** (não em outra página): a lista inteira continua numa só URL, com `#sigla` para abrir direto.
 - **Pendente (repositório das aulas):** embutir as fontes (o chat das aulas propôs, ~150 KB por aula); decisão do usuário.
+
+## AULAS-003 (2026-12-10)
+
+- **Catálogo sem nome escrito à mão:** os nomes das disciplinas vêm das grades oficiais pelo código; disciplina que sair das duas grades some do catálogo.
+- **Disciplinas sem aula aparecem** como "Aulas em breve" (pedido do usuário: "para a gente ver como fica"). Revisitar se a lista ficar longa demais sem aulas.
+- **Gestão de Empreendimentos Ferroviários** (só grade 2016) ficou fora do catálogo; o emblema existe e volta com uma linha.
+- **Fontes embutidas nas aulas:** Google Fonts saiu da CSP de `/aulas/` (pendência do AULAS-001/002 resolvida pelo repositório das aulas).

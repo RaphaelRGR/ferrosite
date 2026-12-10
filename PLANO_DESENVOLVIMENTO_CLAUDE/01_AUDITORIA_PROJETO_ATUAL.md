@@ -331,3 +331,7 @@ Relatório: `docs/baseline/AULAS-001-relatorio.md`. Nova aba "Aulas": o build ba
 ## Estado após AULAS-002 (2026-12-10)
 
 Relatório: `docs/baseline/AULAS-002-relatorio.md`. A página Aulas ganhou topo com "Como funciona" e o trem, e um cartão com emblema por disciplina (Via Permanente, Locomotivas, genérico com a sigla) que se monta peça por peça ao passar o mouse; o clique abre as aulas em ordem logo abaixo.
+
+## Estado após AULAS-003 (2026-12-10)
+
+Relatório: `docs/baseline/AULAS-003-relatorio.md`. A página Aulas mostra o catálogo de disciplinas das grades 2025/2016 (ciclo básico no topo, disciplinas do curso abaixo), cada uma com emblema próprio; as sem aula aparecem como "Aulas em breve". Via Permanente refeita em perspectiva, trem de carga novo indo e voltando no topo, CSP das aulas sem Google Fonts.
