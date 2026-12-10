@@ -96,3 +96,14 @@ describe("aulas: o que o prebuild baixa", () => {
     }
   });
 });
+
+describe("aulas: emblema por disciplina (AULAS-002)", () => {
+  it("via permanente e locomotivas têm desenho próprio; o resto usa a placa com a sigla", async () => {
+    const { emblemKind } = await import("@/components/public/lessons/DisciplineEmblem");
+    expect(emblemKind("VP", "Via Permanente")).toBe("via");
+    expect(emblemKind("", "Via permanente II")).toBe("via");
+    expect(emblemKind("LOC", "Locomotivas")).toBe("locomotiva");
+    expect(emblemKind("MR", "Material Rodante")).toBe("locomotiva");
+    expect(emblemKind("CAL", "Cálculo I")).toBe("generico");
+  });
+});

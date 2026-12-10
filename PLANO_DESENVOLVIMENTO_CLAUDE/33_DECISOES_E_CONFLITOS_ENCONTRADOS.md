@@ -262,3 +262,9 @@ Não bloqueiam BASE-001, shells, tokens, testes ou protótipo com fixtures isola
 - **Sem sandbox nas aulas:** o player usa `localStorage` (progresso e quiz), que não existe em origem isolada. Aulas rodam na origem do site, com CSP própria. Revisitar se forem para um subdomínio.
 - **EN:** a página existe e avisa que as aulas são em português.
 - **Pendente (repositório das aulas):** botão de volta para `/pt/aulas` dentro da aula; fonte embutida em vez do Google Fonts.
+
+## AULAS-002 (2026-12-10)
+
+- **Emblema por disciplina (pedido do usuário):** desenho próprio para Via Permanente e Locomotivas; as demais usam a placa com a sigla até ganharem o seu.
+- **Aulas abrem embaixo do cartão** (não em outra página): a lista inteira continua numa só URL, com `#sigla` para abrir direto.
+- **Pendente (repositório das aulas):** embutir as fontes (o chat das aulas propôs, ~150 KB por aula); decisão do usuário.

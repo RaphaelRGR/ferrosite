@@ -327,3 +327,7 @@ Relatório: `docs/baseline/FLOW-004-relatorio.md`. Tocar na disciplina marca com
 ## Estado após AULAS-001 (2026-12-10)
 
 Relatório: `docs/baseline/AULAS-001-relatorio.md`. Nova aba "Aulas": o build baixa as aulas interativas (HTML com 3D) do repositório `aulas-ferroviaria` para `public/aulas/`, e `/aulas` lista por disciplina e bloco; cada aula abre na mesma aba. Aula nova entra sozinha pelo deploy hook.
+
+## Estado após AULAS-002 (2026-12-10)
+
+Relatório: `docs/baseline/AULAS-002-relatorio.md`. A página Aulas ganhou topo com "Como funciona" e o trem, e um cartão com emblema por disciplina (Via Permanente, Locomotivas, genérico com a sigla) que se monta peça por peça ao passar o mouse; o clique abre as aulas em ordem logo abaixo.

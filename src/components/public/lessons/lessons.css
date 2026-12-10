@@ -1,0 +1,122 @@
+/* Página Aulas (AULAS-002): emblemas que se montam, cartões das disciplinas e a "linha" das aulas.
+   Arquivo próprio, importado pelos componentes (o Turbopack pode manter um globals.css antigo em cache).
+   Todo movimento fica dentro de prefers-reduced-motion: no-preference. */
+
+:root {
+  --lesson-tile-via: #f4ece4;
+  --lesson-tile-via-line: #e6d6c6;
+  --lesson-tile-locomotiva: #fdebe3;
+  --lesson-tile-locomotiva-line: #f6d3c3;
+  --lesson-tile-generico: #eceef2;
+  --lesson-tile-generico-line: #dfe3e8;
+}
+
+/* Fundo do emblema: tom da disciplina com uma malha leve de "papel de projeto". */
+.em-tile {
+  --tile: var(--lesson-tile-generico);
+  --tile-line: var(--lesson-tile-generico-line);
+  background-color: var(--tile);
+  background-image:
+    linear-gradient(var(--tile-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tile-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: center;
+}
+.em-tile[data-kind="via"] { --tile: var(--lesson-tile-via); --tile-line: var(--lesson-tile-via-line); }
+.em-tile[data-kind="locomotiva"] { --tile: var(--lesson-tile-locomotiva); --tile-line: var(--lesson-tile-locomotiva-line); }
+
+.em-svg .em-burst,
+.em-svg .em-layer { transform-box: view-box; }
+
+/* Cartão da disciplina */
+.discipline-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
+}
+.discipline-card[data-open="true"] {
+  border-color: var(--action-primary);
+  box-shadow: 0 0 0 1px var(--action-primary), 0 22px 44px -26px color-mix(in srgb, var(--action-primary) 70%, transparent);
+}
+.discipline-card .chev { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.discipline-card[data-open="true"] .chev { transform: rotate(180deg); }
+
+/* Linha das aulas: trilho vertical com dormentes, uma estação por aula. */
+.lesson-line { position: relative; }
+.lesson-line::before {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  width: 1.1rem;
+  translate: -50% 0;
+  background:
+    linear-gradient(90deg, transparent 0 2px, var(--border-strong) 2px 4px, transparent 4px calc(100% - 4px), var(--border-strong) calc(100% - 4px) calc(100% - 2px), transparent calc(100% - 2px)),
+    repeating-linear-gradient(180deg, transparent 0 7px, var(--border-subtle) 7px 11px);
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Montagem: as camadas caem uma a uma (de baixo para cima)… */
+  @keyframes em-drop {
+    from { opacity: 0; transform: translateY(-34px); }
+    70% { opacity: 1; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* …depois tudo se afasta do centro num estalo e volta (a "explosão")… */
+  @keyframes em-burst {
+    0%, 100% { transform: translateY(0); }
+    35% { transform: translateY(var(--dy, 0px)); }
+  }
+  /* …enquanto o emblema inteiro cresce e volta ao tamanho original. */
+  @keyframes em-pop {
+    0%, 100% { transform: scale(1); }
+    35% { transform: scale(1.14); }
+  }
+
+  .discipline-card:hover .em-svg,
+  .discipline-card:focus-within .em-svg,
+  .em-play .em-svg {
+    animation: em-pop 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) 0.68s both;
+  }
+  .discipline-card:hover .em-layer,
+  .discipline-card:focus-within .em-layer,
+  .em-play .em-layer {
+    animation: em-drop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--i, 0) * 75ms) both;
+  }
+  .discipline-card:hover .em-burst,
+  .discipline-card:focus-within .em-burst,
+  .em-play .em-burst {
+    animation: em-burst 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) 0.68s both;
+  }
+
+  .discipline-card:hover,
+  .discipline-card:focus-within { transform: translateY(-4px); }
+  .discipline-card:hover:not([data-open="true"]),
+  .discipline-card:focus-within:not([data-open="true"]) {
+    box-shadow: 0 22px 44px -24px color-mix(in srgb, var(--text-primary) 40%, transparent);
+    border-color: var(--border-strong);
+  }
+
+  /* Painel: abre deslizando, e as estações entram em sequência. */
+  @keyframes lesson-panel-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes lesson-stop-in {
+    from { opacity: 0; transform: translateX(-12px); }
+    to { opacity: 1; transform: none; }
+  }
+  .lesson-panel { animation: lesson-panel-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .lesson-panel .lesson-stop { animation: lesson-stop-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--n, 0) * 60ms + 120ms); }
+
+  /* Trem do topo atravessando a faixa de trilho. */
+  @keyframes lessons-train {
+    from { transform: translateX(-30vw); }
+    to { transform: translateX(110vw); }
+  }
+  .lessons-train { animation: lessons-train 16s linear infinite; }
+
+  .lesson-link .go { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+  .lesson-link:hover .go,
+  .lesson-link:focus-visible .go { transform: translateX(4px); }
+}
