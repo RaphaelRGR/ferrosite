@@ -76,6 +76,7 @@ de terceiros além do Supabase.
 | Regras de alerta da Central da coordenação | `src/lib/portal/coordination.ts` (funções puras + limiares) |
 | Ações (regras, Minha mesa, prazos) | `src/lib/portal/work-items.ts` (espelho puro) + `supabase/migrations/20260927000100_work_items.sql` |
 | Leitura do conteúdo publicado no site | `src/lib/content/public.ts` |
+| Aulas interativas (HTMLs de outro repositório) | `scripts/puxar-aulas.mjs` (prebuild) + `src/lib/content/lessons.ts` + `public/aulas/` (ignorado) |
 | Google Drive | `src/lib/files/*` + `docs/GOOGLE_DRIVE_INTEGRATION.md` |
 | Clientes Supabase | `src/lib/supabase/{server,middleware,public,admin,env}.ts` |
 | Textos PT/EN | `src/i18n/dictionaries/{pt,en}.ts` |
@@ -101,6 +102,7 @@ de terceiros além do Supabase.
 | Relatórios | não | `/portal/relatorios` | `report_snapshot`, `compute_indicators()` |
 | Coordenação | não | `/portal/coordenacao` (admin/coordenação) | só leitura: missões, projetos, conteúdos, desafios, empresas |
 | Experiências (atalho) | `/experiencias` | `/portal/experiencias/**` (admin/coordenação; publica direto por `publish_experience`) | `content_item` (`type = experience`, `photo_folder_id`), `content_file` |
+| Aulas | `/aulas` (lista) e `/aulas/<DISCIPLINA>/aulas/*.html` (a aula) | não | nenhum (repositório `aulas-ferroviaria`, baixado no build) |
 | Calendário ferroviário | `/calendario` (ano corrente) | `/portal/calendario` (ano atual e próximo editáveis) | `rail_event`, view `public_rail_event` |
 | Retrospectiva do ano | `/curso/retrospectiva` (índice), `/curso/retrospectiva/<ano>` (página) e `/<ano>/apresentacao` (slides); seção no Curso | `/portal/retrospectiva` (marcos do ano, admin/coordenação) | experiências e projetos publicados + `year_highlight` (view `public_year_highlight`) (`lib/content/retrospective.ts`) |
 | Ações (compromissos) | não | `/portal` (Minha mesa), `/portal/acoes/**`, "+ Criar" | `work_item`, `work_item_event`, `work_item_comment`, `work_item_file` |
@@ -123,6 +125,7 @@ de terceiros além do Supabase.
   `src/lib/content/media.ts`); nunca link direto do Drive. A miniatura sai em **WebP**;
   og:image usa `shareImageUrl()` (`&f=jpg`, porque nem todo robô lê WebP). Orçamento: 300 KB por imagem.
 - **Fotos sem depender do Drive ao vivo (MEDIA-002):** as miniaturas públicas ficam em cache privado no Supabase Storage (`lib/files/media-cache.ts`, bucket `media-cache`), sempre depois da autorização (`public_file_info`). O cron diário `/api/cron/manutencao` (`vercel.json`) consulta o banco (o Supabase gratuito não pausa), testa o Drive, completa o cache e apaga o que deixou de ser público. Leitura pública com erro lança fora do build (`PublicDataUnavailable`): o ISR mantém a última página boa.
+- **Aulas (AULAS-001):** HTMLs prontos do repositório privado `RaphaelRGR/aulas-ferroviaria`, baixados no `prebuild` (`AULAS_TOKEN`, só Production) para `public/aulas/` e servidos como estão (nunca reprocessar). `/aulas/*` tem CSP própria (módulos `data:`, WebAssembly, Google Fonts) e cache de 5 min; o deploy hook das aulas reconstrói o site. Sem token o build segue ("Aulas em breve"); com token e erro, falha (fica o último deploy bom).
 - Animações leves em `src/components/public/motion` (respeitam reduced motion).
 - **Identidade do site (DESIGN-D)**: fonte Archivo (`src/fonts`, `next/font/local`; o "&" vem da Barlow por `unicode-range`) e tokens só sob
   `data-site="public"` (`layout/public-theme.css`, testado por `public-theme-scope.test.ts`): o Portal não

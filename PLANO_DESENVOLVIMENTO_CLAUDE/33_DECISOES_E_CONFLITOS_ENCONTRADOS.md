@@ -254,3 +254,11 @@ Não bloqueiam BASE-001, shells, tokens, testes ou protótipo com fixtures isola
 - **Toque direto (decisão do usuário):** tocar no card marca/desmarca; detalhes pelo botão (i). Cores: verde cursada, azul pode cursar, vermelho trancada tocada, amarelo o que falta.
 - **Sem esmaecer o resto** quando uma trancada é tocada: reduziria o contraste abaixo do AA.
 - **Desmarcar não desmarca dependentes sozinho:** a barra avisa e oferece "Desmarcar também".
+
+## AULAS-001 (2026-12-10)
+
+- **Aulas fora do repositório do site (decisão do usuário):** as aulas são feitas e versionadas em `RaphaelRGR/aulas-ferroviaria`; o site só baixa `aulas.json` e `*/aulas/*.html` no build. Aba "Aulas" logo depois de "Curso".
+- **Build com token e erro falha** (mantém o último deploy bom); sem token segue sem aulas.
+- **Sem sandbox nas aulas:** o player usa `localStorage` (progresso e quiz), que não existe em origem isolada. Aulas rodam na origem do site, com CSP própria. Revisitar se forem para um subdomínio.
+- **EN:** a página existe e avisa que as aulas são em português.
+- **Pendente (repositório das aulas):** botão de volta para `/pt/aulas` dentro da aula; fonte embutida em vez do Google Fonts.

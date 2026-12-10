@@ -29,6 +29,29 @@ const CSP = [
   ...(isProd ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
+/**
+ * Aulas (AULAS-001): HTMLs prontos de outro repositório, servidos como arquivo estático em /aulas/.
+ * Cada aula traz o Three.js como módulos em data: (import map), decodificadores em WebAssembly,
+ * workers em blob:, fotos/áudio embutidos e a fonte do Google Fonts: a CSP do site bloquearia tudo
+ * isso, então /aulas/ tem a sua. Sandbox (origem opaca) isolaria melhor os cookies do Portal, mas
+ * quebra o localStorage onde a aula guarda o progresso; fica como melhoria se as aulas mudarem.
+ */
+const LESSON_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' data: blob: 'wasm-unsafe-eval'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "media-src 'self' data: blob:",
+  "connect-src 'self' data: blob:",
+  "worker-src 'self' blob: data:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+  ...(isProd ? ["upgrade-insecure-requests"] : []),
+].join("; ");
+
 const SECURITY_HEADERS = [
   { key: "Content-Security-Policy", value: CSP },
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -37,6 +60,14 @@ const SECURITY_HEADERS = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   ...(isProd ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }] : []),
+];
+
+const LESSON_HEADERS = [
+  ...SECURITY_HEADERS.filter((h) => h.key !== "Content-Security-Policy" && h.key !== "X-Frame-Options"),
+  { key: "Content-Security-Policy", value: LESSON_CSP },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  // Aula atualizada aparece em poucos minutos; o arquivo nunca é reprocessado pelo build.
+  { key: "Cache-Control", value: "public, max-age=300, must-revalidate" },
 ];
 
 /**
@@ -69,7 +100,9 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      { source: "/(.*)", headers: SECURITY_HEADERS },
+      // Tudo menos as aulas recebe a CSP do site; /aulas/ tem a própria (LESSON_HEADERS).
+      { source: "/((?!aulas/).*)", headers: SECURITY_HEADERS },
+      { source: "/aulas/:path+", headers: LESSON_HEADERS },
       // Portal, login e APIs nunca entram em cache compartilhado (21: sessão/PII).
       { source: "/portal/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }] },
       { source: "/login", headers: [{ key: "Cache-Control", value: "private, no-store" }] },

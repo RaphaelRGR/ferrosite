@@ -323,3 +323,7 @@ Relatório: `docs/baseline/FLOW-003-relatorio.md`. O fluxograma do Curso ganhou 
 ## Estado após FLOW-004 (2026-12-07)
 
 Relatório: `docs/baseline/FLOW-004-relatorio.md`. Tocar na disciplina marca como cursada (verde); as liberadas ficam azuis; uma trancada tocada fica vermelha e o que falta, amarelo. Desfazer em toda ação. No celular as fases ficam empilhadas em duas colunas, sem rolagem lateral.
+
+## Estado após AULAS-001 (2026-12-10)
+
+Relatório: `docs/baseline/AULAS-001-relatorio.md`. Nova aba "Aulas": o build baixa as aulas interativas (HTML com 3D) do repositório `aulas-ferroviaria` para `public/aulas/`, e `/aulas` lista por disciplina e bloco; cada aula abre na mesma aba. Aula nova entra sozinha pelo deploy hook.

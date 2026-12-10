@@ -23,6 +23,10 @@
 # production
 /build
 
+# aulas (AULAS-001): baixadas do repositório aulas-ferroviaria no prebuild; nunca commitar
+/public/aulas/
+/.aulas-download/
+
 # misc
 .DS_Store
 *.pem

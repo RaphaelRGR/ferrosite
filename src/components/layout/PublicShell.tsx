@@ -18,6 +18,7 @@ export function PublicShell({ locale, dict, children }: { locale: Locale; dict: 
   const primary = [
     { name: dict.nav.home, href: localizePath(locale, "/") },
     { name: dict.nav.course, href: localizePath(locale, "/curso") },
+    { name: dict.nav.lessons, href: localizePath(locale, "/aulas") },
     { name: dict.nav.projects, href: localizePath(locale, "/projetos") },
     { name: dict.nav.experiences, href: localizePath(locale, "/experiencias") },
     { name: dict.nav.calendar, href: localizePath(locale, "/calendario") },
