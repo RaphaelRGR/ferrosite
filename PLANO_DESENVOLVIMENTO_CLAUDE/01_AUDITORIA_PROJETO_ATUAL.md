@@ -335,3 +335,7 @@ Relatório: `docs/baseline/AULAS-002-relatorio.md`. A página Aulas ganhou topo 
 ## Estado após AULAS-003 (2026-12-10)
 
 Relatório: `docs/baseline/AULAS-003-relatorio.md`. A página Aulas mostra o catálogo de disciplinas das grades 2025/2016 (ciclo básico no topo, disciplinas do curso abaixo), cada uma com emblema próprio; as sem aula aparecem como "Aulas em breve". Via Permanente refeita em perspectiva, trem de carga novo indo e voltando no topo, CSP das aulas sem Google Fonts.
+
+## Estado após ICON-001 (2026-12-10)
+
+Relatório: `docs/baseline/ICON-001-relatorio.md`. O ícone do site (aba e Google) passou a ser a logo do curso, gerado por `scripts/gerar-icones.mjs`, no lugar do ícone padrão do Next/Vercel.
