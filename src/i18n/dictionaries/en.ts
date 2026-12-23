@@ -1872,7 +1872,7 @@ export const en: Dictionary = {
     step1Title: "Pick a course",
     step1Text: "Tap its card to see the lessons in order.",
     step2Title: "Open a lesson",
-    step2Text: "It opens in this tab. Each lesson is 5 to 8 MB: on a phone, prefer Wi-Fi.",
+    step2Text: "It opens in this tab. Each lesson is 3 to 8 MB: on a phone, prefer Wi-Fi.",
     step3Title: "Start in full screen",
     step3Text: "Use the lesson's start button and move through the steps. Inside the lesson, the ← button at the top returns to this list; at the end, it offers the next lesson.",
     open: "See the lessons",

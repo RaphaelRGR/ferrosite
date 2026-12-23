@@ -1871,7 +1871,7 @@ export const pt = {
     step1Title: "Escolha a disciplina",
     step1Text: "Toque no cartão para ver as aulas em ordem.",
     step2Title: "Abra a aula",
-    step2Text: "Ela abre nesta aba. Cada aula tem de 5 a 8 MB: no celular, prefira o Wi-Fi.",
+    step2Text: "Ela abre nesta aba. Cada aula tem de 3 a 8 MB: no celular, prefira o Wi-Fi.",
     step3Title: "Comece em tela cheia",
     step3Text: "Use \"Começar a aula\" e avance pelas etapas. Dentro da aula, o botão ← Aulas, no topo, volta para esta lista; no fim, ela oferece a próxima aula.",
     open: "Ver as aulas",

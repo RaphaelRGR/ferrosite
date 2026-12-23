@@ -56,3 +56,9 @@ Disciplina fora do catálogo: aparece com a placa genérica; para dar desenho e 
 Pedido do usuário depois da entrega: as disciplinas do curso seguem a fase da grade 2025, da 1ª em diante
 (Introdução, Via Permanente, Locomotivas, Vagões... até Investigação de Acidentes), sem pôr na frente as que
 já têm aula. O ciclo básico ficou como estava. Ordem feita em `resolveCatalog` e coberta por teste.
+
+## Ajuste (2026-12-23): Cálculo 1 no cartão certo
+O repositório das aulas publicou "Cálculo 1" (sigla C1), e a grade chama a disciplina de "Cálculo
+Diferencial e Integral I": o site não casava os nomes e mostrava um cartão genérico no fim da página.
+`findCatalogEntry` agora aceita também o nome curto igual à chave do catálogo ("Cálculo 1" → `calculo-1`),
+o que já cobre Cálculo 2 e Física 1, 2 e 3. O "Como funciona" passou a dizer 3 a 8 MB por aula.

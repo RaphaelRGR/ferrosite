@@ -132,11 +132,11 @@ export function normalizeName(s: string): string {
 }
 
 /**
- * Entrada do catálogo de uma disciplina do aulas.json: pelo nome (qualquer nome oficial dela) ou pela
- * sigla igual à chave ("VP" → "vp"). Sem par, undefined (a página usa o emblema genérico).
+ * Entrada do catálogo de uma disciplina do aulas.json: pelo nome (qualquer nome oficial dela) ou pelo
+ * nome curto ou sigla igual à chave ("Cálculo 1" → "calculo-1", "VP" → "vp"). Sem par, undefined (a página usa o emblema genérico).
  */
 export function findCatalogEntry<T extends ResolvedCatalogEntry>(catalog: T[], discipline: { name: string; code: string }): T | undefined {
   const name = normalizeName(discipline.name);
   const code = normalizeName(discipline.code);
-  return catalog.find((e) => e.names.some((n) => normalizeName(n) === name)) ?? catalog.find((e) => code !== "" && e.key === code);
+  return catalog.find((e) => e.names.some((n) => normalizeName(n) === name)) ?? catalog.find((e) => e.key === name.replaceAll(" ", "-") || e.key === code);
 }
