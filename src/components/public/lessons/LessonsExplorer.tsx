@@ -198,7 +198,7 @@ export function LessonsExplorer({ groups, labels, lang }: { groups: ExplorerGrou
                             </button>
                           </div>
 
-                          <div className={`mt-6 grid gap-8 ${d.blocks.length > 1 ? "lg:grid-cols-2" : ""}`}>
+                          <div className={`mt-6 grid gap-8 ${d.blocks.length > 1 ? "lg:grid-cols-2" : ""} ${d.blocks.length % 3 === 0 ? "xl:grid-cols-3" : ""}`}>
                             {d.blocks.map((b, bi) => (
                               <div key={b.title} className="flex flex-col gap-3">
                                 <h4 lang={lang} className="font-black">

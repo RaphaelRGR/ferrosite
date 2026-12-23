@@ -134,6 +134,10 @@ describe("aulas: catálogo das disciplinas (AULAS-003)", () => {
     // nomes curtos que o repositório das aulas usa
     const short = ["Cálculo 1", "Cálculo 2", "Física 1", "Física 2", "Física 3"];
     expect(short.map((name) => findCatalogEntry(catalog, { name, code: "" })?.key)).toEqual(["calculo-1", "calculo-2", "fisica-1", "fisica-2", "fisica-3"]);
+    // começo do nome oficial, só quando não há dúvida
+    expect(findCatalogEntry(catalog, { name: "Introdução à Engenharia Ferroviária", code: "IF" })?.key).toBe("introducao");
+    expect(findCatalogEntry(catalog, { name: "Manutenção Ferroviária e Metroviária", code: "" })).toBeUndefined();
+    expect(findCatalogEntry(catalog, { name: "", code: "" })).toBeUndefined();
     expect(findCatalogEntry(catalog, { name: "Calculo Diferencial e Integral I", code: "" })?.emblem).toBe("calculo1");
     expect(findCatalogEntry(catalog, { name: "Vagões Ferroviários e Carros Metroviários", code: "" })?.key).toBe("vagoes");
     expect(findCatalogEntry(catalog, { name: "Disciplina nova", code: "XYZ" })).toBeUndefined();

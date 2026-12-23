@@ -62,3 +62,10 @@ O repositório das aulas publicou "Cálculo 1" (sigla C1), e a grade chama a dis
 Diferencial e Integral I": o site não casava os nomes e mostrava um cartão genérico no fim da página.
 `findCatalogEntry` agora aceita também o nome curto igual à chave do catálogo ("Cálculo 1" → `calculo-1`),
 o que já cobre Cálculo 2 e Física 1, 2 e 3. O "Como funciona" passou a dizer 3 a 8 MB por aula.
+
+## Conferência e ajuste (2026-12-23): 26 aulas no ar
+Site igual ao repositório: Cálculo 1 (12), Física 1 (6) e Via Permanente (8), cada uma no seu cartão; as 26
+abertas uma a uma em produção, com 3D e sem erro. A Introdução, ainda não enviada, usa o nome "Introdução à
+Engenharia Ferroviária" (sem "e Metroviária"): `findCatalogEntry` passou a aceitar o começo do nome oficial
+quando só uma disciplina começa assim, para ela já entrar no cartão certo.
+No painel, disciplina com 3 blocos (Cálculo 1) usa 3 colunas em telas largas, sem buraco ao lado do último.

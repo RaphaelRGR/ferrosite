@@ -133,10 +133,15 @@ export function normalizeName(s: string): string {
 
 /**
  * Entrada do catálogo de uma disciplina do aulas.json: pelo nome (qualquer nome oficial dela) ou pelo
- * nome curto ou sigla igual à chave ("Cálculo 1" → "calculo-1", "VP" → "vp"). Sem par, undefined (a página usa o emblema genérico).
+ * nome curto ou sigla igual à chave ("Cálculo 1" → "calculo-1", "VP" → "vp"), ou pelo começo do nome
+ * oficial, se só uma disciplina começa assim ("Introdução à Engenharia Ferroviária"; "Manutenção" não serve).
+ * Sem par, undefined (a página usa o emblema genérico).
  */
 export function findCatalogEntry<T extends ResolvedCatalogEntry>(catalog: T[], discipline: { name: string; code: string }): T | undefined {
   const name = normalizeName(discipline.name);
   const code = normalizeName(discipline.code);
-  return catalog.find((e) => e.names.some((n) => normalizeName(n) === name)) ?? catalog.find((e) => e.key === name.replaceAll(" ", "-") || e.key === code);
+  const exact = catalog.find((e) => e.names.some((n) => normalizeName(n) === name)) ?? catalog.find((e) => e.key === name.replaceAll(" ", "-") || e.key === code);
+  if (exact) return exact;
+  const starting = catalog.filter((e) => e.names.some((n) => normalizeName(n).startsWith(`${name} `)));
+  return starting.length === 1 ? starting[0] : undefined;
 }
