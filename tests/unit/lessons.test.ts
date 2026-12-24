@@ -1,9 +1,9 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { groupLessons, isSafeLessonUrl, parseLessonsIndex, readLessons } from "@/lib/content/lessons";
-import { isLessonPath } from "../../scripts/puxar-aulas.mjs";
+import { isLessonPath, splitIndex } from "../../scripts/puxar-aulas.mjs";
 
 const aula = (over: Record<string, unknown> = {}) => ({
   disciplina: "Via Permanente",
@@ -22,7 +22,6 @@ describe("aulas: índice (AULAS-001)", () => {
   it("usa a url já codificada como está, sob /aulas", () => {
     const [l] = parseLessonsIndex({ versao: 1, aulas: [aula()] });
     expect(l.href).toBe("/aulas/VIA%20PERMANENTE/aulas/aula-01.html");
-    expect(l.file).toBe("VIA PERMANENTE/aulas/aula-01.html");
     expect(l.sizeMb).toBe(5.8);
     expect(l.updated).toBe("2026-12-09");
   });
@@ -79,10 +78,15 @@ describe("aulas: leitura do disco", () => {
   });
 
   it("aula sem o HTML baixado fica fora (sem link quebrado)", () => {
+    const raw = { versao: 1, aulas: [aula(), aula({ numero: 2, arquivo: "x", url: "VIA%20PERMANENTE/aulas/aula-02.html" }), aula({ numero: 3, arquivo: "y", url: "%E0" })] };
+    const { index, missing } = splitIndex(raw, new Set(["VIA PERMANENTE/aulas/aula-01.html"]));
+    expect(index.aulas.map((a: { numero: number }) => a.numero)).toEqual([1]);
+    expect(missing).toEqual(["x", "y"]);
+  });
+
+  it("lê o índice sem precisar dos HTMLs (no servidor eles não existem)", () => {
     dir = mkdtempSync(join(tmpdir(), "aulas-"));
-    mkdirSync(join(dir, "VIA PERMANENTE", "aulas"), { recursive: true });
-    writeFileSync(join(dir, "VIA PERMANENTE", "aulas", "aula-01.html"), "<!doctype html>");
-    writeFileSync(join(dir, "aulas.json"), JSON.stringify({ versao: 1, aulas: [aula(), aula({ numero: 2, url: "VIA%20PERMANENTE/aulas/aula-02.html" })] }));
+    writeFileSync(join(dir, "aulas.json"), JSON.stringify({ versao: 1, aulas: [aula()] }));
     expect(readLessons(dir).map((l) => l.number)).toEqual([1]);
   });
 });

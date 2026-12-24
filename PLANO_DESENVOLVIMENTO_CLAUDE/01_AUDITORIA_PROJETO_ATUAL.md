@@ -339,3 +339,7 @@ Relatório: `docs/baseline/AULAS-003-relatorio.md`. A página Aulas mostra o cat
 ## Estado após ICON-001 (2026-12-10)
 
 Relatório: `docs/baseline/ICON-001-relatorio.md`. O ícone do site (aba e Google) passou a ser a logo do curso, gerado por `scripts/gerar-icones.mjs`, no lugar do ícone padrão do Next/Vercel.
+
+## Estado após AULAS-006 (2026-12-24)
+
+Relatório: `docs/baseline/AULAS-006-relatorio.md`. Os HTMLs das aulas saíram das funções do servidor (a de `/aulas` tinha passado do limite de 250 MB da Vercel e travava os deploys); a conferência dos arquivos passou para o prebuild.

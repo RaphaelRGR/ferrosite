@@ -89,6 +89,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/*/*.jpg" }],
     maximumResponseBody: 5_000_000,
   },
+  // As aulas são arquivos estáticos; a página /aulas só lê o aulas.json. Sem isto o rastreamento põe
+  // todos os HTMLs dentro da função e o deploy falha ao passar de 250 MB (AULAS-006).
+  outputFileTracingExcludes: { "/*": ["public/aulas/**/*.html"] },
   // Rotas renomeadas mantêm redirect permanente (28): /visitas -> /experiencias (guia §9).
   async redirects() {
     return [

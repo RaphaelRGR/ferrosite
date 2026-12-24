@@ -18,8 +18,6 @@ export interface Lesson {
   block: string;
   number: number;
   title: string;
-  /** Caminho decodificado da URL, relativo a public/aulas (para conferir que o arquivo servido existe). */
-  file: string;
   /** URL pública absoluta da aula, já codificada pelo repositório das aulas (não recodificar). */
   href: string;
   sizeMb: number | null;
@@ -77,7 +75,6 @@ export function parseLessonsIndex(raw: unknown): Lesson[] {
       block: visible(str(a.bloco)),
       number,
       title: visible(str(a.titulo)),
-      file: isSafeLessonUrl(url) ? decodeURIComponent(url) : "",
       href: `${LESSONS_BASE_PATH}/${url}`,
       sizeMb: typeof a.tamanho_mb === "number" && a.tamanho_mb > 0 ? a.tamanho_mb : null,
       updated: /^\d{4}-\d{2}-\d{2}$/.test(str(a.atualizada)) ? str(a.atualizada) : null,
@@ -124,7 +121,7 @@ export function groupLessons(lessons: Lesson[]): LessonDiscipline[] {
 
 /**
  * Lê public/aulas/aulas.json no build. Sem o arquivo (build sem AULAS_TOKEN) ou com JSON inválido,
- * devolve lista vazia e a página mostra "Aulas em breve". Aula cujo HTML não veio fica fora (sem link quebrado).
+ * devolve lista vazia e a página mostra "Aulas em breve". O script do prebuild já tira do índice a aula cujo HTML não veio.
  */
 export function readLessons(dir: string = LESSONS_DIR): Lesson[] {
   const index = join(dir, "aulas.json");
@@ -135,5 +132,5 @@ export function readLessons(dir: string = LESSONS_DIR): Lesson[] {
   } catch {
     return [];
   }
-  return parseLessonsIndex(raw).filter((l) => existsSync(join(dir, ...l.file.split("/"))));
+  return parseLessonsIndex(raw);
 }

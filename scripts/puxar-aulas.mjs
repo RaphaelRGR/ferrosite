@@ -25,6 +25,22 @@ export function isLessonPath(path) {
   return parts.length === 3 && parts[1] === "aulas" && /\.html$/i.test(parts[2]) && parts.every((p) => p !== "" && p !== "." && p !== "..");
 }
 
+/**
+ * Tira do índice a aula cujo HTML não veio (sem link quebrado). É aqui, e não na página, porque os HTMLs
+ * não vão para a função do servidor (outputFileTracingExcludes no next.config.ts).
+ */
+export function splitIndex(index, present) {
+  const has = (a) => {
+    try {
+      return present.has(decodeURIComponent(a.url));
+    } catch {
+      return false;
+    }
+  };
+  const aulas = index.aulas ?? [];
+  return { index: { ...index, aulas: aulas.filter(has) }, missing: aulas.filter((a) => !has(a)).map((a) => a.arquivo ?? a.url) };
+}
+
 async function github(path, token, accept = "application/vnd.github+json") {
   const res = await fetch(`${API}${path}`, {
     headers: { Authorization: `Bearer ${token}`, Accept: accept, "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "ferrosite-build" },
@@ -53,14 +69,17 @@ export async function pullLessons({ token, dest, tmp }) {
     bytes += buf.length;
   }
 
-  const index = JSON.parse(await readFile(join(tmp, "aulas.json"), "utf8"));
+  const indexFile = join(tmp, "aulas.json");
   const present = new Set(files.map((f) => f.path));
-  const missing = (index.aulas ?? []).filter((a) => !present.has(a.arquivo)).map((a) => a.arquivo);
-  if (missing.length) console.warn(`[aulas] aviso: o aulas.json cita arquivos que não existem: ${missing.join(", ")}`);
+  const { index, missing } = splitIndex(JSON.parse(await readFile(indexFile, "utf8")), present);
+  if (missing.length) {
+    console.warn(`[aulas] aviso: o aulas.json cita arquivos que não existem (ficam fora da lista): ${missing.join(", ")}`);
+    await writeFile(indexFile, JSON.stringify(index));
+  }
 
   await rm(dest, { recursive: true, force: true });
   await rename(tmp, dest);
-  return { files: files.length, mb: bytes / 1e6, lessons: (index.aulas ?? []).length };
+  return { files: files.length, mb: bytes / 1e6, lessons: index.aulas.length };
 }
 
 async function main() {
